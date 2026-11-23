@@ -65,7 +65,7 @@ null 인자: C#이 `null`을 보내면 직렬화 결과는 문자열 `"null"`입
 
 `src/parser/jsdoc-extractor.ts`가 번들 `.d.ts`의 JSDoc을 C# XML 주석으로 옮깁니다. 그래서 개별 API 설명은 마크다운에 옮겨 적지 않아도 IntelliSense에 그대로 뜨고, 상위 문서가 갱신되면 다음 `pnpm generate`에서 자동으로 따라옵니다.
 
-> **중요**: API 설명을 마크다운 문서에 복사하지 마세요. 상위는 SDK 업데이트마다 재생성되지만 마크다운은 아니라서 확정적으로 어긋납니다. 공개 문서는 상위에 없는 것만 다룹니다 — [API 사용 패턴](https://developers-apps-in-toss.toss.im/documentation/unity/first-steps/api-usage-patterns) 참조.
+> **중요**: API 설명을 마크다운 문서에 복사하지 마세요. 상위는 SDK 업데이트마다 재생성되지만 마크다운은 아니라서 확정적으로 어긋납니다. 공개 문서는 상위에 없는 것만 다룹니다 — [API 사용 패턴](https://developers-apps-in-toss.toss.im/documentation/unity/first-steps/api-usage-patterns) 참조. 생성기가 만든 파일(`pnpm generate` 산출물 등)은 손으로 옮겨 적은 사본이 아니므로 둘 수 있습니다.
 
 타입 멤버 설명이 빠진 경우는 `TYPE_MEMBER_DOC_FALLBACKS`(키는 `C# 타입.C# 멤버`)가 같은 방식으로 채웁니다. `tests/fixtures/documented-type-members.json`은 이전 SDK에서 설명이 있던 멤버 목록이고, `type-member-docs.test.ts`가 설명이 사라지면 실패합니다.
 

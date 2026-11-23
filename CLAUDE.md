@@ -86,7 +86,7 @@ review-fix-loop 등 자동화 skill이 파싱하는 규약 섹션. 각 항목은
 
 ## 상세 문서
 
-`Documentation~/`가 문서 루트다. 공개 문서 정본은 포털(https://developers-apps-in-toss.toss.im/documentation/unity)이고, 저장소에는 사본을 두지 않는다.
+`Documentation~/`가 문서 루트다. 공개 문서 정본은 포털(https://developers-apps-in-toss.toss.im/documentation/unity)이고, 저장소에는 사본을 두지 않는다. 단, 생성기가 만든 파일(`pnpm generate` 산출물 등)은 손으로 옮겨 적은 사본이 아니므로 둘 수 있다.
 
 **내부 런북**(`Documentation~/internal/`) — 필요할 때 Read로 참조:
 
@@ -103,5 +103,6 @@ review-fix-loop 등 자동화 skill이 파싱하는 규약 섹션. 각 항목은
 
 - `Contributing.md`: 개발 환경, git hooks, 커밋·PR 규칙
 - `ManualIntegration.md`: 수동 WebGL 빌드
+- `BatchBuild.md`: 에이전트·CI용 batchmode 빌드(`AITBatchBuild.Build`), 결과 JSON, 배포
 - `BetaChannel.md` / `PerfBetaChannel.md`: 옵트인 채널 가이드
 - `changelog/`: 변경 이력

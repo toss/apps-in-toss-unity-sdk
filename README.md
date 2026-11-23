@@ -35,6 +35,8 @@ Unity 2021.3 이상을 지원하고 Unity 6 LTS 이상을 권장합니다.
 
 광고 연동, 로딩 화면 커스터마이징, Sentry 연동은 포털에서 확인할 수 있고, 기여 가이드는 [저장소 문서](Documentation~/Contributing.md)에 있습니다.
 
+AI 에이전트나 CI에서 Unity 에디터 GUI 없이 `.ait`를 빌드하려면 [batchmode 빌드 안내](Documentation~/BatchBuild.md)를 참고하세요.
+
 ## 베타 채널 (파일럿 전용)
 
 `web-framework` 3.0.0 기반 SDK를 미리 테스트하려는 **선택된 파일럿 제휴사**를 위한 옵트인 베타 채널이 있습니다 (`...git#beta`). 일반 서비스 배포에는 stable(`#release/vX.Y.Z`)을 사용하세요. 설치·수동 업데이트·stable 복귀 절차는 [베타 채널 가이드](Documentation~/BetaChannel.md)를 참고하세요.

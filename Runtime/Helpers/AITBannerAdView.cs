@@ -20,14 +20,22 @@ namespace AppsInToss
         /// <summary>이 컴포넌트의 RectTransform 영역을 따라 배치 (이동/리사이즈 자동 추적)</summary>
         FollowRectTransform,
 
-        /// <summary>화면 상단 고정, 화면 전체 폭 (safe area 반영)</summary>
-        [Obsolete("항상 화면 전체 폭으로 표시됩니다. 표시 범위가 명확한 GameTop(레터박스 게임) 또는 코드의 AITBannerAd.Show(adGroupId, position, AITBannerBounds)를 사용하세요. " +
-                  "기존 동작을 유지하려면 이 값을 그대로 둬도 됩니다(경고만 표시).", false)]
+        /// <summary>
+        /// (Deprecated) 화면 상단 고정, 화면 전체 폭 (safe area 반영).
+        /// 레터박스 게임은 <see cref="GameTop"/>을 사용하세요. 기존 동작은 그대로 유지됩니다.
+        /// </summary>
+        /// <remarks>
+        /// [Obsolete]를 붙이면 Unity Inspector 드롭다운에서 숨겨져 기존 씬의 값이 비어 보이므로 문서로만 표시합니다.
+        /// </remarks>
         ScreenTop,
 
-        /// <summary>화면 하단 고정, 화면 전체 폭 (safe area 반영)</summary>
-        [Obsolete("항상 화면 전체 폭으로 표시됩니다. 표시 범위가 명확한 GameBottom(레터박스 게임) 또는 코드의 AITBannerAd.Show(adGroupId, position, AITBannerBounds)를 사용하세요. " +
-                  "기존 동작을 유지하려면 이 값을 그대로 둬도 됩니다(경고만 표시).", false)]
+        /// <summary>
+        /// (Deprecated) 화면 하단 고정, 화면 전체 폭 (safe area 반영).
+        /// 레터박스 게임은 <see cref="GameBottom"/>을 사용하세요. 기존 동작은 그대로 유지됩니다.
+        /// </summary>
+        /// <remarks>
+        /// [Obsolete]를 붙이면 Unity Inspector 드롭다운에서 숨겨져 기존 씬의 값이 비어 보이므로 문서로만 표시합니다.
+        /// </remarks>
         ScreenBottom,
 
         /// <summary>
@@ -184,14 +192,12 @@ namespace AppsInToss
             var bounds = AITBannerBounds.Screen;
             switch (placement)
             {
-#pragma warning disable CS0618 // 기존 직렬화 값(ScreenTop/ScreenBottom)은 계속 동작해야 한다
                 case AITBannerAdPlacement.ScreenTop:
                     mode = AITBannerAdEngine.ModeTop;
                     break;
                 case AITBannerAdPlacement.ScreenBottom:
                     mode = AITBannerAdEngine.ModeBottom;
                     break;
-#pragma warning restore CS0618
                 case AITBannerAdPlacement.GameTop:
                     mode = AITBannerAdEngine.ModeTop;
                     bounds = AITBannerBounds.GameArea;

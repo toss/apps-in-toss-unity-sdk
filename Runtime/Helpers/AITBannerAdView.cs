@@ -20,11 +20,35 @@ namespace AppsInToss
         /// <summary>이 컴포넌트의 RectTransform 영역을 따라 배치 (이동/리사이즈 자동 추적)</summary>
         FollowRectTransform,
 
-        /// <summary>화면 상단 고정 (safe area 반영)</summary>
+        /// <summary>
+        /// (Deprecated) 화면 상단 고정, 화면 전체 폭 (safe area 반영).
+        /// 레터박스 게임은 <see cref="GameTop"/>을 사용하세요. 기존 동작은 그대로 유지됩니다.
+        /// </summary>
+        /// <remarks>
+        /// [Obsolete]를 붙이면 Unity Inspector 드롭다운에서 숨겨져 기존 씬의 값이 비어 보이므로 문서로만 표시합니다.
+        /// </remarks>
         ScreenTop,
 
-        /// <summary>화면 하단 고정 (safe area 반영)</summary>
+        /// <summary>
+        /// (Deprecated) 화면 하단 고정, 화면 전체 폭 (safe area 반영).
+        /// 레터박스 게임은 <see cref="GameBottom"/>을 사용하세요. 기존 동작은 그대로 유지됩니다.
+        /// </summary>
+        /// <remarks>
+        /// [Obsolete]를 붙이면 Unity Inspector 드롭다운에서 숨겨져 기존 씬의 값이 비어 보이므로 문서로만 표시합니다.
+        /// </remarks>
         ScreenBottom,
+
+        /// <summary>
+        /// 화면 상단 고정, 가로는 게임 렌더 영역(Camera.main.rect의 x/width)을 따름 (safe area 반영).
+        /// 카메라가 없거나 가로가 전체 화면이면 화면 전체 폭
+        /// </summary>
+        GameTop,
+
+        /// <summary>
+        /// 화면 하단 고정, 가로는 게임 렌더 영역(Camera.main.rect의 x/width)을 따름 (safe area 반영).
+        /// 카메라가 없거나 가로가 전체 화면이면 화면 전체 폭
+        /// </summary>
+        GameBottom,
     }
 
     /// <summary>
@@ -165,6 +189,7 @@ namespace AppsInToss
             Hide();
 
             int mode;
+            var bounds = AITBannerBounds.Screen;
             switch (placement)
             {
                 case AITBannerAdPlacement.ScreenTop:
@@ -172,6 +197,14 @@ namespace AppsInToss
                     break;
                 case AITBannerAdPlacement.ScreenBottom:
                     mode = AITBannerAdEngine.ModeBottom;
+                    break;
+                case AITBannerAdPlacement.GameTop:
+                    mode = AITBannerAdEngine.ModeTop;
+                    bounds = AITBannerBounds.GameArea;
+                    break;
+                case AITBannerAdPlacement.GameBottom:
+                    mode = AITBannerAdEngine.ModeBottom;
+                    bounds = AITBannerBounds.GameArea;
                     break;
                 default:
                     mode = AITBannerAdEngine.ModeRect;
@@ -185,7 +218,7 @@ namespace AppsInToss
             _lastProjectedHeight = -1f;
             RenderedHeightLocal = 0f; // 새 표시 사이클 — 다음 Resized까지 역산값 없음
 
-            _instanceId = AITBannerAdEngine.Show(adGroupId, mode, theme, tone, variant, HandleAdEvent);
+            _instanceId = AITBannerAdEngine.Show(adGroupId, mode, theme, tone, variant, bounds, HandleAdEvent);
 
             // attach 전에 초기 위치를 잡는다 (jslib가 attach를 한 틱 미루므로 순서 보장됨)
             if (mode == AITBannerAdEngine.ModeRect)

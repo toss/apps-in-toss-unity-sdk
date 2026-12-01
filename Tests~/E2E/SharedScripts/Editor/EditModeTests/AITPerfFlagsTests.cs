@@ -59,6 +59,7 @@ public class AITPerfFlagsTests
         Assert.AreEqual(-1, _config.lowMemoryTier);
         Assert.AreEqual(-1, _config.pageCacheDeferredPut);
         Assert.AreEqual(-1, _config.idbPrewarm);
+        Assert.AreEqual(-1, _config.unitywebWasmStream);
         Assert.AreEqual(16, _config.textureStreamingMemoryBudgetMB);
         Assert.AreEqual(-1, _config.audioStreamLoopTranscode);
     }
@@ -218,6 +219,7 @@ public class AITPerfFlagsTests
                      "\"lowMemoryTier\":true",
                      "\"pageCacheDeferredPut\":-1",
                      "\"idbPrewarm\":true",
+                     "\"unitywebWasmStream\":true",
                      "\"textureStreamingMemoryBudgetMB\":16",
                      "\"audioStreamLoopTranscode\":false",
                      "\"raw\":{",

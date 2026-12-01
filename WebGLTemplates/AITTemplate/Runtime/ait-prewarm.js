@@ -185,6 +185,33 @@
         var canCompile = typeof WebAssembly !== 'undefined'
             && typeof WebAssembly.compileStreaming === 'function'
             && typeof fetch === 'function' && typeof Response === 'function';
+        // .unityweb: index.html 의 AIT-WASM-LOAD 블록이 노출한 진입점(브라우저가 풀어 준 wasm 이면 스트리밍 컴파일한 Module, 아니면 null)을 쓴다.
+        // 로더의 codeUrl 요청은 그 블록의 fetch 래퍼가 같은 결과를 공유해 빈 본문으로 받으므로 wasm 을 두 번 받지 않는다.
+        var uw = !nativeServed ? window.__AIT_UNITYWEB_WASM : null;
+        if (uw && typeof uw.prewarm === 'function' && codeUrl && canCompile) {
+            var tu = nowMs();
+            mark('prewarm-wasm-fetch-start');
+            return uw.prewarm().then(function (m) {
+                if (!m) { state.compileError = 'unityweb-js'; return null; }
+                moduleValue = m;
+                state.compiled = true;
+                state.compileMs = nowMs() - tu;
+                state.compileMode = 'unityweb-stream';
+                try { var wp = window.__AIT_WASM_PATH; if (wp) { wp.mode = 'unityweb-stream'; wp.prewarmed = true; } } catch (e) {}
+                mark('prewarm-wasm-compiled');
+                return m;
+            }).catch(function (err) {
+                moduleValue = null;
+                state.compiled = false;
+                state.compileError = String((err && err.message) || err).slice(0, 120);
+                log('wasm 선컴파일 실패 — 시작 때 정상 경로로 폴백: ' + state.compileError, 'warn');
+                return null;
+            }).then(function (m) {
+                state.compileSettled = true;
+                maybeReady();
+                return m;
+            });
+        }
         if (!codeUrl || !nativeServed || !canCompile) {
             state.compileError = !codeUrl ? 'no-code-url' : (!nativeServed ? 'unityweb' : 'no-compile-streaming');
             state.compileSettled = true;

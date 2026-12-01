@@ -173,5 +173,5 @@ export const DEPRECATED_API_OVERRIDES: Record<string, string> = {
   'TossAdsAttach':
     'attach는 더 이상 권장되지 않습니다. attachBanner를 사용해주세요.',
   'TossAdsAttachBanner':
-    'CSS 셀렉터 기반 attachBanner는 더 이상 권장되지 않습니다. AITBannerAdView 컴포넌트 또는 AITBannerAd.Show를 사용해주세요.',
+    'CSS 셀렉터 기반 attachBanner는 더 이상 권장되지 않습니다. AITBannerAdView 컴포넌트 또는 AITBannerAd.Show(adGroupId, position, AITBannerBounds.Screen/GameArea, ...)를 사용해주세요.',
 };

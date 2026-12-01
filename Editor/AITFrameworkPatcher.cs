@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// AITFrameworkPatcher.cs - 빌드 후 Unity framework(*.framework.js[.br|.gz]) 텍스트 패치 (오디오 + 스택 트레이스 지연)
+// AITFrameworkPatcher.cs - 빌드 후 Unity framework(*.framework.js[.br|.gz|.unityweb]) 텍스트 패치 (오디오 + 스택 트레이스 지연)
 //
 // 호출 지점: WebGLBuildCopier.ApplyBuildPatches — Unity 산출물이 buildSrc 에 놓인 직후,
 //           brotli 재압축·페이지 캐시·warm manifest 산출보다 앞.
@@ -39,7 +39,8 @@
 //  - prologue 는 가장 마지막에, 선행 그룹(compressed-clip-meta, media-source-pitch-position)이 모두 적용됐을 때만 적용한다.
 //  - 멱등: 이미 패치 마커가 있으면 아무것도 하지 않는다.
 //  - 결과가 `node --check` 를 통과하고 재압축 라운드트립 검증이 끝났을 때만 채택한다. 어떤 실패도 예외를 밖으로 던지지 않는다(fail-open).
-//  - Decompression Fallback(.unityweb)은 호출부가 거르고, 여기서도 .unityweb 가 있으면 건너뛴다(감지 마커 보호).
+//  - Decompression Fallback(.unityweb)도 패치한다. 풀어서 같은 패치를 적용하고 Unity 마커(brotli 메타데이터 블록)를 다시 붙여 같은 확장자로 둔다
+//    (AITUnitywebCodec, 검증 셋 중 하나라도 실패하면 원본 유지). opt-out: unitywebFrameworkPatch=0.
 //  - 패치한 파일은 AITPatchedFileNaming 의 ".aitpN" 이름으로 옮기고 옛 이름 → 새 이름을 renames 에 기록한다.
 //  - Unity 원본 소스 텍스트를 저장소에 두지 않는다(공개 저장소). 앵커는 매칭에 필요한 짧은 스니펫만 쓴다.
 //  - 런타임 JS(컨테이너 probe 등)는 Editor/FrameworkPatch~/ait-audio-runtime.js 에 있다('~' 폴더라 Unity 미임포트).
@@ -84,6 +85,9 @@ namespace AppsInToss.Editor
         internal const string LazyStackTraceEnvVar = "AIT_FW_LAZY_STACKTRACE";
 
         private const int NodeTimeoutMs = 120000;
+
+        /// <summary>Decompression Fallback 산출물(Unity 마커 brotli)의 압축 종류 이름. 풀기·다시 만들기는 AITUnitywebCodec 가 한다.</summary>
+        internal const string KindUnityweb = "unityweb";
 
         // ─────────────────────────── 앵커·치환 (Unity 3종 버전에서 각각 정확히 1회 일치 확인) ───────────────────────────
 
@@ -652,21 +656,24 @@ namespace AppsInToss.Editor
                 return 0;
             }
 
+            bool unitywebPatch = AITPerfFlags.EffectiveUnitywebFrameworkPatch(config);
             var targets = new List<string>();
             foreach (string path in Directory.GetFiles(buildDir))
             {
                 string name = Path.GetFileName(path);
-                if (name.EndsWith(".unityweb", StringComparison.OrdinalIgnoreCase))
+                string kind = GetFrameworkKind(name);
+                if (kind == null || AITPatchedFileNaming.IsPatched(name))
                 {
-                    // 감지 마커 때문에 재포장하면 안 된다. 호출부가 이미 걸러야 하지만 여기서도 확실히 막는다.
-                    Debug.Log("[AIT-Audio] .unityweb 산출물이 있어 framework 패치를 건너뜁니다.");
-                    return 0;
+                    continue;
                 }
 
-                if (GetFrameworkKind(name) != null && !AITPatchedFileNaming.IsPatched(name))
+                if (kind == KindUnityweb && !unitywebPatch)
                 {
-                    targets.Add(path);
+                    Debug.Log($"[AIT-Audio] {name}: unitywebFrameworkPatch=0 — .unityweb framework 패치를 건너뜁니다.");
+                    continue;
                 }
+
+                targets.Add(path);
             }
 
             if (targets.Count == 0)
@@ -745,8 +752,24 @@ namespace AppsInToss.Editor
             string name = Path.GetFileName(path);
             string kind = GetFrameworkKind(name);
 
+            bool unityweb = kind == KindUnityweb;
+            string codecPath = null;
+            if (unityweb)
+            {
+                codecPath = AITUnitywebCodec.ResolveCodecPath();
+                if (string.IsNullOrEmpty(codecPath))
+                {
+                    Debug.LogWarning($"[AIT-Audio] {name}: .unityweb 코덱(Editor/FrameworkPatch~/{AITUnitywebCodec.CodecFileName})을 찾지 못해 원본을 유지합니다.");
+                    return false;
+                }
+            }
+
             string decoded = Path.Combine(work, "decoded.js");
-            if (!RunRunner(node, runner, "decode", path, decoded, kind, out string err))
+            string err;
+            bool decodedOk = unityweb
+                ? AITUnitywebCodec.Decode(node, codecPath, path, decoded, out err)
+                : RunRunner(node, runner, "decode", path, decoded, kind, out err);
+            if (!decodedOk)
             {
                 Debug.LogWarning($"[AIT-Audio] {name} 해제 실패(원본 유지): {err}");
                 return false;
@@ -793,16 +816,35 @@ namespace AppsInToss.Editor
             }
 
             string encoded = Path.Combine(work, "encoded.bin");
-            if (!RunRunner(node, runner, "encode", patchedJs, encoded, kind, out err))
+            string unityVerify = null;
+            bool encodedOk;
+            if (unityweb)
+            {
+                // Unity 마커를 다시 붙이고 세 검증(Node 해제 일치·마커 판정·Unity JS 디코더)을 모두 통과해야 채택한다.
+                encodedOk = AITUnitywebCodec.EncodeWithMarker(node, codecPath, patchedJs, encoded, AITUnitywebCodec.ResolveUnityBrotliPath(), out AITUnitywebCodec.CodecResult encResult, out err);
+                unityVerify = encResult != null ? encResult.unity : null;
+            }
+            else
+            {
+                encodedOk = RunRunner(node, runner, "encode", patchedJs, encoded, kind, out err);
+            }
+
+            if (!encodedOk)
             {
                 Debug.LogWarning($"[AIT-Audio] {name} 재압축 실패(원본 유지): {err}");
                 return false;
             }
 
+            if (unityweb && unityVerify == "skipped")
+            {
+                Debug.LogWarning($"[AIT-Audio] {name}: Unity JS 브로틀리 디코더(Brotli.js)를 찾지 못해 해당 검증만 건너뛰고 채택합니다(Node 해제·마커 판정은 통과).");
+            }
+
             // 새 바이트를 patch-set 이름으로 먼저 쓰고 나서 원본을 지운다 — 중간에 실패해도 원본은 남는다.
             // 설정에 따라 패치 바이트가 달라지므로(강제 여부·최소 길이·payload·적용 그룹) 그 입력의 해시를 이름에 넣는다.
-            string configHash = AITPatchedFileNaming.ComputeConfigHash(
-                force ? "1" : "0", FormatSeconds(minSeconds), payload, string.Join(",", outcome.Applied));
+            string configHash = unityweb
+                ? AITPatchedFileNaming.ComputeConfigHash(force ? "1" : "0", FormatSeconds(minSeconds), payload, string.Join(",", outcome.Applied), KindUnityweb)
+                : AITPatchedFileNaming.ComputeConfigHash(force ? "1" : "0", FormatSeconds(minSeconds), payload, string.Join(",", outcome.Applied));
             string newName = AITPatchedFileNaming.GetPatchedName(name, AITPatchedFileNaming.PatchSetVersion, configHash);
             string dest = Path.Combine(buildDir, newName);
             File.Copy(encoded, dest, true);
@@ -855,7 +897,7 @@ namespace AppsInToss.Editor
             }
         }
 
-        /// <summary>파일명이 framework 산출물이면 압축 종류("br"/"gz"/"none"), 아니면 null.</summary>
+        /// <summary>파일명이 framework 산출물이면 압축 종류("br"/"gz"/"unityweb"/"none"), 아니면 null.</summary>
         internal static string GetFrameworkKind(string fileName)
         {
             if (string.IsNullOrEmpty(fileName))
@@ -865,6 +907,7 @@ namespace AppsInToss.Editor
 
             if (fileName.EndsWith(".framework.js.br", StringComparison.OrdinalIgnoreCase)) return "br";
             if (fileName.EndsWith(".framework.js.gz", StringComparison.OrdinalIgnoreCase)) return "gz";
+            if (fileName.EndsWith(".framework.js.unityweb", StringComparison.OrdinalIgnoreCase)) return KindUnityweb;
             if (fileName.EndsWith(".framework.js", StringComparison.OrdinalIgnoreCase)) return "none";
             return null;
         }
@@ -969,7 +1012,7 @@ namespace AppsInToss.Editor
             return false;
         }
 
-        private static bool RunProcess(string exe, string[] args, string stdinText, out string stdout, out string stderr)
+        internal static bool RunProcess(string exe, string[] args, string stdinText, out string stdout, out string stderr, int timeoutMs = NodeTimeoutMs)
         {
             stdout = null;
             stderr = null;
@@ -1004,7 +1047,7 @@ namespace AppsInToss.Editor
                 }
 
                 stdout = p.StandardOutput.ReadToEnd();
-                if (!p.WaitForExit(NodeTimeoutMs))
+                if (!p.WaitForExit(timeoutMs))
                 {
                     try { p.Kill(); } catch { /* 이미 종료됨 */ }
                     stderr = errSb.ToString();

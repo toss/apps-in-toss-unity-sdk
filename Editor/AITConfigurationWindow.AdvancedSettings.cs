@@ -188,7 +188,7 @@ namespace AppsInToss.Editor
             config.exactDataBody = DrawPerfTriState(
                 config.exactDataBody, "data 정확한 크기 재포장",
                 "빌드 때 .data 의 압축 해제 크기를 재서 로더가 버퍼를 한 번만 할당하게 합니다(로드 시점 메모리 피크 감소). " +
-                "Decompression Fallback(.unityweb) 이면 적용되지 않습니다.",
+                "Decompression Fallback(.unityweb) 이면 풀어서 크기를 잽니다.",
                 AITDefaultSettings.GetDefaultExactDataBody());
 
             config.releaseConsumedData = DrawPerfTriState(
@@ -226,6 +226,11 @@ namespace AppsInToss.Editor
                 config.unitywebWasmStream, ".unityweb wasm 스트리밍 컴파일",
                 "Decompression Fallback 빌드에서 브라우저가 Content-Encoding 으로 wasm 을 이미 풀어 준 경우, 로더의 전체 다운로드 대신 스트리밍 컴파일로 받습니다. 브라우저가 못 푼 응답은 기존 JS 해제 경로를 탑니다. 자동은 활성입니다.",
                 AITDefaultSettings.GetDefaultUnitywebWasmStream());
+
+            config.unitywebFrameworkPatch = DrawPerfTriState(
+                config.unitywebFrameworkPatch, ".unityweb framework 패치",
+                "Decompression Fallback 빌드에서 framework 를 빌드 때 풀어 오디오·stacktrace-lazy 패치를 적용하고 Unity 마커를 다시 붙여 .unityweb 로 둡니다. 검증 중 하나라도 실패하면 원본을 유지합니다. 자동은 활성입니다.",
+                AITDefaultSettings.GetDefaultUnitywebFrameworkPatch());
 
             config.audioStreamLoopTranscode = DrawPerfTriState(
                 config.audioStreamLoopTranscode, "루프 오디오 재인코딩",

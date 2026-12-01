@@ -60,6 +60,7 @@ public class AITPerfFlagsTests
         Assert.AreEqual(-1, _config.pageCacheDeferredPut);
         Assert.AreEqual(-1, _config.idbPrewarm);
         Assert.AreEqual(-1, _config.unitywebWasmStream);
+        Assert.AreEqual(-1, _config.unitywebFrameworkPatch);
         Assert.AreEqual(16, _config.textureStreamingMemoryBudgetMB);
         Assert.AreEqual(-1, _config.audioStreamLoopTranscode);
     }
@@ -220,6 +221,7 @@ public class AITPerfFlagsTests
                      "\"pageCacheDeferredPut\":-1",
                      "\"idbPrewarm\":true",
                      "\"unitywebWasmStream\":true",
+                     "\"unitywebFrameworkPatch\":true",
                      "\"textureStreamingMemoryBudgetMB\":16",
                      "\"audioStreamLoopTranscode\":false",
                      "\"raw\":{",
@@ -335,9 +337,22 @@ public class AITPerfFlagsTests
     }
 
     [Test]
-    public void ApplyBuildPatches_Unityweb_SkipsFrameworkPatch()
+    public void UnitywebFrameworkPatch_AutoIsOn_ExplicitZeroIsOff()
     {
-        // 빌드 폴더에 패치할 loader 가 없으므로 loader 패치도 0건이다. framework(.unityweb)는 어떤 경우에도 이름이 바뀌지 않는다.
+        Assert.IsTrue(AITPerfFlags.EffectiveUnitywebFrameworkPatch(_config), "자동: 켜짐");
+        Assert.IsTrue(AITPerfFlags.EffectiveUnitywebFrameworkPatch(null));
+        _config.unitywebFrameworkPatch = 0;
+        Assert.IsFalse(AITPerfFlags.EffectiveUnitywebFrameworkPatch(_config));
+        StringAssert.Contains("\"unitywebFrameworkPatch\":false", AITPerfFlags.ToJson(_config, -1, true));
+        StringAssert.Contains("\"unitywebFrameworkPatch\":0", AITPerfFlags.ToJson(_config, -1, true));
+        _config.unitywebFrameworkPatch = 1;
+        Assert.IsTrue(AITPerfFlags.EffectiveUnitywebFrameworkPatch(_config));
+    }
+
+    [Test]
+    public void ApplyBuildPatches_Unityweb_MissingFiles_ChangesNothing()
+    {
+        // 빌드 폴더에 패치할 파일이 없으면 framework(.unityweb)·loader 모두 0건이고 이름도 그대로다.
         string loader = "h.loader.js", data = "h.data.unityweb", framework = "h.framework.js.unityweb", wasm = "h.wasm.unityweb", symbols = null;
         int patched = WebGLBuildCopier.ApplyBuildPatches(_config, _tempDir, true,
             ref loader, ref data, ref framework, ref wasm, ref symbols);

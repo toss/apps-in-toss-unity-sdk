@@ -690,7 +690,7 @@ namespace AppsInToss
 
         [Tooltip("data 응답 정확한 크기 재포장: -1 = 자동(활성), 0 = 비활성, 1 = 활성. " +
                  "빌드 때 .data 의 압축 해제 크기를 재서 Content-Length 로 박아, 로더가 버퍼를 한 번만 할당하게 합니다(로드 시점 일시 피크 감소). " +
-                 "측정에 실패하거나 Decompression Fallback(.unityweb) 이면 아무것도 하지 않습니다.")]
+                 "측정에 실패하면 아무것도 하지 않습니다. Decompression Fallback(.unityweb) 이면 풀어서 잽니다.")]
         public int exactDataBody = -1;
 
         [Tooltip("소비한 data 버퍼 해제: -1 = 자동(Chromium 만 활성), 0 = 비활성, 1 = 활성(WebKit 포함). " +
@@ -702,7 +702,7 @@ namespace AppsInToss
         [Tooltip("긴 오디오 강제 압축 재생(framework 패치): -1 = 자동(비활성), 0 = 비활성, 1 = 활성. " +
                  "외부화되지 않은 긴 클립(DecompressOnLoad)도 PCM 으로 풀지 않고 압축 상태로 미디어 요소로 재생하도록 framework 를 빌드 후 패치합니다. " +
                  "3분 스테레오 BGM 하나가 약 63MB 를 차지하는 문제를 줄입니다. iOS 실기기 검증 전이라 자동은 꺼 둡니다. " +
-                 "Unity 가 알 수 없는 형태로 바뀌면 패치를 건너뜁니다. Decompression Fallback(.unityweb) 이면 적용하지 않습니다. " +
+                 "Unity 가 알 수 없는 형태로 바뀌면 패치를 건너뜁니다. Decompression Fallback(.unityweb) 이면 풀어서 패치하고 Unity 마커를 다시 붙입니다(unitywebFrameworkPatch). " +
                  "0 은 clip.length/AudioSource.time 정확성 패치까지 빼는 stock 대조군입니다.")]
         public int audioForceCompressedPlayback = -1;
 
@@ -740,6 +740,11 @@ namespace AppsInToss
                  "브라우저가 Content-Encoding(br/gzip)으로 wasm 을 이미 풀어 준 경우(응답 앞 4바이트가 \\0asm) 로더 대신 WebAssembly.compileStreaming 으로 받으면서 컴파일하고, 로더에는 빈 본문을 돌려줍니다. " +
                  "Unity 압축 마커가 남은 응답(브라우저가 못 푼 경우)은 기존대로 로더의 JS 해제 경로를 탑니다. Decompression Fallback 이 꺼진 빌드에는 영향이 없습니다.")]
         public int unitywebWasmStream = -1;
+
+        [Tooltip("Decompression Fallback(.unityweb) framework 패치: -1 = 자동(활성), 0 = 비활성, 1 = 활성. " +
+                 "*.framework.js.unityweb 을 빌드 때 풀어 오디오·stacktrace-lazy 패치를 적용하고, Unity 마커를 다시 붙여 같은 확장자로 둡니다. " +
+                 "Node 해제 일치·마커 판정·Unity JS 디코더 검증 중 하나라도 실패하면 원본을 그대로 둡니다. Decompression Fallback 이 꺼진 빌드에는 영향이 없습니다.")]
+        public int unitywebFrameworkPatch = -1;
 
         [Tooltip("텍스처 스트리밍 동시 메모리 예산(MB, 기본 16). auto(-1) textureStreaming 은 (스텁 RGBA32 − 원본 GPU 바이트) 합계가 이 예산 안에 들어오는 텍스처만 외부화합니다. " +
                  "0 이하이면 제한 없음, textureStreaming=1 이면 이 값을 무시합니다.")]
@@ -1277,6 +1282,12 @@ namespace AppsInToss
 
         /// <summary>.unityweb wasm 스트리밍 컴파일 자동 실효값: true. 브라우저가 풀어 준 응답만 가로채고, 실패하면 전체 재다운로드로 복구한다.</summary>
         public static bool GetDefaultUnitywebWasmStream()
+        {
+            return true;
+        }
+
+        /// <summary>.unityweb framework 패치 자동 실효값: true. 풀어서 패치한 뒤 마커를 다시 붙이고, 검증이 하나라도 실패하면 원본을 유지한다.</summary>
+        public static bool GetDefaultUnitywebFrameworkPatch()
         {
             return true;
         }

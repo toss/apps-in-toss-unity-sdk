@@ -3,7 +3,7 @@
 //   · 파일명 접미사 판정(Classify): .br / .gz / .unityweb / 무압축
 //   · Node 러너 출력 파싱(TryParseRunnerOutput)
 //   · Measure: 무압축=파일 길이, gzip=해제 길이, brotli=해제 길이(내장 Node 필요, 없으면 Ignore),
-//             .unityweb·없는 파일·빈 경로·손상된 .br 은 -1(예외 없음)
+//             .unityweb=마커를 건너뛰고 brotli 해제 길이(Node 필요), 없는 파일·빈 경로·손상된 .br/.unityweb 은 -1(예외 없음)
 // -----------------------------------------------------------------------
 
 using System;
@@ -129,11 +129,65 @@ public class AITDataRawSizeTests
     }
 
     [Test]
-    public void Measure_ReturnsMinusOne_ForUnityweb()
+    public void Measure_ReturnsMinusOne_ForUnityweb_NotCompressed()
     {
         string path = Path.Combine(_tempDir, "h.data.unityweb");
         File.WriteAllBytes(path, MakeRaw(4096));
         Assert.AreEqual(-1L, AITDataRawSize.Measure(path));
+    }
+
+    // Unity 의 "UnityWeb Compressed Content (brotli)" 마커: brotli 메타데이터 블록(앞 39바이트, 실제 빌드 산출물에서 뜬 값).
+    // 뒤에는 WBITS 헤더가 없는 brotli 본문이 바로 이어진다.
+    private static readonly byte[] UnityMarkerPrefix =
+    {
+        0x6b, 0x8d, 0x00, 0x55, 0x6e, 0x69, 0x74, 0x79, 0x57, 0x65, 0x62, 0x20, 0x43, 0x6f, 0x6d, 0x70,
+        0x72, 0x65, 0x73, 0x73, 0x65, 0x64, 0x20, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x20, 0x28,
+        0x62, 0x72, 0x6f, 0x74, 0x6c, 0x69, 0x29,
+    };
+
+    [Test]
+    public void Measure_Unityweb_SkipsMarkerAndReturnsDecompressedLength()
+    {
+        if (!AITBrotliCompressor.TryResolveNode(out string node) || string.IsNullOrEmpty(node))
+        {
+            Assert.Ignore("내장 Node 미가용 — brotli 측정 테스트 건너뜀");
+        }
+
+        // 창이 작은 마커(WBITS 22)로도 풀리도록 짧은 거리만 쓰는 작은 입력을 쓴다.
+        const int rawLen = 70000;
+        string rawPath = Path.Combine(_tempDir, "h.data");
+        var raw = new byte[rawLen];
+        for (int i = 0; i < rawLen; i++) raw[i] = (byte)(i % 251);
+        File.WriteAllBytes(rawPath, raw);
+
+        var results = AITBrotliCompressor.Compress(new List<string> { rawPath });
+        if (!results.TryGetValue(rawPath, out var r) || r == null || !r.Ok)
+        {
+            Assert.Ignore("brotli 픽스처 생성 실패 — 건너뜀");
+        }
+
+        // 표준 brotli 스트림 앞의 WBITS 4비트(lgwin 18~24)를 떼어 내고 나머지를 4비트 당겨, 마커 뒤에 이어 붙인다.
+        byte[] br = File.ReadAllBytes(rawPath + ".br");
+        if ((br[0] & 1) == 0 || ((br[0] >> 1) & 7) == 0)
+        {
+            Assert.Ignore("WBITS 가 4비트 형식이 아니라 픽스처를 만들 수 없다.");
+        }
+
+        var shifted = new byte[br.Length];
+        for (int i = 0; i < br.Length; i++)
+        {
+            int next = i + 1 < br.Length ? br[i + 1] : 0;
+            shifted[i] = (byte)((br[i] >> 4) | (next << 4));
+        }
+
+        string path = Path.Combine(_tempDir, "h.data.unityweb");
+        using (var fs = new FileStream(path, FileMode.Create, FileAccess.Write))
+        {
+            fs.Write(UnityMarkerPrefix, 0, UnityMarkerPrefix.Length);
+            fs.Write(shifted, 0, shifted.Length);
+        }
+
+        Assert.AreEqual((long)rawLen, AITDataRawSize.Measure(path));
     }
 
     [Test]

@@ -10,7 +10,8 @@ namespace AppsInToss.Editor.Package
         /// <summary>
         /// Decompression Fallback(.unityweb) 빌드인지 판별한다. 빌드 마커 값 외에 실제 파일 확장자도 본다
         /// (마커가 없는 수동 빌드 대응). .unityweb 은 JS 디컴프레서가 감지 마커로 쓰는 포맷이라
-        /// 재압축·패치·data 재포장을 하면 안 된다(AITBrotliCompressor 의 가드와 같은 이유).
+        /// 재압축과 framework 패치는 하면 안 된다(AITBrotliCompressor 의 가드와 같은 이유).
+        /// 압축 안 된 loader 패치와 data 크기 측정·재포장(런타임이 본문으로 판별)은 .unityweb 에서도 한다.
         /// </summary>
         internal static bool IsUnitywebBuild(bool decompressionFallback, params string[] buildFileNames)
         {
@@ -35,7 +36,7 @@ namespace AppsInToss.Editor.Package
         ///
         /// 패치 실패는 빌드를 막지 않는다(fail-open): 패처가 던진 예외는 경고로 남기고 그 패처만 건너뛴다.
         /// </summary>
-        /// <param name="unitywebBuild">true 면 패치를 전부 건너뛴다(<see cref="IsUnitywebBuild"/>).</param>
+        /// <param name="unitywebBuild">true 면 framework 패치를 건너뛰고 loader 패치(압축 안 된 *.loader.js)만 한다(<see cref="IsUnitywebBuild"/>).</param>
         /// <returns>패치를 적용한 파일 수 합계.</returns>
         internal static int ApplyBuildPatches(
             AITEditorScriptObject config,
@@ -47,22 +48,24 @@ namespace AppsInToss.Editor.Package
             ref string wasmFile,
             ref string symbolsFile)
         {
-            if (unitywebBuild)
-            {
-                Debug.Log("[AIT] Decompression Fallback(.unityweb) 빌드 — framework/loader 패치를 건너뜁니다.");
-                return 0;
-            }
-
             var renames = new Dictionary<string, string>(StringComparer.Ordinal);
             int patched = 0;
 
-            try
+            if (unitywebBuild)
             {
-                patched += AITFrameworkPatcher.Apply(buildSrc, config, renames);
+                // framework.js.unityweb 는 JS 디컴프레서가 감지하는 마커 포맷이라 패치하지 않는다. loader.js 는 압축되지 않으므로 패치할 수 있다.
+                Debug.Log("[AIT] Decompression Fallback(.unityweb) 빌드 — framework 패치를 건너뛰고 loader 패치만 합니다.");
             }
-            catch (Exception ex)
+            else
             {
-                Debug.LogWarning($"[AIT] framework 패치 실패 — 패치 없이 계속합니다: {ex.GetType().Name}: {ex.Message}");
+                try
+                {
+                    patched += AITFrameworkPatcher.Apply(buildSrc, config, renames);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[AIT] framework 패치 실패 — 패치 없이 계속합니다: {ex.GetType().Name}: {ex.Message}");
+                }
             }
 
             try
@@ -106,11 +109,11 @@ namespace AppsInToss.Editor.Package
 
         /// <summary>
         /// exactDataBody 가 켜져 있을 때만 .data 의 압축 해제 크기를 잰다(AITDataRawSize).
-        /// 비활성이거나 .unityweb 이거나 측정이 실패하면 -1(런타임 훅은 종전 동작).
+        /// 비활성이거나 측정이 실패하면 -1(런타임 훅은 종전 동작). .unityweb 도 풀어서 잰다(AITDataRawSize).
         /// </summary>
-        internal static long MeasureDataRawSizeIfEnabled(AITEditorScriptObject config, string buildSrc, string dataFile, bool unitywebBuild)
+        internal static long MeasureDataRawSizeIfEnabled(AITEditorScriptObject config, string buildSrc, string dataFile)
         {
-            if (unitywebBuild || string.IsNullOrEmpty(dataFile) || !AITPerfFlags.EffectiveExactDataBody(config))
+            if (string.IsNullOrEmpty(dataFile) || !AITPerfFlags.EffectiveExactDataBody(config))
             {
                 return -1;
             }

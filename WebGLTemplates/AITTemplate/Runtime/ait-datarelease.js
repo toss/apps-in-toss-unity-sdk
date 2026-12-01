@@ -22,7 +22,9 @@
  *     (__AIT_PERF.releaseConsumedDataWebKit=false). 강제 켬(1)이면 WebKit 에서도 켠다.
  *
  * === 크로스 파일 계약 ===
- *  - window.__AIT_PERF: releaseConsumedData(true 일 때만 동작), dataRawSize(>0), unityweb(true 면 끔). 객체/키가 없으면 꺼짐(fail-open).
+ *  - window.__AIT_PERF: releaseConsumedData(true 일 때만 동작), dataRawSize(>0). 객체/키가 없으면 꺼짐(fail-open).
+ *      .unityweb 빌드도 동작한다: CDN 이 Content-Encoding: br 로 풀어 준 응답은 ait-databuf 가 정확한 Content-Length 로 재포장해 d 가 RAW 와 같아지고,
+ *      Content-Encoding 없이 마커 brotli 가 오면 로더가 JS 로 풀어 d 가 압축 크기라 alloc 이 null 이다(stock).
  *      releaseConsumedDataWebKit 이 false 면 WebKit 전용 엔진에서 끈다(키가 없으면 엔진 구분 없음).
  *      data 가 정확한 Content-Length 로 도착해야(ait-databuf.js 의 exactDataBody) d 가 RAW 와 같다. 아니면 alloc 은 null 이고 stock 동작이다.
  *  - window.__AIT_DATAREL: { alloc, created, getState } — 로더 패치가 호출한다. 로더만 패치되고 이 파일이 없으면 로더가 stock 으로 돌아간다.
@@ -118,7 +120,6 @@
         state.rawSize = raw;
         if (perf.releaseConsumedData !== true) { state.reason = 'releaseConsumedData=off'; return false; }
         if (perf.releaseConsumedDataWebKit === false && isWebKitOnly()) { state.reason = 'auto-webkit'; return false; }
-        if (perf.unityweb === true) { state.reason = 'unityweb'; return false; }
         if (!(raw > 0)) { state.reason = 'dataRawSize=' + raw; return false; }
         if (!canResizable()) { state.reason = 'no-resizable-arraybuffer'; return false; }
         state.reason = '';

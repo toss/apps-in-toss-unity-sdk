@@ -5,7 +5,7 @@
 // (실제 3개 Unity 버전 loader 로는 로컬에서 따로 확인했다).
 //   · 순수 패치 엔진(PatchText): 두 앵커가 정확히 1회일 때만 둘 다 적용, 변수 이름이 달라도(2021.3 / 6000.x 모양) 적용,
 //     FS_createDataFile 이 buffer 할당보다 앞에 있어도 적용, 0회/2회/한쪽만 어긋나면 통째로 건너뜀, 멱등, CRLF 보존
-//   · 파일 파이프라인(Apply): 명시 꺼짐/exactDataBody 꺼짐/.unityweb/이미 패치된 이름은 건드리지 않고,
+//   · 파일 파이프라인(Apply): 명시 꺼짐/exactDataBody 꺼짐/이미 패치된 이름은 건드리지 않고,
 //     켜져 있으면 Node 로 --check 를 통과한 뒤 ".aitpN-<hash>" 이름으로 옮긴다(Node 없으면 건너뜀)
 //   · 템플릿 계약: ait-datarelease.js 가 로더 패치가 부르는 훅을 정의하고, 읽는 __AIT_PERF 키가 AITPerfFlags 와 일치하며,
 //     index.html 에서 ait-databuf.js 다음·Unity 로더 앞에 정확히 한 번 로드된다
@@ -230,8 +230,9 @@ public class AITLoaderPatcherTests
     }
 
     [Test]
-    public void Apply_UnitywebArtifact_TouchesNothing()
+    public void Apply_UnitywebArtifact_StillPatchesLoader()
     {
+        // loader.js 는 압축되지 않으므로 .unityweb 빌드에서도 패치한다. 앵커가 맞으면 .aitpN 이름으로 옮겨진다(Node 미가용이면 0건).
         string js = Path.Combine(_tempDir, "abc.loader.js");
         File.WriteAllText(js, Synth6000);
         File.WriteAllBytes(Path.Combine(_tempDir, "abc.data.unityweb"), new byte[] { 1, 2, 3 });
@@ -239,9 +240,15 @@ public class AITLoaderPatcherTests
 
         int n = AITLoaderPatcher.Apply(_tempDir, NewConfig(1, -1), renames);
 
-        Assert.AreEqual(0, n);
-        Assert.IsEmpty(renames);
-        Assert.AreEqual(Synth6000, File.ReadAllText(js));
+        if (n == 0)
+        {
+            Assert.Ignore("내장 Node 미가용 — loader 패치 테스트 건너뜀");
+        }
+
+        Assert.AreEqual(1, n);
+        Assert.IsTrue(renames.ContainsKey("abc.loader.js"));
+        Assert.IsTrue(File.Exists(Path.Combine(_tempDir, renames["abc.loader.js"])));
+        Assert.IsTrue(File.Exists(Path.Combine(_tempDir, "abc.data.unityweb")), ".unityweb 파일은 건드리지 않는다.");
     }
 
     [Test]
@@ -346,7 +353,7 @@ public class AITLoaderPatcherTests
         string js = ReadDataRelease();
         string flags = ReadPackageFile("Editor/Package/AITPerfFlags.cs");
 
-        foreach (string key in new[] { "releaseConsumedData", "dataRawSize", "unityweb" })
+        foreach (string key in new[] { "releaseConsumedData", "dataRawSize" })
         {
             Assert.IsTrue(Regex.IsMatch(js, @"perf\." + key + @"\b"), "ait-datarelease.js 가 __AIT_PERF." + key + " 를 읽지 않습니다.");
             StringAssert.Contains("\"" + key + "\"", flags, "AITPerfFlags.ToJson 이 " + key + " 키를 내보내지 않습니다.");

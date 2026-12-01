@@ -335,24 +335,27 @@ public class AITPerfFlagsTests
     }
 
     [Test]
-    public void ApplyBuildPatches_Unityweb_SkipsEverything()
+    public void ApplyBuildPatches_Unityweb_SkipsFrameworkPatch()
     {
+        // 빌드 폴더에 패치할 loader 가 없으므로 loader 패치도 0건이다. framework(.unityweb)는 어떤 경우에도 이름이 바뀌지 않는다.
         string loader = "h.loader.js", data = "h.data.unityweb", framework = "h.framework.js.unityweb", wasm = "h.wasm.unityweb", symbols = null;
         int patched = WebGLBuildCopier.ApplyBuildPatches(_config, _tempDir, true,
             ref loader, ref data, ref framework, ref wasm, ref symbols);
 
         Assert.AreEqual(0, patched);
         Assert.AreEqual("h.framework.js.unityweb", framework);
+        Assert.AreEqual("h.data.unityweb", data);
     }
 
     [Test]
-    public void MeasureDataRawSizeIfEnabled_ReturnsMinusOne_WhenDisabledOrUnityweb()
+    public void MeasureDataRawSizeIfEnabled_ReturnsMinusOne_WhenDisabledOrMissing()
     {
         _config.exactDataBody = 0;
-        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, "h.data.br", false));
+        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, "h.data.br"));
 
         _config.exactDataBody = 1;
-        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, "h.data.unityweb", true));
-        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, "", false));
+        // 파일이 없으면 측정하지 못해 -1(.unityweb 도 같은 경로를 탄다).
+        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, "h.data.unityweb"));
+        Assert.AreEqual(-1L, WebGLBuildCopier.MeasureDataRawSizeIfEnabled(_config, _tempDir, ""));
     }
 }

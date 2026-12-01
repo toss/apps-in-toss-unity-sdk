@@ -736,6 +736,11 @@ namespace AppsInToss
                  "이미 있거나 버전이 달라도 조용히 무시하며 연결은 즉시 닫습니다. 런타임에서는 ?aitidbprewarm=0 으로도 끌 수 있습니다.")]
         public int idbPrewarm = -1;
 
+        [Tooltip("Decompression Fallback(.unityweb) wasm 스트리밍 컴파일: -1 = 자동(활성), 0 = 비활성, 1 = 활성. " +
+                 "브라우저가 Content-Encoding(br/gzip)으로 wasm 을 이미 풀어 준 경우(응답 앞 4바이트가 \\0asm) 로더 대신 WebAssembly.compileStreaming 으로 받으면서 컴파일하고, 로더에는 빈 본문을 돌려줍니다. " +
+                 "Unity 압축 마커가 남은 응답(브라우저가 못 푼 경우)은 기존대로 로더의 JS 해제 경로를 탑니다. Decompression Fallback 이 꺼진 빌드에는 영향이 없습니다.")]
+        public int unitywebWasmStream = -1;
+
         [Tooltip("텍스처 스트리밍 동시 메모리 예산(MB, 기본 16). auto(-1) textureStreaming 은 (스텁 RGBA32 − 원본 GPU 바이트) 합계가 이 예산 안에 들어오는 텍스처만 외부화합니다. " +
                  "0 이하이면 제한 없음, textureStreaming=1 이면 이 값을 무시합니다.")]
         public int textureStreamingMemoryBudgetMB = 16;
@@ -1266,6 +1271,12 @@ namespace AppsInToss
 
         /// <summary>IDBFS 프리워밍 자동 실효값: true. 콜드 부팅에서 IDBFS DB 생성을 head 로 앞당기고, 실패해도 조용히 무시한다.</summary>
         public static bool GetDefaultIdbPrewarm()
+        {
+            return true;
+        }
+
+        /// <summary>.unityweb wasm 스트리밍 컴파일 자동 실효값: true. 브라우저가 풀어 준 응답만 가로채고, 실패하면 전체 재다운로드로 복구한다.</summary>
+        public static bool GetDefaultUnitywebWasmStream()
         {
             return true;
         }

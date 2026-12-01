@@ -27,6 +27,7 @@
 //   lowMemoryTier      bool     저사양 기기 티어 판별 사용(ait-mem.js 가 AITMemory.lowMemTier 를 계산, RAM 부족 기기는 tier 1 하한) 기본 true
 //   pageCacheDeferredPut number tri-state 그대로(-1 자동=WebKit 지연·Chromium 버퍼 put 첫 프레임 뒤 / 0 끔 / 1 모든 엔진). 런타임이 UA 로 자동을 푼다  기본 -1
 //   idbPrewarm         bool     index.html head 에서 IDBFS DB("/idbfs" v21)를 미리 열어 콜드 생성 비용을 부팅 앞으로 뺌     기본 true
+//   unitywebWasmStream bool     .unityweb 빌드에서 브라우저가 이미 푼 wasm 을 compileStreaming 으로 받음(unityweb=false 면 무의미)  기본 true
 //   textureStreamingMemoryBudgetMB number 스트림 텍스처 동시 RGBA32 메모리 예산(MB). 0 이하면 제한 없음               기본 16
 //   audioStreamLoopTranscode bool 루프 클립도 스트림 사본 재인코딩(빌드타임 게이트; 런타임은 로그용)                기본 false
 //   raw                object   설정의 원본 tri-state 값(-1/0/1). 디버깅·로그 전용
@@ -122,6 +123,12 @@ namespace AppsInToss.Editor.Package
             return c == null || Resolve(c.idbPrewarm, AITDefaultSettings.GetDefaultIdbPrewarm());
         }
 
+        /// <summary>.unityweb wasm 스트리밍 컴파일. 자동(-1)은 켜짐, 0 끔, 1 켬. 런타임은 키가 없으면 켠 것으로 본다.</summary>
+        internal static bool EffectiveUnitywebWasmStream(AITEditorScriptObject c)
+        {
+            return c == null || Resolve(c.unitywebWasmStream, AITDefaultSettings.GetDefaultUnitywebWasmStream());
+        }
+
         /// <summary>텍스처 스트리밍 동시 메모리 예산(MB). 0 이하는 0(제한 없음)으로 정규화한다.</summary>
         internal static int EffectiveTextureStreamingMemoryBudgetMB(AITEditorScriptObject c)
         {
@@ -199,6 +206,7 @@ namespace AppsInToss.Editor.Package
             AppendBool(sb, "lowMemoryTier", EffectiveLowMemoryTier(config));
             AppendInt(sb, "pageCacheDeferredPut", EffectivePageCacheDeferredPut(config));
             AppendBool(sb, "idbPrewarm", EffectiveIdbPrewarm(config));
+            AppendBool(sb, "unitywebWasmStream", EffectiveUnitywebWasmStream(config));
             AppendInt(sb, "textureStreamingMemoryBudgetMB", EffectiveTextureStreamingMemoryBudgetMB(config));
             AppendBool(sb, "audioStreamLoopTranscode", EffectiveAudioStreamLoopTranscode(config));
 
@@ -215,6 +223,7 @@ namespace AppsInToss.Editor.Package
             AppendInt(sb, "lowMemoryTier", config != null ? config.lowMemoryTier : -1);
             AppendInt(sb, "pageCacheDeferredPut", config != null ? config.pageCacheDeferredPut : -1);
             AppendInt(sb, "idbPrewarm", config != null ? config.idbPrewarm : -1);
+            AppendInt(sb, "unitywebWasmStream", config != null ? config.unitywebWasmStream : -1);
             AppendInt(sb, "audioStreamLoopTranscode", config != null ? config.audioStreamLoopTranscode : -1);
             sb.Append('}');
 

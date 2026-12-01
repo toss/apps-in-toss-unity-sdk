@@ -724,7 +724,9 @@
         //   mode          'direct'   응답 Response 를 그대로 instantiateStreaming(URL 보존 → V8 code cache 가능)
         //                 'rewrap'   new Response(r.body, application/wasm) 로 재포장해 instantiateStreaming
         //                 'buffered' ArrayBuffer 로 모은 뒤 WebAssembly.instantiate(스트리밍 불가/실패 폴백. fallback 키에 사유)
-        //                 'unityweb' Decompression Fallback 빌드: 로더가 wasm 을 내려받아 직접 적재한다(우리 훅 없음)
+        //                 'unityweb' Decompression Fallback 빌드: 로더가 wasm 을 내려받아 직접 적재한다(응답 앞부분이 Unity 압축 마커라 로더가 JS 로 푼다)
+        //                 'unityweb-stream' Decompression Fallback 빌드지만 브라우저가 Content-Encoding 으로 이미 푼 wasm(앞 4바이트 \0asm):
+        //                                   fetch 래퍼가 compileStreaming 으로 받으며 컴파일하고 로더에는 빈 본문을 준다(__AIT_PERF.unitywebWasmStream 으로 끔)
         //                 'pending'  아직 결정 전
         //   jsDecompress  true = 로더의 JS 디컴프레서가 풀었다(wasm 바이트가 wasm 힙 밖 JS 힙에 압축본+해제본으로 공존), false = 브라우저가 풀었거나 무압축,
         //                 null = 알 수 없음. .unityweb 은 리소스 타이밍의 encoded/decodedBodySize 로 추정한다(교차 출처 TAO 가 없으면 0 → null).
@@ -775,7 +777,8 @@
                         break;
                     }
                 }
-                if (aitWasmPath.mode === 'unityweb') {
+                // 'unityweb-stream' 은 브라우저가 풀었음이 확정이라 건드리지 않는다. 'unityweb' 도 마커로 이미 확정(true)했으면 추정하지 않는다.
+                if (aitWasmPath.mode === 'unityweb' && aitWasmPath.jsDecompress === null) {
                     if (aitWasmPath.enc > 0 && aitWasmPath.dec > 0) {
                         // 디코드 크기가 더 크면 브라우저(Content-Encoding)가 풀었다. 같으면 압축본 그대로 왔으니 로더가 JS 로 푼다.
                         aitWasmPath.jsDecompress = aitWasmPath.dec <= aitWasmPath.enc;
@@ -808,16 +811,20 @@
         //   early-fetch 가 넘기는 선시작 Response 도 fetch() 가 만든 것이라 URL 을 유지한다.
         // → 위 조건 중 하나라도 어긋나면 기존대로 응답 body 를 네이티브 new Response(application/wasm)로
         //   재포장해 두 조건을 동시에 충족시킨다(MIME 문제와 fetch 래퍼 오염 무력화, 단일 다운로드 유지).
-        // .unityweb(JS 디컴프레서) 빌드는 로더가 wasm을 선다운로드하므로 개입하지 않는다.
+        // .unityweb(JS 디컴프레서) 빌드는 로더가 wasm 을 통째로 선다운로드한 뒤 framework 를 실행한다.
+        // 그래서 setupUnitywebStream 이 codeUrl 요청만 가로채 첫 청크를 본다: 앞 4바이트가 \0asm 이면 브라우저가 이미 풀어 준 것이므로
+        // 스트리밍 컴파일을 시작하고 로더에는 빈 본문을 돌려준다(로더의 JS 해제·ArrayBuffer 적재 생략). 마커가 보이면 원래 응답을 그대로 넘긴다.
+        /* AIT-WASM-LOAD:BEGIN */
         (function () {
             var codeUrl = config.codeUrl || '';
             var nativeServed = codeUrl.indexOf('.unityweb') === -1;
             if (!nativeServed) aitWasmPath.mode = 'unityweb'; // 로그/jsDecompress 추정은 첫 프레임의 aitWasmPathFinalize
+            if (!nativeServed) { setupUnitywebStream(); return; }
             var canStream = typeof WebAssembly !== 'undefined'
                 && typeof WebAssembly.instantiateStreaming === 'function'
                 && typeof fetch === 'function'
                 && typeof Response === 'function';
-            if (!nativeServed || !canStream) return;
+            if (!canStream) return;
 
             // wasm 스트리밍 폴백 관측용 헬퍼.
             // window.__AIT_WASM_STREAMING_FALLBACK__ 은 런타임 쪽 에이전트와 공유하는 계약이므로
@@ -961,7 +968,200 @@
                 }
                 return {};
             };
+
+            // .unityweb(Decompression Fallback) 빌드의 wasm 스트리밍 컴파일. 기능 끔/미지원이면 아무것도 설치하지 않아 기존 동작과 같다.
+            // 끄기: __AIT_PERF.unitywebWasmStream === false(0) 또는 ?aitunitywebstream=0.
+            function setupUnitywebStream() {
+                try {
+                    var pf = window.__AIT_PERF;
+                    if (pf && (pf.unitywebWasmStream === false || pf.unitywebWasmStream === 0)) return;
+                } catch (e) {}
+                try { if (new URLSearchParams(location.search).get('aitunitywebstream') === '0') return; } catch (e) {}
+                if (!codeUrl || typeof WebAssembly === 'undefined' || typeof WebAssembly.compileStreaming !== 'function'
+                    || typeof ReadableStream !== 'function' || typeof Response !== 'function'
+                    || typeof fetch !== 'function' || typeof URL !== 'function') return;
+                var codeAbs = null;
+                try { codeAbs = new URL(codeUrl, location.href); } catch (e) { return; }
+
+                var origFetch = window.fetch; // 이 시점까지 설치된 래퍼(페이지 캐시/early-fetch)까지 포함한 fetch
+                // st.ready      codeUrl 을 한 번만 받아 앞부분을 본 결과(프리웜과 로더가 공유)
+                // st.kind       'wasm'(브라우저가 풀어 준 wasm) | 'js'(Unity 마커/그 밖: 로더가 처리) | 'pass'(오류 응답·본문 없음)
+                // st.resp       로더에게 넘길 Response(js/pass). 한 번 넘기면 비운다. 없으면 로더 요청을 새로 fetch 한다
+                // st.modulePromise  wasm 일 때 Promise<Module|null>(컴파일 실패면 null)
+                var st = { ready: null, kind: null, resp: null, modulePromise: null, claimed: false };
+
+                function headBytes(chunks, n) {
+                    var out = [];
+                    for (var i = 0; i < chunks.length && out.length < n; i++) {
+                        for (var j = 0; j < chunks[i].length && out.length < n; j++) out.push(chunks[i][j]);
+                    }
+                    return out;
+                }
+                // 읽어 둔 청크 + 남은 reader 를 이어 붙인 스트림.
+                function joinedStream(chunks, reader) {
+                    var i = 0;
+                    return new ReadableStream({
+                        pull: function (controller) {
+                            if (i < chunks.length) { var c = chunks[i]; chunks[i++] = null; controller.enqueue(c); return; }
+                            return reader.read().then(function (res) {
+                                if (res.done) controller.close(); else controller.enqueue(res.value);
+                            });
+                        },
+                        cancel: function (reason) { try { return reader.cancel(reason); } catch (e) {} }
+                    });
+                }
+
+                // holdForLoader: true 면 wasm 이 아닌 응답을 로더에게 줄 Response 로 보관한다. false(프리웜)면 본문 읽기를 취소하고
+                // 로더가 나중에 새로 받게 한다(숨김 WebView 에서 스트림을 오래 물고 있지 않는다).
+                function startSniff(holdForLoader) {
+                    if (st.ready) return st.ready;
+                    window.__aitMark('wasm-fetch-start');
+                    st.ready = origFetch.call(window, codeUrl, { credentials: 'same-origin' }).then(function (r) {
+                        window.__aitMark('wasm-fetch-response');
+                        try {
+                            aitWasmPath.ct = r.headers.get('content-type');
+                            var ce = r.headers.get('content-encoding');
+                            aitWasmPath.ce = ce ? String(ce).toLowerCase() : null;
+                        } catch (e) {}
+                        if (!r.ok || !r.body || typeof r.body.getReader !== 'function') { st.kind = 'pass'; st.resp = r; return st; }
+                        var reader = r.body.getReader();
+                        var chunks = [], len = 0;
+                        function readHead() {
+                            return reader.read().then(function (res) {
+                                if (res.done) return;
+                                chunks.push(res.value); len += res.value.length;
+                                if (len < 8) return readHead();
+                            });
+                        }
+                        return readHead().then(function () {
+                            var h = headBytes(chunks, 8);
+                            if (h.length >= 4 && h[0] === 0x00 && h[1] === 0x61 && h[2] === 0x73 && h[3] === 0x6d) {
+                                st.kind = 'wasm';
+                                aitWasmPath.mode = 'unityweb-stream';
+                                aitWasmPath.jsDecompress = false;
+                                try {
+                                    st.modulePromise = WebAssembly.compileStreaming(new Response(joinedStream(chunks, reader), {
+                                        status: 200, headers: { 'Content-Type': 'application/wasm' }
+                                    })).then(function (m) { return m; }, function (err) {
+                                        console.warn('[AIT] .unityweb wasm 스트리밍 컴파일 실패:', err);
+                                        markWasmStreamingFallback('unityweb-stream-compile-failed');
+                                        return null;
+                                    });
+                                } catch (err) {
+                                    markWasmStreamingFallback('unityweb-stream-compile-failed');
+                                    st.modulePromise = Promise.resolve(null);
+                                }
+                                return st;
+                            }
+                            // 'UnityWeb' 마커: 브라우저가 못 푼 압축본 → 로더의 JS 디컴프레서가 푼다(기존 동작).
+                            st.kind = 'js';
+                            if (h.length >= 8 && String.fromCharCode.apply(null, h) === 'UnityWeb') aitWasmPath.jsDecompress = true;
+                            if (holdForLoader) {
+                                st.resp = new Response(joinedStream(chunks, reader), { status: r.status, statusText: r.statusText, headers: r.headers });
+                            } else {
+                                try { reader.cancel(); } catch (e) {}
+                            }
+                            return st;
+                        });
+                    });
+                    return st.ready;
+                }
+
+                // 로더의 codeUrl 요청에만 개입하는 fetch 래퍼.
+                var wrapper = function (resource, init) {
+                    var self = this, args = arguments;
+                    var hit = false;
+                    if (!st.claimed) {
+                        try {
+                            var href = typeof resource === 'string' ? resource
+                                : (resource && typeof resource.href === 'string' ? resource.href : (resource && resource.url));
+                            var u = new URL(href, location.href);
+                            var method = String((init && init.method) || (resource && typeof resource === 'object' && resource.method) || 'GET').toUpperCase();
+                            hit = method === 'GET' && u.origin === codeAbs.origin && u.pathname === codeAbs.pathname;
+                        } catch (e) {}
+                    }
+                    if (!hit) return origFetch.apply(this, args);
+                    st.claimed = true;
+                    var fresh = function () { return origFetch.apply(self, args); };
+                    return startSniff(true).then(function (s) {
+                        if (s.kind === 'wasm') {
+                            // 로더에는 빈 본문. Content-Length 를 0 으로 줘서 로더의 길이 경고를 피한다.
+                            return new Response(new Uint8Array(0), { status: 200, headers: { 'Content-Type': 'application/wasm', 'Content-Length': '0' } });
+                        }
+                        var resp = s.resp;
+                        s.resp = null;
+                        return resp || fresh();
+                    }, fresh);
+                };
+                try {
+                    var innerOk = !!origFetch.__aitWrapper || Function.prototype.toString.call(origFetch).indexOf('[native code]') !== -1;
+                    if (innerOk) wrapper.__aitWrapper = true;
+                } catch (e) {}
+                window.fetch = wrapper;
+
+                // 프리웜(ait-prewarm.js)이 숨김 로드 중 미리 컴파일하는 진입점. wasm 이 아니면 null(로더가 정상 경로로 받는다).
+                window.__AIT_UNITYWEB_WASM = {
+                    prewarm: function () {
+                        return startSniff(false).then(function (s) { return s.kind === 'wasm' ? s.modulePromise : null; }, function () { return null; });
+                    }
+                };
+
+                config.instantiateWasm = function (imports, receiveInstance) {
+                    var self = this; // emscripten 이 Module.instantiateWasm(...) 으로 부르므로 Module(wasmBinary 보유)
+                    var done = function (result) { window.__aitMark('wasm-instantiated'); receiveInstance(result.instance, result.module); };
+                    var giveUp = function (err) {
+                        console.error('[AIT] wasm 인스턴스화 최종 실패:', err);
+                        if (typeof unityShowBanner === 'function') unityShowBanner('WebAssembly 인스턴스화에 실패했습니다: ' + err, 'error');
+                    };
+                    // 마지막 수단: codeUrl 을 다시 받아 ArrayBuffer 로 인스턴스화. 이 응답은 브라우저가 이미 푼 상태여야 한다.
+                    var refetch = function (reason) {
+                        markWasmStreamingFallback(reason);
+                        aitWasmPath.fallback = reason;
+                        return origFetch.call(window, codeUrl, { credentials: 'same-origin' }).then(function (r) {
+                            if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + codeUrl);
+                            return r.arrayBuffer();
+                        }).then(function (bytes) {
+                            return WebAssembly.instantiate(bytes, imports);
+                        }).then(done);
+                    };
+                    // 로더가 JS 로 푼 wasm(wasmBinary)을 쓰는 기존 경로.
+                    var fromBinary = function () {
+                        var bin = self && self.wasmBinary;
+                        if (bin && bin.byteLength > 0) return WebAssembly.instantiate(bin, imports).then(done);
+                        return refetch('no-wasm-binary');
+                    };
+                    var fromStream = function () {
+                        var mp = st.modulePromise;
+                        if (!mp) return fromBinary();
+                        return mp.then(function (m) {
+                            if (!m) return refetch('unityweb-stream-compile-failed');
+                            return WebAssembly.instantiate(m, imports).then(function (instance) { done({ instance: instance, module: m }); });
+                        });
+                    };
+                    var prewarmed = null;
+                    try { prewarmed = (window.__AIT_PREWARM && window.__AIT_PREWARM.takeModule) ? window.__AIT_PREWARM.takeModule() : null; } catch (e) {}
+                    var p;
+                    if (prewarmed) {
+                        p = prewarmed.then(function (m) {
+                            if (!m) return fromStream();
+                            return WebAssembly.instantiate(m, imports).then(function (instance) {
+                                aitWasmPath.prewarmed = true;
+                                done({ instance: instance, module: m });
+                            }, function (err) {
+                                console.warn('[AIT-Prewarm] 선컴파일 Module 인스턴스화 실패 — 정상 경로로 폴백:', err);
+                                aitWasmPath.prewarmed = false;
+                                return fromStream();
+                            });
+                        }, fromStream);
+                    } else {
+                        p = fromStream();
+                    }
+                    p.catch(giveUp);
+                    return {};
+                };
+            }
         })();
+        /* AIT-WASM-LOAD:END */
 
         // 모바일 감지 및 최적화
         var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);

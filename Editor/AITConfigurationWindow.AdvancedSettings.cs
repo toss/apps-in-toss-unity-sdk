@@ -222,6 +222,11 @@ namespace AppsInToss.Editor
                 "콜드 첫 실행에서 부팅 중에 만들어지는 Unity 저장소 IndexedDB(/idbfs) 생성을 index.html head 에서 미리 해 둡니다. 이미 있거나 버전이 달라도 조용히 무시합니다. 자동은 활성입니다.",
                 AITDefaultSettings.GetDefaultIdbPrewarm());
 
+            config.unitywebWasmStream = DrawPerfTriState(
+                config.unitywebWasmStream, ".unityweb wasm 스트리밍 컴파일",
+                "Decompression Fallback 빌드에서 브라우저가 Content-Encoding 으로 wasm 을 이미 풀어 준 경우, 로더의 전체 다운로드 대신 스트리밍 컴파일로 받습니다. 브라우저가 못 푼 응답은 기존 JS 해제 경로를 탑니다. 자동은 활성입니다.",
+                AITDefaultSettings.GetDefaultUnitywebWasmStream());
+
             config.audioStreamLoopTranscode = DrawPerfTriState(
                 config.audioStreamLoopTranscode, "루프 오디오 재인코딩",
                 "audioStreamTranscode 가 건너뛰던 루프 클립도 재인코딩합니다. 루프 이음새 청취 검증 전이라 자동은 비활성입니다.",

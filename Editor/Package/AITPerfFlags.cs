@@ -22,12 +22,13 @@
 //   releaseConsumedDataWebKit bool  WebKit 전용 엔진에서도 해제할지. 강제 켬(1)일 때만 true                   기본 false
 //   audioForceCompressed bool   긴 클립 강제 압축 재생(framework 패치로 적용; 런타임은 로그용)               기본 false
 //   audioForceCompressedMinSeconds number  강제 대상 최소 길이(초)                                           기본 10
-//   unityweb           bool     Decompression Fallback(.unityweb) 빌드 여부 — true 면 framework 훅 비활성, data 훅은 본문(UnityWebData1.0 시그니처)으로 판별
+//   unityweb           bool     Decompression Fallback(.unityweb) 빌드 여부 — data 훅은 본문(UnityWebData1.0 시그니처)으로 판별. framework 패치는 audioPatched 가 따로 알린다
 //   audioPatched       bool     framework 패치의 compressed-clip-meta 가 적용됐는지. false 면 런타임이 압축 재생 경로를 쓰지 않는다   기본 false
 //   lowMemoryTier      bool     저사양 기기 티어 판별 사용(ait-mem.js 가 AITMemory.lowMemTier 를 계산, RAM 부족 기기는 tier 1 하한) 기본 true
 //   pageCacheDeferredPut number tri-state 그대로(-1 자동=WebKit 지연·Chromium 버퍼 put 첫 프레임 뒤 / 0 끔 / 1 모든 엔진). 런타임이 UA 로 자동을 푼다  기본 -1
 //   idbPrewarm         bool     index.html head 에서 IDBFS DB("/idbfs" v21)를 미리 열어 콜드 생성 비용을 부팅 앞으로 뺌     기본 true
 //   unitywebWasmStream bool     .unityweb 빌드에서 브라우저가 이미 푼 wasm 을 compileStreaming 으로 받음(unityweb=false 면 무의미)  기본 true
+//   unitywebFrameworkPatch bool .unityweb framework 를 풀어 패치하고 마커를 다시 붙임(빌드타임 게이트; 런타임은 로그용)   기본 true
 //   textureStreamingMemoryBudgetMB number 스트림 텍스처 동시 RGBA32 메모리 예산(MB). 0 이하면 제한 없음               기본 16
 //   audioStreamLoopTranscode bool 루프 클립도 스트림 사본 재인코딩(빌드타임 게이트; 런타임은 로그용)                기본 false
 //   raw                object   설정의 원본 tri-state 값(-1/0/1). 디버깅·로그 전용
@@ -129,6 +130,12 @@ namespace AppsInToss.Editor.Package
             return c == null || Resolve(c.unitywebWasmStream, AITDefaultSettings.GetDefaultUnitywebWasmStream());
         }
 
+        /// <summary>.unityweb framework 패치. 자동(-1)은 켜짐, 0 끔, 1 켬. 빌드 타임 게이트라 런타임은 로그용으로만 읽는다.</summary>
+        internal static bool EffectiveUnitywebFrameworkPatch(AITEditorScriptObject c)
+        {
+            return c == null || Resolve(c.unitywebFrameworkPatch, AITDefaultSettings.GetDefaultUnitywebFrameworkPatch());
+        }
+
         /// <summary>텍스처 스트리밍 동시 메모리 예산(MB). 0 이하는 0(제한 없음)으로 정규화한다.</summary>
         internal static int EffectiveTextureStreamingMemoryBudgetMB(AITEditorScriptObject c)
         {
@@ -207,6 +214,7 @@ namespace AppsInToss.Editor.Package
             AppendInt(sb, "pageCacheDeferredPut", EffectivePageCacheDeferredPut(config));
             AppendBool(sb, "idbPrewarm", EffectiveIdbPrewarm(config));
             AppendBool(sb, "unitywebWasmStream", EffectiveUnitywebWasmStream(config));
+            AppendBool(sb, "unitywebFrameworkPatch", EffectiveUnitywebFrameworkPatch(config));
             AppendInt(sb, "textureStreamingMemoryBudgetMB", EffectiveTextureStreamingMemoryBudgetMB(config));
             AppendBool(sb, "audioStreamLoopTranscode", EffectiveAudioStreamLoopTranscode(config));
 
@@ -224,6 +232,7 @@ namespace AppsInToss.Editor.Package
             AppendInt(sb, "pageCacheDeferredPut", config != null ? config.pageCacheDeferredPut : -1);
             AppendInt(sb, "idbPrewarm", config != null ? config.idbPrewarm : -1);
             AppendInt(sb, "unitywebWasmStream", config != null ? config.unitywebWasmStream : -1);
+            AppendInt(sb, "unitywebFrameworkPatch", config != null ? config.unitywebFrameworkPatch : -1);
             AppendInt(sb, "audioStreamLoopTranscode", config != null ? config.audioStreamLoopTranscode : -1);
             sb.Append('}');
 

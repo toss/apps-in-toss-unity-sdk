@@ -7,7 +7,7 @@
 //   · 건너뛰기: 앵커 0회/2회, 그룹 안 앵커 하나라도 어긋나면 그룹 통째로, 선행 그룹 미적용 시 prologue
 //   · 멱등: 이미 패치된 텍스트는 그대로
 //   · literal 굽기(force/minSec), '$' 안전, payload 정리
-//   · 파일 파이프라인(Apply): .unityweb/이미 패치된 이름/설정 0 은 건드리지 않고,
+//   · 파일 파이프라인(Apply): .data.unityweb/이미 패치된 이름/설정 0/unitywebFrameworkPatch=0 은 건드리지 않고,
 //     Node 가 있으면 실제 .br/.gz/무압축 합성 framework 를 풀어 패치→검증→재압축→.aitpN rename 까지 확인
 //   · stacktrace-lazy: Error.js 머리말 모양의 합성 텍스트로 적용·멱등·건너뛰기·오디오 독립·괄호 스캔·tri-state·
 //     (Node 가 있으면) 패치 결과를 실제로 실행해 지연 계산과 setter 확인
@@ -369,7 +369,8 @@ public class AITFrameworkPatcherTests
     [TestCase("a.framework.js.gz", "gz")]
     [TestCase("a.framework.js", "none")]
     [TestCase("a.FRAMEWORK.JS.BR", "br")]
-    [TestCase("a.framework.js.unityweb", null)]
+    [TestCase("a.framework.js.unityweb", "unityweb")]
+    [TestCase("a.data.unityweb", null)]
     [TestCase("a.loader.js", null)]
     [TestCase("a.data.br", null)]
     [TestCase("", null)]
@@ -469,6 +470,23 @@ public class AITFrameworkPatcherTests
     // ─────────────────────────── 파일 파이프라인: Node 불필요한 건너뛰기 경로 ───────────────────────────
 
     [Test]
+    public void Apply_UnitywebFrameworkPatchZero_LeavesUnitywebFramework()
+    {
+        // Node·코덱을 부르기 전에 걸러지므로 내용은 아무 바이트여도 된다.
+        string uw = Path.Combine(_tempDir, "h.framework.js.unityweb");
+        File.WriteAllBytes(uw, new byte[] { 7, 8, 9 });
+        var renames = new Dictionary<string, string>();
+        var config = NewConfig(1);
+        config.unitywebFrameworkPatch = 0;
+
+        int n = AITFrameworkPatcher.Apply(_tempDir, config, renames);
+
+        Assert.AreEqual(0, n);
+        Assert.IsEmpty(renames);
+        CollectionAssert.AreEqual(new byte[] { 7, 8, 9 }, File.ReadAllBytes(uw));
+    }
+
+    [Test]
     public void Apply_UnitywebPresent_TouchesNothing()
     {
         string br = Path.Combine(_tempDir, "h.framework.js.br");
@@ -527,6 +545,7 @@ public class AITFrameworkPatcherTests
     [TestCase("none")]
     [TestCase("gz")]
     [TestCase("br")]
+    [TestCase("unityweb")]
     public void Apply_PatchesRenamesAndRecompresses(string kind)
     {
         RequireNode(out string node);
@@ -672,6 +691,13 @@ public class AITFrameworkPatcherTests
             return name;
         }
 
+        if (kind == "unityweb")
+        {
+            Assert.IsTrue(AITUnitywebCodec.EncodeWithMarker(node, AITUnitywebCodec.ResolveCodecPath(), raw, dest, AITUnitywebCodec.ResolveUnityBrotliPath(), out _, out string encErr), encErr);
+            File.Delete(raw);
+            return name;
+        }
+
         RunUtil(node, kind == "br" ? "enc-br" : "enc-gz", raw, dest);
         File.Delete(raw);
         return name;
@@ -685,6 +711,12 @@ public class AITFrameworkPatcherTests
         }
 
         string raw = Path.Combine(_tempDir, "dec-" + Guid.NewGuid().ToString("N").Substring(0, 6) + ".js");
+        if (kind == "unityweb")
+        {
+            Assert.IsTrue(AITUnitywebCodec.Decode(node, AITUnitywebCodec.ResolveCodecPath(), path, raw, out string decErr), decErr);
+            return File.ReadAllText(raw, new UTF8Encoding(false));
+        }
+
         RunUtil(node, kind == "br" ? "dec-br" : "dec-gz", path, raw);
         return File.ReadAllText(raw, new UTF8Encoding(false));
     }

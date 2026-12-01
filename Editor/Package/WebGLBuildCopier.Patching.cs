@@ -10,8 +10,9 @@ namespace AppsInToss.Editor.Package
         /// <summary>
         /// Decompression Fallback(.unityweb) 빌드인지 판별한다. 빌드 마커 값 외에 실제 파일 확장자도 본다
         /// (마커가 없는 수동 빌드 대응). .unityweb 은 JS 디컴프레서가 감지 마커로 쓰는 포맷이라
-        /// 재압축과 framework 패치는 하면 안 된다(AITBrotliCompressor 의 가드와 같은 이유).
-        /// 압축 안 된 loader 패치와 data 크기 측정·재포장(런타임이 본문으로 판별)은 .unityweb 에서도 한다.
+        /// q11 재압축은 하면 안 된다(AITBrotliCompressor 의 가드와 같은 이유).
+        /// framework 패치는 풀어서 패치한 뒤 Unity 마커를 다시 붙여 .unityweb 로 둔다(AITUnitywebCodec, unitywebFrameworkPatch 로 끈다).
+        /// 압축 안 된 loader 패치와 data 크기 측정·재포장(런타임이 본문으로 판별)도 .unityweb 에서 한다.
         /// </summary>
         internal static bool IsUnitywebBuild(bool decompressionFallback, params string[] buildFileNames)
         {
@@ -36,7 +37,8 @@ namespace AppsInToss.Editor.Package
         ///
         /// 패치 실패는 빌드를 막지 않는다(fail-open): 패처가 던진 예외는 경고로 남기고 그 패처만 건너뛴다.
         /// </summary>
-        /// <param name="unitywebBuild">true 면 framework 패치를 건너뛰고 loader 패치(압축 안 된 *.loader.js)만 한다(<see cref="IsUnitywebBuild"/>).</param>
+        /// <param name="unitywebBuild">Decompression Fallback(.unityweb) 빌드 여부(<see cref="IsUnitywebBuild"/>). 로그용이다. framework(.unityweb) 패치 여부는
+        /// AITFrameworkPatcher 가 파일 확장자와 config.unitywebFrameworkPatch 로 정한다.</param>
         /// <returns>패치를 적용한 파일 수 합계.</returns>
         internal static int ApplyBuildPatches(
             AITEditorScriptObject config,
@@ -53,19 +55,17 @@ namespace AppsInToss.Editor.Package
 
             if (unitywebBuild)
             {
-                // framework.js.unityweb 는 JS 디컴프레서가 감지하는 마커 포맷이라 패치하지 않는다. loader.js 는 압축되지 않으므로 패치할 수 있다.
-                Debug.Log("[AIT] Decompression Fallback(.unityweb) 빌드 — framework 패치를 건너뛰고 loader 패치만 합니다.");
+                // framework.js.unityweb 는 풀어서 패치하고 Unity 마커를 다시 붙인다(실패하면 원본 유지). loader.js 는 압축되지 않아 그대로 패치한다.
+                Debug.Log("[AIT] Decompression Fallback(.unityweb) 빌드 — framework 는 풀어서 패치하고 Unity 마커를 다시 붙입니다.");
             }
-            else
+
+            try
             {
-                try
-                {
-                    patched += AITFrameworkPatcher.Apply(buildSrc, config, renames);
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[AIT] framework 패치 실패 — 패치 없이 계속합니다: {ex.GetType().Name}: {ex.Message}");
-                }
+                patched += AITFrameworkPatcher.Apply(buildSrc, config, renames);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[AIT] framework 패치 실패 — 패치 없이 계속합니다: {ex.GetType().Name}: {ex.Message}");
             }
 
             try

@@ -1397,6 +1397,7 @@ namespace AppsInToss.Editor
             if (config.pageCacheDeferredPut >= 0) count++;
             if (config.idbPrewarm >= 0 && (config.idbPrewarm == 1) != AITDefaultSettings.GetDefaultIdbPrewarm()) count++;
             if (config.unitywebWasmStream >= 0 && (config.unitywebWasmStream == 1) != AITDefaultSettings.GetDefaultUnitywebWasmStream()) count++;
+            if (config.unitywebFrameworkPatch >= 0 && (config.unitywebFrameworkPatch == 1) != AITDefaultSettings.GetDefaultUnitywebFrameworkPatch()) count++;
             if (config.audioStreamLoopTranscode >= 0 && (config.audioStreamLoopTranscode == 1) != AITDefaultSettings.GetDefaultAudioStreamLoopTranscode()) count++;
             if (config.textureStreamingMemoryBudgetMB != AITDefaultSettings.DefaultTextureStreamingMemoryBudgetMB) count++;
             if (config.textureStreamKeepGpuFormat >= 0 && (config.textureStreamKeepGpuFormat == 1) != AITDefaultSettings.GetDefaultTextureStreamKeepGpuFormat()) count++;
@@ -1653,6 +1654,7 @@ namespace AppsInToss.Editor
             config.pageCacheDeferredPut = -1;
             config.idbPrewarm = -1;
             config.unitywebWasmStream = -1;
+            config.unitywebFrameworkPatch = -1;
             config.audioStreamLoopTranscode = -1;
             config.textureStreamingMemoryBudgetMB = AITDefaultSettings.DefaultTextureStreamingMemoryBudgetMB;
             config.textureStreamKeepGpuFormat = -1;

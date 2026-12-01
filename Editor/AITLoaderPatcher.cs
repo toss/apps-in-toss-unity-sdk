@@ -18,7 +18,7 @@
 //  - 멱등: 이미 훅 이름이 있으면 아무것도 하지 않는다.
 //  - 결과가 `node --check` 를 통과할 때만 채택한다. Node 가 없으면 패치하지 않는다. 어떤 실패도 예외를 밖으로 던지지 않는다(fail-open).
 //  - releaseConsumedData 가 꺼져 있거나(자동 = 켜짐), exactDataBody 가 꺼져 있으면(.data 크기가 정확하지 않으면 훅이 아무것도 못 한다) 건드리지 않는다.
-//  - Decompression Fallback(.unityweb)은 호출부가 거르고, 여기서도 .unityweb 가 있으면 건너뛴다.
+//  - Decompression Fallback(.unityweb) 빌드에서도 패치한다(loader.js 는 압축되지 않는다). 런타임 훅은 data 가 브라우저에 의해 풀려 정확한 크기로 올 때만 동작한다.
 //  - 패치한 파일은 AITPatchedFileNaming 의 ".aitpN-<hash>" 이름으로 옮기고 옛 이름 → 새 이름을 renames 에 기록한다.
 //  - Unity 원본 소스 텍스트를 저장소에 두지 않는다(공개 저장소). 앵커는 매칭에 필요한 짧은 패턴만 쓴다.
 // -----------------------------------------------------------------------
@@ -207,12 +207,6 @@ namespace AppsInToss.Editor
             foreach (string path in Directory.GetFiles(buildDir))
             {
                 string name = Path.GetFileName(path);
-                if (name.EndsWith(".unityweb", StringComparison.OrdinalIgnoreCase))
-                {
-                    Debug.Log("[AIT-DataRelease] .unityweb 산출물이 있어 loader 패치를 건너뜁니다.");
-                    return 0;
-                }
-
                 if (IsLoaderFile(name) && !AITPatchedFileNaming.IsPatched(name))
                 {
                     targets.Add(path);

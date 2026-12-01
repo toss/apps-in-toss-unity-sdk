@@ -155,10 +155,11 @@ namespace AppsInToss.Editor.Package
             // index.html 치환보다 앞 — 이어야 한다. 패처는 파일명에 .aitpN 접미사를 붙여 rename 하므로
             // (AITPatchedFileNaming) 이후 단계가 읽는 이름 변수(loaderFile 등)가 여기서 갱신돼야 하고,
             // page cache·warm manifest 는 해시 파일명을 캐시 키로 쓰기 때문에 최종 이름이 정해진 뒤에 돌아야 한다.
-            // .unityweb(Decompression Fallback)은 감지 마커 때문에 패치·재포장 대상이 아니다.
+            // .unityweb(Decompression Fallback)은 감지 마커 때문에 framework 패치 대상이 아니다. loader 패치와 data 크기 측정은 한다
+            // (런타임 ait-databuf 가 본문 앞부분으로 브라우저가 푼 응답인지 판별해 재포장한다).
             bool unitywebBuild = IsUnitywebBuild(decompressionFallback, loaderFile, dataFile, frameworkFile, wasmFile);
             ApplyBuildPatches(config, buildSrc, unitywebBuild, ref loaderFile, ref dataFile, ref frameworkFile, ref wasmFile, ref symbolsFile);
-            long dataRawSize = MeasureDataRawSizeIfEnabled(config, buildSrc, dataFile, unitywebBuild);
+            long dataRawSize = MeasureDataRawSizeIfEnabled(config, buildSrc, dataFile);
             string perfFlagsJson = AITPerfFlags.ToJson(config, dataRawSize, unitywebBuild, !unitywebBuild && AITFrameworkPatcher.LastApplyClipMetaApplied);
 
             // Early Fetch 캐시명(BuildDataCacheName)의 콘텐츠 버스팅 기준 크기는 재인코딩 훅 실행 '전'에

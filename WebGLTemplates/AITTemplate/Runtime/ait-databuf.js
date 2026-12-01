@@ -13,7 +13,8 @@
  * === 크로스 파일 계약 ===
  *  - window.__AIT_PERF (index.html head 맨 위 인라인 스크립트가 정의, 이 파일보다 먼저 실행됨)
  *      읽는 키: exactDataBody(기본 true), dataRawSize(압축 해제 크기 바이트, 없거나 <=0 이면 재포장 안 함),
- *      unityweb(true 면 아무것도 하지 않음), releaseConsumedData(이 파일에서는 아직 쓰지 않음 — 후속 배치).
+ *      unityweb(true 면 Decompression Fallback 빌드 — 응답 본문을 앞 16바이트로 판별해 풀린 data 일 때만 재포장),
+ *      releaseConsumedData(이 파일에서는 아직 쓰지 않음 — 후속 배치).
  *      객체가 없거나 키가 없으면 기본값으로 동작한다(fail-open).
  *  - window.__AIT_DATABUF.configure(config)
  *      index.html 이 __AIT_PP.configure(config) 직후, createUnityInstance 이전에 호출한다. 던져도 부팅은 계속된다.
@@ -26,12 +27,22 @@
  *    new Response(res.body, {status, statusText, headers: 원본에서 content-encoding/length 만 바꾼 사본})
  *  로 돌려준다. 본문은 원본과 같은 ReadableStream 이라 복사가 없다.
  *  다음 경우에는 응답을 그대로 돌려준다(no-op).
- *   - exactDataBody 꺼짐, RAW 미상(<=0), .unityweb(Decompression Fallback) 빌드
+ *   - exactDataBody 꺼짐, RAW 미상(<=0)
+ *   - .unityweb(Decompression Fallback) 빌드에서 본문이 아직 Unity brotli 마커 압축 상태인 응답(CDN 이 Content-Encoding 없이 원본을
+ *     준 경우 — 로더가 JS Worker 로 푼다). 본문을 건드리지 않고 같은 바이트를 그대로 돌려준다.
  *   - Content-Encoding 없이 Content-Length 가 이미 있는 응답(레거시 early-fetch 의 완결 버퍼 재합성, 캐시 히트 등:
  *     이미 정확한 크기). dataCaching 경로도 여기에 해당한다. 레거시 early-fetch 는 이 응답의 본문을 이미 받은
  *     버퍼를 한 번 enqueue 하는 스트림(복사 0)으로 만들어 주므로 이 층이 더 할 일이 없다(WebGLBuildCopier.EarlyFetch.cs).
  *   - ok 가 아니거나 body 가 없는 응답, Response/Headers/fetch 가 없는 환경, 그 밖의 모든 예외(fail-open)
  *  RAW 가 낡아도(실제 크기와 다르면) 로더의 종전 overflow/slice 경로로 돌아갈 뿐 실패하지 않는다.
+ *
+ *
+ * === .unityweb(Decompression Fallback) ===
+ *  CDN 은 Accept-Encoding 에 br 이 있으면 .unityweb 에 Content-Encoding: br 을 붙여 주고(브라우저가 풀면 마커가 사라져 일반 data 가 된다),
+ *  없으면 원본(마커 + brotli)을 그대로 준다. 교차 출처에서는 Content-Encoding/Content-Length 가 CORS 로 가려질 수 있어 헤더만으로는 판별할 수 없다.
+ *  (Content-Length 는 CORS 안전 목록이라 보이지만 압축 크기다.) 그래서 unityweb 빌드는 본문 앞 16바이트를 먼저 읽어 "UnityWebData1.0\0" 로 시작하면(= 풀린 data) 재포장하고 아니면 그대로 둔다.
+ *  앞 청크는 스트림 앞에 다시 끼워 넣어(복사 없음) 어느 쪽이든 로더는 같은 바이트를 받는다.
+ *  RAW 는 빌드 타임에 .unityweb 를 풀어 잰 값이다(Unity 마커 메타데이터 블록은 표준 brotli 디코더가 무시한다).
  *
  *  조기 fetch/페이지 캐시가 응답에 붙인 표식은 새 Response 로 옮긴다.
  *   - window.__aitNonNetworkResp(WeakSet): 멤버십을 복사(index.html 의 wasm 판정이 네트워크 직출 여부를 가린다)
@@ -73,6 +84,9 @@
         lastEncoding: '',
         lastContentLength: '',
         lastResult: '',
+        // .unityweb 빌드의 본문 판별 결과: '' | 'data'(풀린 data) | 'compressed'(마커 brotli, 그대로 통과)
+        unityweb: false,
+        sniff: '',
         // 저메모리 tier data 보류(진단용)
         tier: 0,
         deferInstalled: false,
@@ -159,6 +173,54 @@
         } catch (e) { /* ignore */ }
     }
 
+
+    // 풀린 Unity data 의 시작 바이트: "UnityWebData1.0\0" (16바이트).
+    var DATA_MAGIC = [0x55, 0x6e, 0x69, 0x74, 0x79, 0x57, 0x65, 0x62, 0x44, 0x61, 0x74, 0x61, 0x31, 0x2e, 0x30, 0x00];
+
+    function startsWithMagic(chunks) {
+        var idx = 0;
+        for (var c = 0; c < chunks.length; c++) {
+            var v = chunks[c];
+            for (var i = 0; i < v.length && idx < DATA_MAGIC.length; i++, idx++) {
+                if (v[i] !== DATA_MAGIC[idx]) return false;
+            }
+        }
+        return idx >= DATA_MAGIC.length;
+    }
+
+    // 읽어 둔 청크를 먼저 내보내고 나머지는 reader 에서 이어 읽는 스트림. 바이트는 복사하지 않는다.
+    function replayStream(chunks, reader) {
+        var queue = chunks.slice();
+        return new ReadableStream({
+            pull: function (ctrl) {
+                if (queue.length) { ctrl.enqueue(queue.shift()); return; }
+                return reader.read().then(function (r) {
+                    if (r.done) ctrl.close(); else ctrl.enqueue(r.value);
+                });
+            },
+            cancel: function (reason) { return reader.cancel(reason); }
+        });
+    }
+
+    // 본문 앞 16바이트를 읽어 풀린 data 인지 판별한다. { data: bool, body: 같은 바이트를 다시 내보내는 스트림 }
+    function sniffBody(res) {
+        var reader = res.body.getReader();
+        var chunks = [];
+        var have = 0;
+        function step() {
+            if (have >= DATA_MAGIC.length) return Promise.resolve(false);
+            return reader.read().then(function (r) {
+                if (r.done) return true;
+                chunks.push(r.value);
+                have += r.value.length;
+                return have >= DATA_MAGIC.length ? false : step();
+            });
+        }
+        return step().then(function () {
+            return { data: startsWithMagic(chunks), body: replayStream(chunks, reader) };
+        });
+    }
+
     // 응답 1건을 판정하고 필요하면 재포장한다. 던지지 않는다(호출부가 fail-open 으로도 감싼다).
     function rewrap(res, raw) {
         state.matched++;
@@ -177,7 +239,9 @@
         state.lastEncoding = ceToken;
         state.lastContentLength = cl === null ? '' : String(cl);
 
-        if (!ceToken && cl !== null) {
+        // .unityweb 는 교차 출처에서 Content-Encoding 이 가려져도 Content-Length 는 보인다(CORS 안전 목록). 그때 길이는 압축 크기일 수 있어
+        // 길이가 RAW 와 같을 때만 정확하다고 본다. 그 밖에는 아래에서 본문으로 판별한다.
+        if (!ceToken && cl !== null && (!state.unityweb || Number(cl) === raw)) {
             // 압축 전송이 아니고 길이도 이미 아는 응답(캐시 히트, 레거시 early-fetch 의 완결 버퍼 등). 이미 정확하다.
             state.skipped++;
             state.lastResult = 'skip:already-exact';
@@ -197,6 +261,32 @@
             return res;
         }
 
+        if (state.unityweb) {
+            // .unityweb: 헤더로는 브라우저가 풀었는지 알 수 없다(교차 출처에서 숨겨짐). 본문 앞부분으로 판별한다.
+            if (typeof ReadableStream !== 'function') {
+                state.skipped++;
+                state.lastResult = 'skip:no-readablestream';
+                return res;
+            }
+            return sniffBody(res).then(function (s) {
+                if (!s.data) {
+                    // 마커 brotli 원본 — 로더가 JS 로 푼다. 같은 바이트를 그대로 돌려준다(헤더도 그대로).
+                    state.sniff = 'compressed';
+                    state.skipped++;
+                    state.lastResult = 'skip:unityweb-compressed';
+                    logOnce('skip-uw', '재포장 건너뜀: .unityweb 본문이 아직 압축 상태(로더가 JS 로 해제)');
+                    var same = new Response(s.body, { status: res.status, statusText: res.statusText, headers: res.headers });
+                    carryMarkers(res, same);
+                    return same;
+                }
+                state.sniff = 'data';
+                return finishRewrap(res, raw, ceToken, cl, s.body);
+            });
+        }
+        return finishRewrap(res, raw, ceToken, cl, res.body);
+    }
+
+    function finishRewrap(res, raw, ceToken, cl, body) {
         var nh = new Headers();
         res.headers.forEach(function (value, key) {
             if (key === 'content-encoding' || key === 'content-length') return;
@@ -205,7 +295,7 @@
         nh.set('Content-Length', String(raw));
 
         // 본문은 같은 ReadableStream 이다(복사 없음). 생성자가 던지면 body 는 아직 잠기지 않았으므로 원본을 그대로 돌려줄 수 있다.
-        var out = new Response(res.body, { status: res.status, statusText: res.statusText, headers: nh });
+        var out = new Response(body, { status: res.status, statusText: res.statusText, headers: nh });
         carryMarkers(res, out);
 
         state.rewrapped++;
@@ -235,7 +325,7 @@
         }
 
         if (!enabled) return skip('exactDataBody=off');
-        if (perf.unityweb === true) return skip('Decompression Fallback(.unityweb) 빌드');
+        state.unityweb = perf.unityweb === true;
         if (!(raw > 0)) return skip('data 압축 해제 크기(dataRawSize)를 모름(' + raw + ')');
         if (typeof window.fetch !== 'function' || typeof Response !== 'function' || typeof Headers !== 'function') {
             return skip('fetch/Response/Headers 미지원');
@@ -244,7 +334,7 @@
         var cfg = config || window.unityConfig;
         var dataUrlRaw = cfg && cfg.dataUrl;
         if (!dataUrlRaw || typeof dataUrlRaw !== 'string') return skip('config.dataUrl 없음');
-        if (/\.unityweb(\?|#|$)/i.test(dataUrlRaw)) return skip('data 가 .unityweb 확장자');
+        if (/\.unityweb(\?|#|$)/i.test(dataUrlRaw)) state.unityweb = true; // 플래그가 빠진 수동 빌드도 본문 판별 경로를 탄다
 
         var dataUrl = toUrl(dataUrlRaw);
         if (!dataUrl) return skip('config.dataUrl 해석 실패: ' + dataUrlRaw);
@@ -260,7 +350,18 @@
             if (!match) return p; // 다른 요청은 하위 fetch 의 promise 를 그대로 돌려준다(동작 변화 없음).
             return p.then(function (res) {
                 try {
-                    return rewrap(res, raw);
+                    var out = rewrap(res, raw);
+                    if (out && typeof out.then === 'function') {
+                        // .unityweb 본문 판별은 비동기다. 이미 본문을 읽기 시작했으므로 원본으로 되돌릴 수 없고 오류는 그대로 전파한다
+                        // (원래 fetch 도 같은 스트림 오류로 실패했을 것이다).
+                        return out.then(null, function (e) {
+                            state.skipped++;
+                            state.lastResult = 'error:' + (e && e.message);
+                            logOnce('error', '본문 판별 실패: ' + (e && e.message), 'warn');
+                            throw e;
+                        });
+                    }
+                    return out;
                 } catch (e) {
                     // fail-open: 재포장 도중 예외 → 원본 응답을 그대로 로더에 준다.
                     state.skipped++;

@@ -22,7 +22,7 @@
 //   releaseConsumedDataWebKit bool  WebKit 전용 엔진에서도 해제할지. 강제 켬(1)일 때만 true                   기본 false
 //   audioForceCompressed bool   긴 클립 강제 압축 재생(framework 패치로 적용; 런타임은 로그용)               기본 false
 //   audioForceCompressedMinSeconds number  강제 대상 최소 길이(초)                                           기본 10
-//   unityweb           bool     Decompression Fallback(.unityweb) 빌드 여부 — true 면 data/framework 훅 비활성
+//   unityweb           bool     Decompression Fallback(.unityweb) 빌드 여부 — true 면 framework 훅 비활성, data 훅은 본문(UnityWebData1.0 시그니처)으로 판별
 //   audioPatched       bool     framework 패치의 compressed-clip-meta 가 적용됐는지. false 면 런타임이 압축 재생 경로를 쓰지 않는다   기본 false
 //   lowMemoryTier      bool     저사양 기기 티어 판별 사용(ait-mem.js 가 AITMemory.lowMemTier 를 계산, RAM 부족 기기는 tier 1 하한) 기본 true
 //   pageCacheDeferredPut number tri-state 그대로(-1 자동=WebKit 지연·Chromium 버퍼 put 첫 프레임 뒤 / 0 끔 / 1 모든 엔진). 런타임이 UA 로 자동을 푼다  기본 -1

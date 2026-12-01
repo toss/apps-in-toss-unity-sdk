@@ -7,7 +7,10 @@
 // Content-Length=RAW 로 다시 감싸 로더가 버퍼를 한 번만 잡게 한다.
 //
 // 측정 방식(파일명 접미사로 판정 — Unity 가 압축 형식에 따라 .br/.gz 를 붙인다):
-//  · .unityweb  → -1  (Decompression Fallback 산출물. brotli 감지 마커가 박혀 있어 이 경로는 쓰지 않는다)
+//  · .unityweb  → Decompression Fallback 산출물. Unity 마커("UnityWeb Compressed Content (brotli)")는 brotli 메타데이터 블록이라
+//                 표준 디코더가 그냥 건너뛴다(실제 빌드 산출물로 확인). 그래서 .br 과 같은 Node 스트리밍 디코드로 잰다.
+//                 brotli 로 안 풀리면 gzip(Unity 가 gzip 폴백도 .unityweb 로 낸다)을 시도하고, 그래도 안 되면 -1.
+//                 CDN 이 Content-Encoding: br 로 서빙해 브라우저가 푼 응답의 크기가 이 값이다(ait-databuf.js 가 본문으로 판별).
 //  · .br        → 내장 Node 의 zlib 스트리밍 디코드로 바이트 수만 센다(메모리에 올리지 않음). Node 미가용이면 -1.
 //                 Unity Editor mono BCL 에는 BrotliStream 이 없을 수 있어(AITBrotliCompressor 주석 참고) Node 에 위임한다.
 //  · .gz        → System.IO.Compression.GZipStream 스트리밍 카운트
@@ -42,7 +45,7 @@ namespace AppsInToss.Editor
             Brotli,
             /// <summary>.gz</summary>
             Gzip,
-            /// <summary>.unityweb (Decompression Fallback). 측정 대상이 아니다.</summary>
+            /// <summary>.unityweb (Decompression Fallback). Unity 마커가 붙은 brotli(또는 gzip).</summary>
             Unityweb,
         }
 
@@ -83,8 +86,12 @@ namespace AppsInToss.Editor
                 switch (encoding)
                 {
                     case DataEncoding.Unityweb:
-                        // Decompression Fallback(.unityweb) 는 로더가 직접 풀므로 이 최적화 대상이 아니다.
-                        return -1;
+                        raw = MeasureBrotli(dataPath);
+                        if (raw <= 0)
+                        {
+                            raw = MeasureGzip(dataPath);
+                        }
+                        break;
                     case DataEncoding.Brotli:
                         raw = MeasureBrotli(dataPath);
                         break;

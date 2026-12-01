@@ -148,7 +148,6 @@ test.describe('ait-datarelease', () => {
       ['객체 없음', undefined],
       ['키 없음', {}],
       ['releaseConsumedData=false', { releaseConsumedData: false, dataRawSize: 100 }],
-      ['unityweb', { releaseConsumedData: true, dataRawSize: 100, unityweb: true }],
       ['dataRawSize 미상', { releaseConsumedData: true, dataRawSize: -1 }],
       ['dataRawSize 문자열', { releaseConsumedData: true, dataRawSize: '100' }],
     ]);
@@ -160,6 +159,18 @@ test.describe('ait-datarelease', () => {
       expect(hook.created(undefined, 'a'), label).toBeUndefined();
       expect(hook.getState().allocated, label).toBe(false);
     }
+  });
+
+  test('.unityweb 빌드도 d 가 RAW 와 같을 때만 alloc 한다(브라우저가 푼 응답은 재포장돼 d=RAW, JS 해제 경로는 d=압축 크기)', () => {
+    const perf = { releaseConsumedData: true, dataRawSize: 1000, unityweb: true };
+    const a = load(perf);
+    expect(a.hook.alloc(1000, { url: '' }), 'CE br 로 풀린 응답').not.toBeNull();
+    expect(a.hook.getState().allocated).toBe(true);
+    const b = load(perf);
+    expect(b.hook.alloc(400, { url: '' }), 'Content-Encoding 없는 마커 brotli(로더가 JS 로 해제)').toBeNull();
+    expect(b.hook.getState().allocated).toBe(false);
+    const node = makeNode(new Uint8Array(4));
+    expect(b.hook.created(node, 'a')).toBe(node);
   });
 
   test('d 가 RAW 와 다르면 alloc 은 null 이다(압축 전송 크기 등)', () => {

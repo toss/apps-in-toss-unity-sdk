@@ -79,9 +79,13 @@ async function bootAndCollect(browser, port, host = '127.0.0.1') {
   }));
   let results = apiResults;
   if (typeof results === 'string') { try { results = JSON.parse(results); } catch {} }
+  const wasmPath = await page.evaluate(() => {
+    const w = /** @type {any} */ (window).__AIT_WASM_PATH;
+    return w ? { mode: w.mode, jsDecompress: w.jsDecompress, fallback: w.fallback || null } : null;
+  });
 
   await context.close();
-  return { buildResponses, errors, workerCount, results };
+  return { buildResponses, errors, workerCount, results, wasmPath };
 }
 
 test.describe.serial('Brotli + Decompression Fallback', () => {
@@ -108,7 +112,9 @@ test.describe.serial('Brotli + Decompression Fallback', () => {
     test.setTimeout(420000);
     const server = await startStaticServer(DIST_WEB, STATIC_PORT);
     try {
-      const { buildResponses, errors, workerCount, results } = await bootAndCollect(browser, STATIC_PORT);
+      const { buildResponses, errors, workerCount, results, wasmPath } = await bootAndCollect(browser, STATIC_PORT);
+      // 브라우저가 못 푼 wasm 은 스트리밍 경로를 타지 않고 로더의 JS 해제 경로로 간다.
+      expect(wasmPath?.mode, 'JS 해제 경로여야 한다').toBe('unityweb');
 
       // 전송 구간: 헤더가 없고, 본문이 Brotli 마커 그대로여야 한다. 이 둘이 맞아야 브라우저가 풀어 주지 않았다는 증거다.
       expect(buildResponses.length, '.unityweb 요청이 있어야 한다').toBeGreaterThanOrEqual(3);
@@ -137,7 +143,9 @@ test.describe.serial('Brotli + Decompression Fallback', () => {
     test.setTimeout(420000);
     const prod = await startProductionServer(AIT_BUILD, SERVER_PORT);
     try {
-      const { buildResponses, errors, results } = await bootAndCollect(browser, prod.port, 'localhost');
+      const { buildResponses, errors, results, wasmPath } = await bootAndCollect(browser, prod.port, 'localhost');
+      // 브라우저가 푼 wasm(\0asm)은 로더의 전체 다운로드 대신 스트리밍 컴파일로 받는다(unitywebWasmStream 기본 켬).
+      expect(wasmPath, `wasm 경로: ${JSON.stringify(wasmPath)}`).toMatchObject({ mode: 'unityweb-stream', jsDecompress: false, fallback: null });
 
       expect(buildResponses.length, '.unityweb 요청이 있어야 한다').toBeGreaterThanOrEqual(3);
       for (const r of buildResponses) {

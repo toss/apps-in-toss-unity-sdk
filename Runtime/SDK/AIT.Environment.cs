@@ -509,6 +509,115 @@ namespace AppsInToss
         private static extern void __EnvironmentGetServerTimeIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
+        /// 토스 앱 업데이트를 안내하는 다이얼로그를 띄워요.
+        /// 사용자가 업데이트를 누르면 스토어의 토스 앱 화면으로 이동하고 `"update"`를, 닫으면 `"close"`를 반환해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Environment")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<AppUpdateDialogResult> EnvironmentOpenAppUpdateDialog(EnvironmentOpenAppUpdateDialogOptions options = null, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<AppUpdateDialogResult>();
+            string callbackId = AITCore.Instance.RegisterCallback<AppUpdateDialogResult>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "EnvironmentOpenAppUpdateDialog"
+            );
+            __EnvironmentOpenAppUpdateDialog_Internal(AITJsonSettings.Serialize(options), callbackId, "AppUpdateDialogResult");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentOpenAppUpdateDialog called");
+            await Awaitable.NextFrameAsync();
+            return default(AppUpdateDialogResult);
+#endif
+        }
+#else
+        public static async Task<AppUpdateDialogResult> EnvironmentOpenAppUpdateDialog(EnvironmentOpenAppUpdateDialogOptions options = null, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<AppUpdateDialogResult>();
+            string callbackId = AITCore.Instance.RegisterCallback<AppUpdateDialogResult>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "EnvironmentOpenAppUpdateDialog"
+            );
+            __EnvironmentOpenAppUpdateDialog_Internal(AITJsonSettings.Serialize(options), callbackId, "AppUpdateDialogResult");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentOpenAppUpdateDialog called");
+            await Task.CompletedTask;
+            return default(AppUpdateDialogResult);
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __EnvironmentOpenAppUpdateDialog_Internal(string options, string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Environment.openAppUpdateDialog`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Environment")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> EnvironmentOpenAppUpdateDialogIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "EnvironmentOpenAppUpdateDialogIsSupported"
+            );
+            __EnvironmentOpenAppUpdateDialogIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentOpenAppUpdateDialogIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> EnvironmentOpenAppUpdateDialogIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "EnvironmentOpenAppUpdateDialogIsSupported"
+            );
+            __EnvironmentOpenAppUpdateDialogIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentOpenAppUpdateDialogIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __EnvironmentOpenAppUpdateDialogIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
         /// 현재 배포 ID를 가져와요. 개발 환경에서는 `'local'`이에요.
         /// </summary>
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>

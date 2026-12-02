@@ -15,6 +15,21 @@ namespace AppsInToss
 {
     [Serializable]
     [Preserve]
+    public partial class EnvironmentOpenAppUpdateDialogOptions
+    {
+        [Preserve]
+        public string Title; // optional
+        [Preserve]
+        public string Description; // optional
+        [Preserve]
+        public bool? CloseOnDimmerClick; // optional
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
     public partial class IsMinVersionSupportedMinVersions
     {
         [Preserve]

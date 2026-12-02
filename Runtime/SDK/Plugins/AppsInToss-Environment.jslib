@@ -273,6 +273,83 @@ mergeInto(LibraryManager.library, {
         }
     },
 
+    __EnvironmentOpenAppUpdateDialog_Internal: function(options, callbackId, typeName) {
+        // 비동기 함수 (Promise 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] EnvironmentOpenAppUpdateDialog called, callbackId:', callback);
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] EnvironmentOpenAppUpdateDialog raw param options:', UTF8ToString(options));
+
+        try {
+            var promiseResult = window.AppsInToss.Environment.openAppUpdateDialog((function(p) { if (!p) return undefined; var v = JSON.parse(UTF8ToString(p)); return v === null ? undefined : v; })(options));
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] openAppUpdateDialog returned:', promiseResult, 'isPromise:', promiseResult && typeof promiseResult.then === 'function');
+
+            if (!promiseResult || typeof promiseResult.then !== 'function') {
+                // Promise가 아닌 경우 (undefined, null 등) - 즉시 응답
+                if (window.__AIT_VERBOSE) console.log('[AIT jslib] openAppUpdateDialog did not return a Promise, sending immediate response');
+                var payload = JSON.stringify({
+                    CallbackId: callback,
+                    TypeName: typeNameStr,
+                    Result: JSON.stringify({ success: true, data: JSON.stringify(promiseResult), error: '' })
+                });
+                SendMessage('AITCore', 'OnAITCallback', payload);
+                return;
+            }
+
+            promiseResult
+                .then(function(result) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] openAppUpdateDialog resolved:', result);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+                    });
+                    SendMessage('AITCore', 'OnAITCallback', payload);
+                })
+                .catch(function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] openAppUpdateDialog rejected:', error);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+                });
+        } catch (error) {
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] openAppUpdateDialog sync error:', error);
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __EnvironmentOpenAppUpdateDialogIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Environment.openAppUpdateDialog.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
     __envGetDeploymentId_Internal: function(callbackId, typeName) {
         // 동기 함수 (즉시 값 반환)
         var callback = UTF8ToString(callbackId);

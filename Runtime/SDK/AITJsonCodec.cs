@@ -147,6 +147,7 @@ namespace AppsInToss
             if (t == typeof(SafeAreaInsets)) return R_SafeAreaInsets(j);
             if (t == typeof(AddAccessoryButtonOptions)) return R_AddAccessoryButtonOptions(j);
             if (t == typeof(AddAccessoryButtonOptionsIcon)) return R_AddAccessoryButtonOptionsIcon(j);
+            if (t == typeof(EnvironmentOpenAppUpdateDialogOptions)) return R_EnvironmentOpenAppUpdateDialogOptions(j);
             if (t == typeof(IsMinVersionSupportedMinVersions)) return R_IsMinVersionSupportedMinVersions(j);
             if (t == typeof(RewardFromContactsViralEvent)) return R_RewardFromContactsViralEvent(j);
             if (t == typeof(ContactsViralSuccessEvent)) return R_ContactsViralSuccessEvent(j);
@@ -159,6 +160,7 @@ namespace AppsInToss
             if (t == typeof(RequestNotificationAgreementOptionsOnEventParam)) return R_RequestNotificationAgreementOptionsOnEventParam(j);
             if (t == typeof(RequestNotificationAgreementOptionsOptions)) return R_RequestNotificationAgreementOptionsOptions(j);
             if (t == typeof(MigrationGetOriginStorageResult)) return R_MigrationGetOriginStorageResult(j);
+            if (t == typeof(HingeStateChangeEvent)) return R_HingeStateChangeEvent(j);
             if (t == typeof(AdMobLoadResult)) return R_AdMobLoadResult(j);
             if (t == typeof(ResponseInfo)) return R_ResponseInfo(j);
             if (t == typeof(AdNetworkResponseInfo)) return R_AdNetworkResponseInfo(j);
@@ -177,6 +179,7 @@ namespace AppsInToss
             if (t == typeof(RewardFromContactsViralEventData)) return R_RewardFromContactsViralEventData(j);
             if (t == typeof(CreateLinkParams)) return R_CreateLinkParams(j);
             if (t == typeof(DeclaredAgeRange)) return R_DeclaredAgeRange(j);
+            if (t == typeof(GetFoldableDisplayInfoResponse)) return R_GetFoldableDisplayInfoResponse(j);
             if (t == typeof(GrantRewardParams)) return R_GrantRewardParams(j);
             if (t == typeof(HapticFeedbackOptions)) return R_HapticFeedbackOptions(j);
             if (t == typeof(IapCreateOneTimePurchaseOrderResult)) return R_IapCreateOneTimePurchaseOrderResult(j);
@@ -197,6 +200,11 @@ namespace AppsInToss
             if (t == typeof(SetNavigationBarOptions)) return R_SetNavigationBarOptions(j);
             if (t == typeof(SafeAreaInsetsSubscribe__0)) return R_SafeAreaInsetsSubscribe__0(j);
             if (t == typeof(number)) return R_number(j);
+            if (t == typeof(TransferRequestOptions)) return R_TransferRequestOptions(j);
+            if (t == typeof(StartAppsInTossTransferResponse)) return R_StartAppsInTossTransferResponse(j);
+            if (t == typeof(GetAppsInTossTransferResultParams)) return R_GetAppsInTossTransferResultParams(j);
+            if (t == typeof(GetAppsInTossTransferResultResponse)) return R_GetAppsInTossTransferResultResponse(j);
+            if (t == typeof(TransferBankCodesResult)) return R_TransferBankCodesResult(j);
             if (t == typeof(AppLoginResultReferrer) || t == typeof(AppLoginResultReferrer?)) return RE_AppLoginResultReferrer(j);
             if (t == typeof(GetConsentedUserDataErrorCode) || t == typeof(GetConsentedUserDataErrorCode?)) return RE_GetConsentedUserDataErrorCode(j);
             if (t == typeof(SubmitGameCenterLeaderBoardScoreResponseStatusCode) || t == typeof(SubmitGameCenterLeaderBoardScoreResponseStatusCode?)) return RE_SubmitGameCenterLeaderBoardScoreResponseStatusCode(j);
@@ -216,15 +224,18 @@ namespace AppsInToss
             if (t == typeof(DeclaredAgeRangeStatus) || t == typeof(DeclaredAgeRangeStatus?)) return RE_DeclaredAgeRangeStatus(j);
             if (t == typeof(LocationAccessLocation) || t == typeof(LocationAccessLocation?)) return RE_LocationAccessLocation(j);
             if (t == typeof(Accuracy) || t == typeof(Accuracy?)) return RE_Accuracy(j);
+            if (t == typeof(HingeStatus) || t == typeof(HingeStatus?)) return RE_HingeStatus(j);
             if (t == typeof(AlbumItemType) || t == typeof(AlbumItemType?)) return RE_AlbumItemType(j);
             if (t == typeof(PermissionName) || t == typeof(PermissionName?)) return RE_PermissionName(j);
             if (t == typeof(PermissionAccess) || t == typeof(PermissionAccess?)) return RE_PermissionAccess(j);
             if (t == typeof(PermissionStatus) || t == typeof(PermissionStatus?)) return RE_PermissionStatus(j);
             if (t == typeof(PermissionDialogResult) || t == typeof(PermissionDialogResult?)) return RE_PermissionDialogResult(j);
+            if (t == typeof(AppUpdateDialogResult) || t == typeof(AppUpdateDialogResult?)) return RE_AppUpdateDialogResult(j);
             if (t == typeof(HapticFeedbackType) || t == typeof(HapticFeedbackType?)) return RE_HapticFeedbackType(j);
             if (t == typeof(NetworkStatus) || t == typeof(NetworkStatus?)) return RE_NetworkStatus(j);
             if (t == typeof(NavigationBarTheme) || t == typeof(NavigationBarTheme?)) return RE_NavigationBarTheme(j);
             if (t == typeof(ConsentedUserDataKey) || t == typeof(ConsentedUserDataKey?)) return RE_ConsentedUserDataKey(j);
+            if (t == typeof(GetAppsInTossTransferResultResponseStatus) || t == typeof(GetAppsInTossTransferResultResponseStatus?)) return RE_GetAppsInTossTransferResultResponseStatus(j);
             if (t.IsArray && t.GetArrayRank() == 1)
             {
                 if (j == null || j.Kind != JsonValueKind.Array) return null;
@@ -370,7 +381,7 @@ namespace AppsInToss
         internal static bool TE_CompletedOrRefundedOrdersResultOrderStatus(JsonValue j, out CompletedOrRefundedOrdersResultOrderStatus v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_CompletedOrRefundedOrdersResultOrderStatus, EN_CompletedOrRefundedOrdersResultOrderStatus, null, out var n)) { v = (CompletedOrRefundedOrdersResultOrderStatus)n; return true; } v = default(CompletedOrRefundedOrdersResultOrderStatus); return false; }
         internal static bool TEN_CompletedOrRefundedOrdersResultOrderStatus(JsonValue j, out CompletedOrRefundedOrdersResultOrderStatus? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_CompletedOrRefundedOrdersResultOrderStatus(j, out var e)) { v = e; return true; } v = null; return false; }
 
-        private static readonly string[] EN_DeclaredAgeRangeStatus = { "INVALID_REQUEST", "NOT_AVAILABLE", "SHARING", "DECLINED_SHARING", "UNSUPPORTED_OS", "FAILED" };
+        private static readonly string[] EN_DeclaredAgeRangeStatus = { "INVALID_REQUEST", "NOT_AVAILABLE", "FAILED", "SHARING", "DECLINED_SHARING", "UNSUPPORTED_OS" };
         internal static DeclaredAgeRangeStatus? RE_DeclaredAgeRangeStatus(JsonValue j) => AITJson.Enum(j, EN_DeclaredAgeRangeStatus, EN_DeclaredAgeRangeStatus, null, out var v) ? (DeclaredAgeRangeStatus)v : (DeclaredAgeRangeStatus?)null;
         internal static void WE_DeclaredAgeRangeStatus(AITJsonWriter w, DeclaredAgeRangeStatus? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EN_DeclaredAgeRangeStatus, null); else w.Null(); }
         internal static bool TE_DeclaredAgeRangeStatus(JsonValue j, out DeclaredAgeRangeStatus v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_DeclaredAgeRangeStatus, EN_DeclaredAgeRangeStatus, null, out var n)) { v = (DeclaredAgeRangeStatus)n; return true; } v = default(DeclaredAgeRangeStatus); return false; }
@@ -388,6 +399,13 @@ namespace AppsInToss
         internal static void WE_Accuracy(AITJsonWriter w, Accuracy? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, null, EV_Accuracy); else w.Null(); }
         internal static bool TE_Accuracy(JsonValue j, out Accuracy v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_Accuracy, EN_Accuracy, EV_Accuracy, out var n)) { v = (Accuracy)n; return true; } v = default(Accuracy); return false; }
         internal static bool TEN_Accuracy(JsonValue j, out Accuracy? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_Accuracy(j, out var e)) { v = e; return true; } v = null; return false; }
+
+        private static readonly string[] EN_HingeStatus = { "Unknown", "Closed", "PartiallyOpen", "FullyOpen" };
+        private static readonly string[] EW_HingeStatus = { "unknown", "closed", "partiallyOpen", "fullyOpen" };
+        internal static HingeStatus? RE_HingeStatus(JsonValue j) => AITJson.Enum(j, EW_HingeStatus, EN_HingeStatus, null, out var v) ? (HingeStatus)v : (HingeStatus?)null;
+        internal static void WE_HingeStatus(AITJsonWriter w, HingeStatus? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_HingeStatus, null); else w.Null(); }
+        internal static bool TE_HingeStatus(JsonValue j, out HingeStatus v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_HingeStatus, EN_HingeStatus, null, out var n)) { v = (HingeStatus)n; return true; } v = default(HingeStatus); return false; }
+        internal static bool TEN_HingeStatus(JsonValue j, out HingeStatus? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_HingeStatus(j, out var e)) { v = e; return true; } v = null; return false; }
 
         private static readonly string[] EN_AlbumItemType = { "PHOTO", "VIDEO" };
         internal static AlbumItemType? RE_AlbumItemType(JsonValue j) => AITJson.Enum(j, EN_AlbumItemType, EN_AlbumItemType, null, out var v) ? (AlbumItemType)v : (AlbumItemType?)null;
@@ -423,6 +441,13 @@ namespace AppsInToss
         internal static bool TE_PermissionDialogResult(JsonValue j, out PermissionDialogResult v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_PermissionDialogResult, EN_PermissionDialogResult, null, out var n)) { v = (PermissionDialogResult)n; return true; } v = default(PermissionDialogResult); return false; }
         internal static bool TEN_PermissionDialogResult(JsonValue j, out PermissionDialogResult? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_PermissionDialogResult(j, out var e)) { v = e; return true; } v = null; return false; }
 
+        private static readonly string[] EN_AppUpdateDialogResult = { "Update", "Close" };
+        private static readonly string[] EW_AppUpdateDialogResult = { "update", "close" };
+        internal static AppUpdateDialogResult? RE_AppUpdateDialogResult(JsonValue j) => AITJson.Enum(j, EW_AppUpdateDialogResult, EN_AppUpdateDialogResult, null, out var v) ? (AppUpdateDialogResult)v : (AppUpdateDialogResult?)null;
+        internal static void WE_AppUpdateDialogResult(AITJsonWriter w, AppUpdateDialogResult? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_AppUpdateDialogResult, null); else w.Null(); }
+        internal static bool TE_AppUpdateDialogResult(JsonValue j, out AppUpdateDialogResult v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_AppUpdateDialogResult, EN_AppUpdateDialogResult, null, out var n)) { v = (AppUpdateDialogResult)n; return true; } v = default(AppUpdateDialogResult); return false; }
+        internal static bool TEN_AppUpdateDialogResult(JsonValue j, out AppUpdateDialogResult? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_AppUpdateDialogResult(j, out var e)) { v = e; return true; } v = null; return false; }
+
         private static readonly string[] EN_HapticFeedbackType = { "TickWeak", "Tap", "TickMedium", "SoftMedium", "BasicWeak", "BasicMedium", "Success", "Error", "Wiggle", "Confetti" };
         private static readonly string[] EW_HapticFeedbackType = { "tickWeak", "tap", "tickMedium", "softMedium", "basicWeak", "basicMedium", "success", "error", "wiggle", "confetti" };
         internal static HapticFeedbackType? RE_HapticFeedbackType(JsonValue j) => AITJson.Enum(j, EW_HapticFeedbackType, EN_HapticFeedbackType, null, out var v) ? (HapticFeedbackType)v : (HapticFeedbackType?)null;
@@ -451,6 +476,12 @@ namespace AppsInToss
         internal static bool TEN_ConsentedUserDataKey(JsonValue j, out ConsentedUserDataKey? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_ConsentedUserDataKey(j, out var e)) { v = e; return true; } v = null; return false; }
         internal static bool KE_ConsentedUserDataKey(string s, out ConsentedUserDataKey k) { bool ok = AITJson.EnumText(s, EN_ConsentedUserDataKey, EN_ConsentedUserDataKey, null, out var v); k = (ConsentedUserDataKey)v; return ok; }
         internal static string SE_ConsentedUserDataKey(ConsentedUserDataKey k) => AITJson.EnumWire((int)k, EN_ConsentedUserDataKey, null) ?? ((int)k).ToString(CultureInfo.InvariantCulture);
+
+        private static readonly string[] EN_GetAppsInTossTransferResultResponseStatus = { "SUCCESS", "EXPIRED", "RESERVED", "PENDING", "FAILED" };
+        internal static GetAppsInTossTransferResultResponseStatus? RE_GetAppsInTossTransferResultResponseStatus(JsonValue j) => AITJson.Enum(j, EN_GetAppsInTossTransferResultResponseStatus, EN_GetAppsInTossTransferResultResponseStatus, null, out var v) ? (GetAppsInTossTransferResultResponseStatus)v : (GetAppsInTossTransferResultResponseStatus?)null;
+        internal static void WE_GetAppsInTossTransferResultResponseStatus(AITJsonWriter w, GetAppsInTossTransferResultResponseStatus? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EN_GetAppsInTossTransferResultResponseStatus, null); else w.Null(); }
+        internal static bool TE_GetAppsInTossTransferResultResponseStatus(JsonValue j, out GetAppsInTossTransferResultResponseStatus v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_GetAppsInTossTransferResultResponseStatus, EN_GetAppsInTossTransferResultResponseStatus, null, out var n)) { v = (GetAppsInTossTransferResultResponseStatus)n; return true; } v = default(GetAppsInTossTransferResultResponseStatus); return false; }
+        internal static bool TEN_GetAppsInTossTransferResultResponseStatus(JsonValue j, out GetAppsInTossTransferResultResponseStatus? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_GetAppsInTossTransferResultResponseStatus(j, out var e)) { v = e; return true; } v = null; return false; }
 
         private static readonly string[] N_AITCallbackBagEvent = { "event", "payload" };
         internal static AITCallbackBagEvent R_AITCallbackBagEvent(JsonValue j)
@@ -2565,6 +2596,25 @@ namespace AppsInToss
             return o;
         }
 
+        private static readonly string[] N_EnvironmentOpenAppUpdateDialogOptions = { "title", "description", "closeOnDimmerClick" };
+        internal static EnvironmentOpenAppUpdateDialogOptions R_EnvironmentOpenAppUpdateDialogOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new EnvironmentOpenAppUpdateDialogOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_EnvironmentOpenAppUpdateDialogOptions))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.Title = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Description = x1; } break;
+                    case 2: if (AITJson.TryBoolN(v, out bool? x2)) { o.CloseOnDimmerClick = x2; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
         private static readonly string[] N_IsMinVersionSupportedMinVersions = { "android", "ios" };
         internal static IsMinVersionSupportedMinVersions R_IsMinVersionSupportedMinVersions(JsonValue j)
         {
@@ -2769,6 +2819,25 @@ namespace AppsInToss
                 {
                     case 0: if (AITJson.TryObj<OriginStorageDump>(v, AITJsonCodec.R_OriginStorageDump, out OriginStorageDump x0)) { o.Previous = x0; } break;
                     case 1: if (AITJson.TryObj<OriginStorageDump>(v, AITJsonCodec.R_OriginStorageDump, out OriginStorageDump x1)) { o.Current = x1; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_HingeStateChangeEvent = { "available", "angle", "status" };
+        internal static HingeStateChangeEvent R_HingeStateChangeEvent(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new HingeStateChangeEvent();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_HingeStateChangeEvent))
+                {
+                    case 0: if (AITJson.TryBool(v, out bool x0)) { o.Available = x0; } break;
+                    case 1: if (AITJson.TryDblN(v, out double? x1)) { o.Angle = x1; } break;
+                    case 2: if (AITJsonCodec.TE_HingeStatus(v, out HingeStatus x2)) { o.Status = x2; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -3120,6 +3189,24 @@ namespace AppsInToss
                     case 4: if (AITJson.TryArr<string>(v, AITJson.TryStr, out string[] x4)) { o.ActiveParentalControls = x4; } break;
                     case 5: if (AITJson.TryBoolN(v, out bool? x5)) { o.IsEligibleForAgeFeatures = x5; } break;
                     case 6: if (AITJson.TryStr(v, out string x6)) { o.ErrorCode = x6; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_GetFoldableDisplayInfoResponse = { "isFoldableDisplay", "hingeState" };
+        internal static GetFoldableDisplayInfoResponse R_GetFoldableDisplayInfoResponse(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new GetFoldableDisplayInfoResponse();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_GetFoldableDisplayInfoResponse))
+                {
+                    case 0: if (AITJson.TryBool(v, out bool x0)) { o.IsFoldableDisplay = x0; } break;
+                    case 1: if (AITJson.TryObj<HingeStateChangeEvent>(v, AITJsonCodec.R_HingeStateChangeEvent, out HingeStateChangeEvent x1)) { o.HingeState = x1; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -3507,6 +3594,141 @@ namespace AppsInToss
                 switch (AITJson.Match(p.Key, N_number))
                 {
                     default: break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_TransferRequestOptions = { "amount", "depositBankCode", "depositAccountNo" };
+        internal static TransferRequestOptions R_TransferRequestOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new TransferRequestOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_TransferRequestOptions))
+                {
+                    case 0: if (AITJson.TryDblN(v, out double? x0)) { o.Amount = x0; } break;
+                    case 1: if (AITJson.TryDblN(v, out double? x1)) { o.DepositBankCode = x1; } break;
+                    case 2: if (AITJson.TryStr(v, out string x2)) { o.DepositAccountNo = x2; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_StartAppsInTossTransferResponse = { "success", "transferId" };
+        internal static StartAppsInTossTransferResponse R_StartAppsInTossTransferResponse(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new StartAppsInTossTransferResponse();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_StartAppsInTossTransferResponse))
+                {
+                    case 0: if (AITJson.TryBool(v, out bool x0)) { o.Success = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.TransferId = x1; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_GetAppsInTossTransferResultParams = { "transferId" };
+        internal static GetAppsInTossTransferResultParams R_GetAppsInTossTransferResultParams(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new GetAppsInTossTransferResultParams();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_GetAppsInTossTransferResultParams))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.TransferId = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_GetAppsInTossTransferResultResponse = { "transferId", "status", "amount", "completedAt", "expiredAt" };
+        internal static GetAppsInTossTransferResultResponse R_GetAppsInTossTransferResultResponse(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new GetAppsInTossTransferResultResponse();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_GetAppsInTossTransferResultResponse))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.TransferId = x0; } break;
+                    case 1: if (AITJsonCodec.TE_GetAppsInTossTransferResultResponseStatus(v, out GetAppsInTossTransferResultResponseStatus x1)) { o.Status = x1; } break;
+                    case 2: if (AITJson.TryDblN(v, out double? x2)) { o.Amount = x2; } break;
+                    case 3: if (AITJson.TryStr(v, out string x3)) { o.CompletedAt = x3; } break;
+                    case 4: if (AITJson.TryStr(v, out string x4)) { o.ExpiredAt = x4; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_TransferBankCodesResult = { "TOSSBANK", "KAKAOBANK", "KBANK", "KOOKMIN", "SHINHAN", "WOORI", "HANA", "IBK", "KDBBANK", "NONGHYEOP", "LOCALNONGHYEOP", "SC", "CITI", "IMBANK", "BUSANBANK", "KYONGNAMBANK", "GWANGJUBANK", "JEONBUKBANK", "JEJUBANK", "SUHYEOP", "POST", "SAEMAUL", "SHINHYEOP", "SAVINGBANK", "SANLIM", "TOSS_SECURITIES", "MIRAE_ASSET_SECURITIES", "SAMSUNG_SECURITIES", "KOREA_INVESTMENT_AND_SECURITIES", "NH_INVESTMENT_AND_SECURITIES", "KIWOOM_SECURITIES", "KB_SECURITIES", "SHINHAN_SECURITIES", "HANA_SECURITIES", "DAISHIN_SECURITIES", "MERITZ_SECURITIES", "KYOBO_SECURITIES", "HANWHA_INVESTMENT_AND_SECURITIES", "SK_SECURITIES", "YUANTA_SECURITIES", "EUGENE_INVESTMENT_AND_SECURITIES", "DB_SECURITIES", "SHINYOUNG_SECURITIES", "KAKAOPAY_SECURITIES" };
+        internal static TransferBankCodesResult R_TransferBankCodesResult(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new TransferBankCodesResult();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_TransferBankCodesResult))
+                {
+                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.TOSSBANK = x0; } break;
+                    case 1: if (AITJson.TryDbl(v, out double x1)) { o.KAKAOBANK = x1; } break;
+                    case 2: if (AITJson.TryDbl(v, out double x2)) { o.KBANK = x2; } break;
+                    case 3: if (AITJson.TryDbl(v, out double x3)) { o.KOOKMIN = x3; } break;
+                    case 4: if (AITJson.TryDbl(v, out double x4)) { o.SHINHAN = x4; } break;
+                    case 5: if (AITJson.TryDbl(v, out double x5)) { o.WOORI = x5; } break;
+                    case 6: if (AITJson.TryDbl(v, out double x6)) { o.HANA = x6; } break;
+                    case 7: if (AITJson.TryDbl(v, out double x7)) { o.IBK = x7; } break;
+                    case 8: if (AITJson.TryDbl(v, out double x8)) { o.KDBBANK = x8; } break;
+                    case 9: if (AITJson.TryDbl(v, out double x9)) { o.NONGHYEOP = x9; } break;
+                    case 10: if (AITJson.TryDbl(v, out double x10)) { o.LOCALNONGHYEOP = x10; } break;
+                    case 11: if (AITJson.TryDbl(v, out double x11)) { o.SC = x11; } break;
+                    case 12: if (AITJson.TryDbl(v, out double x12)) { o.CITI = x12; } break;
+                    case 13: if (AITJson.TryDbl(v, out double x13)) { o.IMBANK = x13; } break;
+                    case 14: if (AITJson.TryDbl(v, out double x14)) { o.BUSANBANK = x14; } break;
+                    case 15: if (AITJson.TryDbl(v, out double x15)) { o.KYONGNAMBANK = x15; } break;
+                    case 16: if (AITJson.TryDbl(v, out double x16)) { o.GWANGJUBANK = x16; } break;
+                    case 17: if (AITJson.TryDbl(v, out double x17)) { o.JEONBUKBANK = x17; } break;
+                    case 18: if (AITJson.TryDbl(v, out double x18)) { o.JEJUBANK = x18; } break;
+                    case 19: if (AITJson.TryDbl(v, out double x19)) { o.SUHYEOP = x19; } break;
+                    case 20: if (AITJson.TryDbl(v, out double x20)) { o.POST = x20; } break;
+                    case 21: if (AITJson.TryDbl(v, out double x21)) { o.SAEMAUL = x21; } break;
+                    case 22: if (AITJson.TryDbl(v, out double x22)) { o.SHINHYEOP = x22; } break;
+                    case 23: if (AITJson.TryDbl(v, out double x23)) { o.SAVINGBANK = x23; } break;
+                    case 24: if (AITJson.TryDbl(v, out double x24)) { o.SANLIM = x24; } break;
+                    case 25: if (AITJson.TryDbl(v, out double x25)) { o.TOSS_SECURITIES = x25; } break;
+                    case 26: if (AITJson.TryDbl(v, out double x26)) { o.MIRAE_ASSET_SECURITIES = x26; } break;
+                    case 27: if (AITJson.TryDbl(v, out double x27)) { o.SAMSUNG_SECURITIES = x27; } break;
+                    case 28: if (AITJson.TryDbl(v, out double x28)) { o.KOREA_INVESTMENT_AND_SECURITIES = x28; } break;
+                    case 29: if (AITJson.TryDbl(v, out double x29)) { o.NH_INVESTMENT_AND_SECURITIES = x29; } break;
+                    case 30: if (AITJson.TryDbl(v, out double x30)) { o.KIWOOM_SECURITIES = x30; } break;
+                    case 31: if (AITJson.TryDbl(v, out double x31)) { o.KB_SECURITIES = x31; } break;
+                    case 32: if (AITJson.TryDbl(v, out double x32)) { o.SHINHAN_SECURITIES = x32; } break;
+                    case 33: if (AITJson.TryDbl(v, out double x33)) { o.HANA_SECURITIES = x33; } break;
+                    case 34: if (AITJson.TryDbl(v, out double x34)) { o.DAISHIN_SECURITIES = x34; } break;
+                    case 35: if (AITJson.TryDbl(v, out double x35)) { o.MERITZ_SECURITIES = x35; } break;
+                    case 36: if (AITJson.TryDbl(v, out double x36)) { o.KYOBO_SECURITIES = x36; } break;
+                    case 37: if (AITJson.TryDbl(v, out double x37)) { o.HANWHA_INVESTMENT_AND_SECURITIES = x37; } break;
+                    case 38: if (AITJson.TryDbl(v, out double x38)) { o.SK_SECURITIES = x38; } break;
+                    case 39: if (AITJson.TryDbl(v, out double x39)) { o.YUANTA_SECURITIES = x39; } break;
+                    case 40: if (AITJson.TryDbl(v, out double x40)) { o.EUGENE_INVESTMENT_AND_SECURITIES = x40; } break;
+                    case 41: if (AITJson.TryDbl(v, out double x41)) { o.DB_SECURITIES = x41; } break;
+                    case 42: if (AITJson.TryDbl(v, out double x42)) { o.SHINYOUNG_SECURITIES = x42; } break;
+                    case 43: if (AITJson.TryDbl(v, out double x43)) { o.KAKAOPAY_SECURITIES = x43; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
             return o;
@@ -4927,6 +5149,19 @@ namespace AppsInToss
         }
     }
 
+    partial class EnvironmentOpenAppUpdateDialogOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("title"); w.Value(this.Title);
+            w.Name("description"); w.Value(this.Description);
+            w.Name("closeOnDimmerClick"); w.Value(this.CloseOnDimmerClick);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
     partial class IsMinVersionSupportedMinVersions : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -5060,6 +5295,19 @@ namespace AppsInToss
             w.BeginObject();
             w.Name("previous"); AITJson.Obj(w, this.Previous);
             w.Name("current"); AITJson.Obj(w, this.Current);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class HingeStateChangeEvent : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("available"); w.Value(this.Available);
+            w.Name("angle"); w.Value(this.Angle);
+            w.Name("status"); AITJsonCodec.WE_HingeStatus(w, this.Status);
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5303,6 +5551,18 @@ namespace AppsInToss
             w.Name("activeParentalControls"); AITJson.Arr<string>(w, this.ActiveParentalControls, (w1, x1) => w1.Value(x1));
             w.Name("isEligibleForAgeFeatures"); w.Value(this.IsEligibleForAgeFeatures);
             w.Name("errorCode"); w.Value(this.ErrorCode);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class GetFoldableDisplayInfoResponse : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("isFoldableDisplay"); w.Value(this.IsFoldableDisplay);
+            w.Name("hingeState"); AITJson.Obj(w, this.HingeState);
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5569,6 +5829,111 @@ namespace AppsInToss
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
         {
             w.BeginObject();
+            w.EndObject();
+        }
+    }
+
+    partial class TransferRequestOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("amount"); w.Value(this.Amount);
+            w.Name("depositBankCode"); w.Value(this.DepositBankCode);
+            w.Name("depositAccountNo"); w.Value(this.DepositAccountNo);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class StartAppsInTossTransferResponse : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("success"); w.Value(this.Success);
+            w.Name("transferId"); w.Value(this.TransferId);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class GetAppsInTossTransferResultParams : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("transferId"); w.Value(this.TransferId);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class GetAppsInTossTransferResultResponse : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("transferId"); w.Value(this.TransferId);
+            w.Name("status"); AITJsonCodec.WE_GetAppsInTossTransferResultResponseStatus(w, this.Status);
+            w.Name("amount"); w.Value(this.Amount);
+            w.Name("completedAt"); w.Value(this.CompletedAt);
+            w.Name("expiredAt"); w.Value(this.ExpiredAt);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class TransferBankCodesResult : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("TOSSBANK"); w.Value(this.TOSSBANK);
+            w.Name("KAKAOBANK"); w.Value(this.KAKAOBANK);
+            w.Name("KBANK"); w.Value(this.KBANK);
+            w.Name("KOOKMIN"); w.Value(this.KOOKMIN);
+            w.Name("SHINHAN"); w.Value(this.SHINHAN);
+            w.Name("WOORI"); w.Value(this.WOORI);
+            w.Name("HANA"); w.Value(this.HANA);
+            w.Name("IBK"); w.Value(this.IBK);
+            w.Name("KDBBANK"); w.Value(this.KDBBANK);
+            w.Name("NONGHYEOP"); w.Value(this.NONGHYEOP);
+            w.Name("LOCALNONGHYEOP"); w.Value(this.LOCALNONGHYEOP);
+            w.Name("SC"); w.Value(this.SC);
+            w.Name("CITI"); w.Value(this.CITI);
+            w.Name("IMBANK"); w.Value(this.IMBANK);
+            w.Name("BUSANBANK"); w.Value(this.BUSANBANK);
+            w.Name("KYONGNAMBANK"); w.Value(this.KYONGNAMBANK);
+            w.Name("GWANGJUBANK"); w.Value(this.GWANGJUBANK);
+            w.Name("JEONBUKBANK"); w.Value(this.JEONBUKBANK);
+            w.Name("JEJUBANK"); w.Value(this.JEJUBANK);
+            w.Name("SUHYEOP"); w.Value(this.SUHYEOP);
+            w.Name("POST"); w.Value(this.POST);
+            w.Name("SAEMAUL"); w.Value(this.SAEMAUL);
+            w.Name("SHINHYEOP"); w.Value(this.SHINHYEOP);
+            w.Name("SAVINGBANK"); w.Value(this.SAVINGBANK);
+            w.Name("SANLIM"); w.Value(this.SANLIM);
+            w.Name("TOSS_SECURITIES"); w.Value(this.TOSS_SECURITIES);
+            w.Name("MIRAE_ASSET_SECURITIES"); w.Value(this.MIRAE_ASSET_SECURITIES);
+            w.Name("SAMSUNG_SECURITIES"); w.Value(this.SAMSUNG_SECURITIES);
+            w.Name("KOREA_INVESTMENT_AND_SECURITIES"); w.Value(this.KOREA_INVESTMENT_AND_SECURITIES);
+            w.Name("NH_INVESTMENT_AND_SECURITIES"); w.Value(this.NH_INVESTMENT_AND_SECURITIES);
+            w.Name("KIWOOM_SECURITIES"); w.Value(this.KIWOOM_SECURITIES);
+            w.Name("KB_SECURITIES"); w.Value(this.KB_SECURITIES);
+            w.Name("SHINHAN_SECURITIES"); w.Value(this.SHINHAN_SECURITIES);
+            w.Name("HANA_SECURITIES"); w.Value(this.HANA_SECURITIES);
+            w.Name("DAISHIN_SECURITIES"); w.Value(this.DAISHIN_SECURITIES);
+            w.Name("MERITZ_SECURITIES"); w.Value(this.MERITZ_SECURITIES);
+            w.Name("KYOBO_SECURITIES"); w.Value(this.KYOBO_SECURITIES);
+            w.Name("HANWHA_INVESTMENT_AND_SECURITIES"); w.Value(this.HANWHA_INVESTMENT_AND_SECURITIES);
+            w.Name("SK_SECURITIES"); w.Value(this.SK_SECURITIES);
+            w.Name("YUANTA_SECURITIES"); w.Value(this.YUANTA_SECURITIES);
+            w.Name("EUGENE_INVESTMENT_AND_SECURITIES"); w.Value(this.EUGENE_INVESTMENT_AND_SECURITIES);
+            w.Name("DB_SECURITIES"); w.Value(this.DB_SECURITIES);
+            w.Name("SHINYOUNG_SECURITIES"); w.Value(this.SHINYOUNG_SECURITIES);
+            w.Name("KAKAOPAY_SECURITIES"); w.Value(this.KAKAOPAY_SECURITIES);
+            AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
     }

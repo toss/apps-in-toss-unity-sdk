@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@apps-in-toss/web-framework':
-        specifier: 3.10.0
-        version: 3.10.0(typanion@3.14.0)(typescript@7.0.2)
+        specifier: 3.12.0
+        version: 3.12.0(typanion@3.14.0)(typescript@7.0.2)
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -73,6 +73,9 @@ importers:
       web-framework-3.10.0:
         specifier: npm:@apps-in-toss/web-framework@3.10.0
         version: '@apps-in-toss/web-framework@3.10.0(typanion@3.14.0)(typescript@7.0.2)'
+      web-framework-3.12.0:
+        specifier: npm:@apps-in-toss/web-framework@3.12.0
+        version: '@apps-in-toss/web-framework@3.12.0(typanion@3.14.0)(typescript@7.0.2)'
       web-framework-3.2.0:
         specifier: npm:@apps-in-toss/web-framework@3.2.0
         version: '@apps-in-toss/web-framework@3.2.0(typanion@3.14.0)(typescript@7.0.2)'
@@ -204,6 +207,10 @@ packages:
 
   '@apps-in-toss/web-framework@3.10.0':
     resolution: {integrity: sha512-ikqqAJ4C0MFxdPuBiIDEr3JA64ZHwsbD+tXBGvzR6cgwGipwAC8yS2bKTzsYgiD1Bwz+cpXBqt31284c8cgyKQ==}
+    hasBin: true
+
+  '@apps-in-toss/web-framework@3.12.0':
+    resolution: {integrity: sha512-xRix8QXTBGzyYbz4mt1MNvdkELCKKeuRp1hUwNf3I/B6XKcXFdAXClKRpP4NTvkB8SIDQ2BfSZCj4dQ/r02zzA==}
     hasBin: true
 
   '@apps-in-toss/web-framework@3.2.0':
@@ -921,17 +928,26 @@ packages:
   '@webview-bridge/types@1.7.9':
     resolution: {integrity: sha512-Xqi6opGJB+LVpyb+2ZxqpKv2ox2/cnkbp0G2OMCnSNi/D6U5HkMsSbaW8GrXGEVwbybltK7uLKN+el1CqEGiRg==}
 
+  '@webview-bridge/types@1.9.0':
+    resolution: {integrity: sha512-/dWwGJHPJxW8gMzh31kacVfBsM1xbZHKksnpFGdyjmNZq5aKPODYih8Mk4HSyhgZpTlPU7M53pmixyN0eDcyaQ==}
+
   '@webview-bridge/utils@1.7.10':
     resolution: {integrity: sha512-otH5LE6P7F3nVZUqgxVcmNVsMioZBx6l+Djyl1cNwIBL3607b4Y5V1mt8lTSu6byCly2ADx6kxM2oldxBvgZzw==}
 
   '@webview-bridge/utils@1.7.9':
     resolution: {integrity: sha512-qTgppsE7ydroMJTeIpLiS7TIdKmdw2z6CtakPDutivkG2pztKa8CCB8ap1UkUoaE6RHQS1XeEBEII3HasW/WRw==}
 
+  '@webview-bridge/utils@1.9.0':
+    resolution: {integrity: sha512-Hpb3lq0GmS2NGCjeWmX21qS7PWWG+oSHptAwFoqjQh+h7gjHnbA18oi/ZRsomZZuoO4/35Mur15IDtchPPGvrg==}
+
   '@webview-bridge/web@1.7.10':
     resolution: {integrity: sha512-E38r69W13RwizgtbQwMh7qf6Fk3VW0YzeasYpx7+RhNSufegCrIAtwEaGHLNJsnu2X0Od38gNOI4iWtTOSpFdg==}
 
   '@webview-bridge/web@1.7.9':
     resolution: {integrity: sha512-CxOOGpE4yOwdpm15S6i/KagwYXX5W6CedPRKor+ublk8sDkbotWImSdO99L7Z1wEoSic0EF3fN3MeU7dObBG3w==}
+
+  '@webview-bridge/web@1.9.0':
+    resolution: {integrity: sha512-qsAEEwLPv0A96kK/znJ1D8U3d62U4zwjNvt+G/NT+gUfcg1jln7SqVoUNe6QL6Qrco/h9N2jS19QWPlP/Y4Xaw==}
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -945,8 +961,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  baseline-browser-mapping@2.11.39:
-    resolution: {integrity: sha512-Q9buOYhr2ggrEZpImICecZTJHCCd8yXkRUokFlUEQ8uiD6oP82F4W4jWnhOHZYV+wlvrC51V7Wy0ULyWjil5Wg==}
+  baseline-browser-mapping@2.11.40:
+    resolution: {integrity: sha512-WJhaQ3kW5+5BpOduI64ewvykhCyK/IHHG5jCIzivmW2nkYPRowUjs0DbBXY4CAr1LLrN7QEzZGL9727aXH9sJA==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -1032,8 +1048,8 @@ packages:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
-  electron-to-chromium@1.5.494:
-    resolution: {integrity: sha512-Tph7ohL4Xc0ft3DXElYEIVTmPI3H0MtPCTdgtz5AwWGZG6q+vMiT3IzJ3RJX/HJQ8pYzeimQyvi6SsBTOS0nyQ==}
+  electron-to-chromium@1.5.495:
+    resolution: {integrity: sha512-dZcmtNbDI5oeT9uP9Z+D7h/H5C1mvBewDTLgZgo9WgyPmqOXSt2cmoCK99evPygUOn9lyXZ4w0Eb8APrkBjqBA==}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -1957,6 +1973,19 @@ snapshots:
       - typanion
       - typescript
 
+  '@apps-in-toss/web-framework@3.12.0(typanion@3.14.0)(typescript@7.0.2)':
+    dependencies:
+      '@apps-in-toss/cli': 3.12.0(typanion@3.14.0)
+      '@webview-bridge/web': 1.9.0
+      semver: 7.8.6
+      valibot: 1.5.0(typescript@7.0.2)
+    transitivePeerDependencies:
+      - '@babel/preset-env'
+      - magicast
+      - supports-color
+      - typanion
+      - typescript
+
   '@apps-in-toss/web-framework@3.2.0(typanion@3.14.0)(typescript@7.0.2)':
     dependencies:
       '@apps-in-toss/cli': 3.2.0(typanion@3.14.0)
@@ -2646,9 +2675,13 @@ snapshots:
 
   '@webview-bridge/types@1.7.9': {}
 
+  '@webview-bridge/types@1.9.0': {}
+
   '@webview-bridge/utils@1.7.10': {}
 
   '@webview-bridge/utils@1.7.9': {}
+
+  '@webview-bridge/utils@1.9.0': {}
 
   '@webview-bridge/web@1.7.10':
     dependencies:
@@ -2660,6 +2693,11 @@ snapshots:
       '@webview-bridge/types': 1.7.9
       '@webview-bridge/utils': 1.7.9
 
+  '@webview-bridge/web@1.9.0':
+    dependencies:
+      '@webview-bridge/types': 1.9.0
+      '@webview-bridge/utils': 1.9.0
+
   assertion-error@2.0.1: {}
 
   ast-types@0.16.3:
@@ -2668,7 +2706,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  baseline-browser-mapping@2.11.39: {}
+  baseline-browser-mapping@2.11.40: {}
 
   brace-expansion@5.1.0:
     dependencies:
@@ -2676,9 +2714,9 @@ snapshots:
 
   browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.39
+      baseline-browser-mapping: 2.11.40
       caniuse-lite: 1.0.30001828
-      electron-to-chromium: 1.5.494
+      electron-to-chromium: 1.5.495
       node-releases: 2.0.66
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
@@ -2741,7 +2779,7 @@ snapshots:
 
   dotenv@17.4.2: {}
 
-  electron-to-chromium@1.5.494: {}
+  electron-to-chromium@1.5.495: {}
 
   es-module-lexer@2.3.2: {}
 

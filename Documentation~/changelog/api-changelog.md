@@ -1,6 +1,28 @@
-Apps in Toss Unity SDK가 노출하는 C# API 표면이 `@apps-in-toss/web-framework` 버전에 따라 어떻게 달라지는지 정리한 자동 생성 리포트입니다. 최신 버전(v3.10.0)이 최상단에 오도록 정렬되어 있습니다.
+Apps in Toss Unity SDK가 노출하는 C# API 표면이 `@apps-in-toss/web-framework` 버전에 따라 어떻게 달라지는지 정리한 자동 생성 리포트입니다. 최신 버전(v3.12.0)이 최상단에 오도록 정렬되어 있습니다.
 
 ## v3.x
+
+### v3.10.0 → v3.12.0
+
+API 총 243개 · 추가 11 · 변경 1 · 제거 0
+
+**추가된 API**
+
+- `AIT.DeviceGetFoldableDisplayInfo`
+- `AIT.DeviceGetFoldableDisplayInfoIsSupported`
+- `AIT.DeviceSubscribeHingeState`
+- `AIT.DeviceSubscribeHingeStateIsSupported`
+- `AIT.EnvironmentOpenAppUpdateDialog`
+- `AIT.EnvironmentOpenAppUpdateDialogIsSupported`
+- `AIT.TransferBankCodes`
+- `AIT.TransferGetResult`
+- `AIT.TransferGetResultIsSupported`
+- `AIT.TransferRequest`
+- `AIT.TransferRequestIsSupported`
+
+**변경된 API**
+
+- `AIT.RequestPermission`: `return: string → PermissionDialogResult`
 
 ### v3.9.0 → v3.10.0
 
@@ -89,7 +111,7 @@ API 총 219개 · 추가 1 · 변경 0 · 제거 0
 
 변경 없음: v3.7.0 → v3.8.0 · v3.6.0 → v3.7.0 · v3.1.0 → v3.1.1 · v3.0.4 → v3.0.5 · v3.0.3 → v3.0.4 · v3.0.2 → v3.0.3 · v3.0.1 → v3.0.2
 
-## v3.10.0 API 카탈로그
+## v3.12.0 API 카탈로그
 
 ### Authentication
 
@@ -251,6 +273,8 @@ API 총 219개 · 추가 1 · 변경 0 · 제거 0
 - `AIT.DeviceGetContacts`
 - `AIT.DeviceGetContactsGetPermission`
 - `AIT.DeviceGetContactsOpenPermissionDialog`
+- `AIT.DeviceGetFoldableDisplayInfo`
+- `AIT.DeviceGetFoldableDisplayInfoIsSupported`
 - `AIT.DeviceGetLocation`
 - `AIT.DeviceGetLocationGetPermission`
 - `AIT.DeviceGetLocationOpenPermissionDialog`
@@ -263,6 +287,8 @@ API 총 219개 · 추가 1 · 변경 0 · 제거 0
 - `AIT.DeviceOpenCameraOpenPermissionDialog`
 - `AIT.DeviceOpenURL`
 - `AIT.DeviceOs`
+- `AIT.DeviceSubscribeHingeState`
+- `AIT.DeviceSubscribeHingeStateIsSupported`
 - `AIT.DeviceSubscribeLocation`
 - `AIT.DeviceSubscribeLocationGetPermission`
 - `AIT.DeviceSubscribeLocationOpenPermissionDialog`
@@ -372,6 +398,8 @@ API 총 219개 · 추가 1 · 변경 0 · 제거 0
 - `AIT.EnvironmentGetServerTimeIsSupported`
 - `AIT.EnvironmentGroupId`
 - `AIT.EnvironmentInitialURL`
+- `AIT.EnvironmentOpenAppUpdateDialog`
+- `AIT.EnvironmentOpenAppUpdateDialogIsSupported`
 - `AIT.EnvironmentTossAppVersion`
 - `AIT.EnvGetDeploymentId`
 - `AIT.GetAppsInTossGlobals`
@@ -403,3 +431,11 @@ API 총 219개 · 추가 1 · 변경 0 · 제거 0
 ### Migration
 
 - `AIT.MigrationGetOriginStorage`
+
+### Transfer
+
+- `AIT.TransferBankCodes`
+- `AIT.TransferGetResult`
+- `AIT.TransferGetResultIsSupported`
+- `AIT.TransferRequest`
+- `AIT.TransferRequestIsSupported`

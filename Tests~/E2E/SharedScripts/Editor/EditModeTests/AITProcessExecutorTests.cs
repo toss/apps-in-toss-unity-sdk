@@ -122,14 +122,14 @@ public class AITProcessExecutorTests
         Assume.That(AITPlatformHelper.IsWindows, "실제 powershell.exe → dump.cmd 인자 전달 검증은 Windows에서만 가능");
 
         string dumpCmdPath = Path.Combine(tempDirWithSpace, "dump.cmd");
-        string command = $"\"{dumpCmdPath}\" --api-key \"k-1\" -m \"[Test] Fish & Chips | a^b <c> v1.0.0 - Unity SDK 3.2.0\"";
+        string command = $"\"{dumpCmdPath}\" --opt \"k-1\" -m \"[Test] Fish & Chips | a^b <c> v1.0.0 - Unity SDK 3.2.0\"";
 
         var result = AITProcessExecutor.Run(Psi(command), 30000);
 
         Assert.IsFalse(result.TimedOut, "정상 종료 명령은 타임아웃이 아니어야 한다");
         Assert.AreEqual(0, result.ExitCode, $"stderr: {result.StdErr}");
-        // --api-key는 공백이 없어 PowerShell이 네이티브 인자로 넘길 때 인용부호를 씌우지 않는다.
-        StringAssert.Contains("A1=[--api-key]", result.StdOut);
+        // --opt는 공백이 없어 PowerShell이 네이티브 인자로 넘길 때 인용부호를 씌우지 않는다.
+        StringAssert.Contains("A1=[--opt]", result.StdOut);
         StringAssert.Contains("A2=[k-1]", result.StdOut);
         // memo는 공백을 포함하므로 PowerShell이 네이티브 인자 경계 보존을 위해 인용부호를 씌운다.
         StringAssert.Contains("A4=[\"[Test] Fish & Chips | a^b <c> v1.0.0 - Unity SDK 3.2.0\"]", result.StdOut);

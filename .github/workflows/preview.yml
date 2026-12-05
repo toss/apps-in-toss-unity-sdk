@@ -315,6 +315,7 @@ jobs:
         id: deploy
         env:
           AIT_DEPLOY_KEY: ${{ secrets.AIT_DEPLOY_KEY }}
+          AIT_API_KEY: ${{ secrets.AIT_DEPLOY_KEY }}  # ait deploy가 환경변수로 읽는다(3.12.1+). 인자로 넘기면 ps에 노출
           PR_NUMBER: ${{ needs.parse-targets.outputs.pr_number }}
         run: |
           if [ -z "$AIT_DEPLOY_KEY" ]; then
@@ -342,7 +343,7 @@ jobs:
               echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
               echo "Deploying: ${OS_DISPLAY} - Unity ${UNITY_VERSION}"
 
-              DEPLOY_OUTPUT=$(cd "${build_dir}" && timeout 300 ait deploy --api-key "$AIT_DEPLOY_KEY" -m "[CI] Preview PR #${PR_NUMBER} (${OS_DISPLAY} · Unity ${UNITY_VERSION})" 2>&1) && DEPLOY_STATUS=0 || DEPLOY_STATUS=$?
+              DEPLOY_OUTPUT=$(cd "${build_dir}" && timeout 300 ait deploy -m "[CI] Preview PR #${PR_NUMBER} (${OS_DISPLAY} · Unity ${UNITY_VERSION})" 2>&1) && DEPLOY_STATUS=0 || DEPLOY_STATUS=$?
 
               echo "$DEPLOY_OUTPUT"
 

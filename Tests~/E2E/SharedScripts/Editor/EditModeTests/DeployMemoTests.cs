@@ -391,7 +391,7 @@ public class DeployMemoTests
     [Test]
     public void IsDeploymentKeyCommandSafe_ContainsDoubleQuote_ReturnsFalse()
     {
-        // "는 PowerShell/bash 양쪽에서 --api-key "..." 의 문자열 경계를 깬다.
+        // "가 든 값은 잘못 붙여넣은 키이고 마스킹도 막는다(키는 AIT_API_KEY 환경변수로 전달된다).
         Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("ab\"cd"));
     }
 

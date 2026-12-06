@@ -9,6 +9,7 @@ using System;
 using System.IO;
 using NUnit.Framework;
 using UnityEditor;
+using AppsInToss;
 using AppsInToss.Editor;
 using AppsInToss.Editor.Menu;
 

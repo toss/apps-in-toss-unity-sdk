@@ -151,6 +151,36 @@ namespace AppsInToss
             return state == ServerState.Running;
         }
 
+        [MenuItem("AIT/Local Debug/Rebuild && Reload Browser", false, 5)]
+        public static void MenuRebuildAndReloadDevServer()
+        {
+            if (AITDeprecationChecker.BlockIfDeprecated()) return;
+            RebuildAndReloadDevServer();
+        }
+
+        [MenuItem("AIT/Local Debug/Rebuild && Reload Browser", true)]
+        public static bool ValidateMenuRebuildAndReloadDevServer()
+        {
+            return !_devServerBuildInProgress;
+        }
+
+        // 저장 시 자동 재빌드(기본 꺼짐) — WebGL 빌드는 수 분이 걸려 켜 두면 저장할 때마다 에디터가 바빠진다.
+        private const string AutoRebuildMenuPath = "AIT/Local Debug/Auto Rebuild on Save";
+
+        [MenuItem(AutoRebuildMenuPath, false, 6)]
+        public static void MenuToggleAutoRebuild()
+        {
+            AITAutoRebuild.Enabled = !AITAutoRebuild.Enabled;
+            Debug.Log($"AIT: 저장 시 자동 재빌드 {(AITAutoRebuild.Enabled ? "켜짐 (서버가 실행 중일 때 저장된 스크립트·에셋을 다시 빌드)" : "꺼짐")}");
+        }
+
+        [MenuItem(AutoRebuildMenuPath, true)]
+        public static bool ValidateMenuToggleAutoRebuild()
+        {
+            UnityEditor.Menu.SetChecked(AutoRebuildMenuPath, AITAutoRebuild.Enabled);
+            return true;
+        }
+
         // RestartServer/RestartDevServer/RestartDevServerOnly는 Editor/AppsInTossMenu.DevServer.cs로 이동했습니다.
 
         // ==================== Deploy for Online Test / Deploy Release Candidate ====================

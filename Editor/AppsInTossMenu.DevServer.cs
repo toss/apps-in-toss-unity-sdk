@@ -195,6 +195,105 @@ namespace AppsInToss
         }
 
         /// <summary>
+        /// 다시 빌드하고 브라우저를 새로 고친다. 서버가 꺼져 있으면 Start Server와 같이 빌드 후 서버를 띄운다.
+        /// 서버가 켜져 있으면 서버는 그대로 두고 증분 빌드만 하며, 빌드가 끝나면 vite 플러그인이 보는
+        /// 신호 파일(AITDevReload)을 갱신해 열려 있는 브라우저 탭이 자동으로 다시 로드되게 한다.
+        /// 수동 메뉴와 자동 재빌드(AITAutoRebuild)가 함께 쓴다.
+        /// </summary>
+        internal static void RebuildAndReloadDevServer()
+        {
+            if (_devServerBuildInProgress)
+            {
+                Debug.Log("AIT: 이미 Dev 서버 빌드가 진행 중이라 재빌드를 건너뜁니다.");
+                return;
+            }
+
+            var state = devServerState?.ValidateState() ?? ServerState.NotRunning;
+            if (state == ServerState.Running)
+            {
+                RebuildForRunningServer();
+            }
+            else
+            {
+                StartServer(ServerType.Dev);
+            }
+        }
+
+        /// <summary>자동 재빌드가 빌드 중복을 피하려고 확인한다.</summary>
+        internal static bool IsDevServerBuildInProgress => _devServerBuildInProgress;
+
+        /// <summary>자동 재빌드는 서버가 켜져 있을 때만 동작한다.</summary>
+        internal static bool IsDevServerRunning =>
+            (devServerState?.GetCachedState() ?? ServerState.NotRunning) == ServerState.Running;
+
+        private static async void RebuildForRunningServer()
+        {
+            var config = UnityUtil.GetEditorConf();
+            if (!PathValidator.ValidateSettings(config)) return;
+
+            _devServerBuildInProgress = true;
+            try
+            {
+                AssetDatabase.SaveAssets();
+                if (!await AITEditorIdleWaiter.WaitAsync())
+                {
+                    _devServerBuildInProgress = false;
+                    return;
+                }
+
+                string profileName = GetProfileName(ServerType.Dev);
+                Debug.Log($"AIT: 재빌드 후 브라우저 새로 고침 (증분 빌드, {profileName} 프로필)...");
+                buildStopwatch.Restart();
+
+                AITConvertCore.DoExportAsync(
+                    buildWebGL: true,
+                    doPackaging: true,
+                    cleanBuild: false,
+                    profile: GetBuildProfile(config, ServerType.Dev),
+                    profileName: profileName,
+                    onComplete: (result) =>
+                    {
+                        buildStopwatch.Stop();
+                        EditorUtility.ClearProgressBar();
+                        _devServerBuildInProgress = false;
+                        AITAutoRebuild.NotifyBuildFinished();
+
+                        if (result == AITConvertCore.AITExportError.CANCELLED)
+                        {
+                            Debug.Log("AIT: 빌드가 사용자에 의해 취소되었습니다.");
+                            return;
+                        }
+
+                        if (result != AITConvertCore.AITExportError.SUCCEED)
+                        {
+                            AITDeployManager.ShowBuildFailedDialog(result, profileName);
+                            return;
+                        }
+
+                        Debug.Log($"AIT: 재빌드 완료 (소요 시간: {buildStopwatch.Elapsed.TotalSeconds:F1}초)");
+                        AITDevReload.Signal(PathValidator.GetBuildTemplatePath());
+                    },
+                    onProgress: (phase, progress, status) =>
+                    {
+                        if (EditorUtility.DisplayCancelableProgressBar("Apps in Toss - Dev Server 재빌드", status, progress))
+                        {
+                            AITConvertCore.CancelBuild();
+                        }
+                    },
+                    skipGraniteBuild: true,
+                    fastBuild: true
+                );
+            }
+            catch (Exception e)
+            {
+                _devServerBuildInProgress = false;
+                EditorUtility.ClearProgressBar();
+                AITLog.Error($"AIT: Dev 서버 재빌드 준비 중 예외: {e.Message}", sentryCapture: true);
+                AITPlatformHelper.ShowInfoDialog("오류", $"재빌드 준비 중 오류가 발생했습니다.\n\n{e.Message}", "확인");
+            }
+        }
+
+        /// <summary>
         /// 서버 시작 (서버만, 빌드 없음)
         /// 기존 빌드 결과물을 사용하여 granite dev 서버만 재시작
         /// </summary>
@@ -256,7 +355,7 @@ namespace AppsInToss
 
             Debug.Log($"AIT: {label} 서버 시작 중{suffix}... ({buildPath})");
             Debug.Log($"AIT:   Vite: {viteHost}:{vitePort}");
-            Debug.Log($"AIT:   Devtools: {(devtoolsOn ? "활성화" : "비활성화")}");
+            Debug.Log($"AIT:   Devtools: {(devtoolsOn ? "활성화" : "비활성화")}, 패널: {(devtoolsOn && config.devtools != null && config.devtools.panel ? "표시" : "숨김")}");
 
             // 캡처용 로컬 변수
             int finalVitePort = vitePort;

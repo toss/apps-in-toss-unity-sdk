@@ -229,6 +229,38 @@ function aitNativeFetchGuardPlugin(): Plugin {
     },
   };
 }
+/**
+ * Unity Editor의 재빌드 완료 신호를 받아 브라우저를 전체 새로 고침하는 플러그인.
+ *
+ * Editor(AIT > Local Debug > Rebuild & Reload Browser, 또는 저장 시 자동 재빌드)가 빌드를 마치면
+ * 프로젝트 루트의 `.ait-reload` 파일을 갱신한다. 이 파일은 모듈 그래프에 없어 Vite 기본 HMR이
+ * 아무것도 하지 않으므로, 여기서 직접 감지해 `full-reload`를 보낸다. 신호는 파일 내용이 아니라
+ * 갱신 자체이며(Editor/Menu/AITDevReload.cs의 SentinelFileName과 일치해야 함), 빌드가 파일을
+ * 여러 번 쓰는 동안 중복 새로 고침이 나지 않도록 짧게 디바운스한다.
+ */
+function aitRebuildReloadPlugin(): Plugin {
+  const SENTINEL = '.ait-reload';
+  return {
+    name: 'ait-rebuild-reload',
+    apply: 'serve',
+    configureServer(server) {
+      const sentinelPath = join(server.config.root, SENTINEL);
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const onSignal = (file: string) => {
+        // chokidar는 OS 경로(Windows는 역슬래시)를 주므로 Vite root(슬래시)와 맞춘다.
+        if (file.replace(/\\/g, '/') !== sentinelPath.replace(/\\/g, '/')) return;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          server.config.logger.info('[AIT] 재빌드 완료 신호 감지, 브라우저를 새로 고칩니다.');
+          server.ws.send({ type: 'full-reload', path: '*' });
+        }, 300);
+      };
+      server.watcher.add(sentinelPath);
+      server.watcher.on('add', onSignal);
+      server.watcher.on('change', onSignal);
+    },
+  };
+}
 //// SDK_PLUGINS_END ////
 
 //// SDK_GENERATED_START - DO NOT EDIT THIS SECTION ////
@@ -275,7 +307,7 @@ async function sdkConfig(env: ConfigEnv): Promise<UserConfig> {
     // (web-framework → devtools mock alias가 다른 플러그인보다 먼저 걸려야 함)
     // native-fetch-guard는 devtoolsEnabled와 무관하게(웹 디버그 툴즈는 호스트가 주입)
     // 항상 포함 — apply:'serve'라 build/preview에는 어차피 적용 안 됨.
-    plugins: [aitNativeFetchGuardPlugin(), ...devtoolsPlugins, unityWebContentEncodingPlugin()],
+    plugins: [aitNativeFetchGuardPlugin(), ...devtoolsPlugins, unityWebContentEncodingPlugin(), aitRebuildReloadPlugin()],
     // Apps in Toss 플랫폼에서 서브 경로 호스팅을 위해 상대 경로 사용
     base: './',
     server: {

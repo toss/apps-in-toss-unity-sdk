@@ -1,4 +1,6 @@
+using System;
 using System.Diagnostics;
+using System.IO;
 using System.Threading.Tasks;
 
 namespace AppsInToss.Editor
@@ -39,6 +41,16 @@ namespace AppsInToss.Editor
         /// </summary>
         internal static Result Run(ProcessStartInfo startInfo, int timeoutMs)
         {
+            return Run(startInfo, timeoutMs, null);
+        }
+
+        /// <summary>
+        /// <see cref="Run(ProcessStartInfo, int)"/>와 같되, <paramref name="stdinText"/>가 null이 아니면
+        /// 자식 프로세스의 표준 입력으로 써 넣고 닫는다 (비밀값을 인자·환경변수가 아니라 stdin으로 넘길 때 사용).
+        /// stdinText를 쓰려면 startInfo.RedirectStandardInput이 true여야 한다.
+        /// </summary>
+        internal static Result Run(ProcessStartInfo startInfo, int timeoutMs, string stdinText)
+        {
             using (var process = new Process { StartInfo = startInfo })
             {
                 process.Start();
@@ -48,6 +60,17 @@ namespace AppsInToss.Editor
                 // ReadToEndAsync()는 백그라운드에서 읽기 시작하므로 WaitForExit가 실제 타임아웃으로 동작.
                 var stdoutTask = process.StandardOutput.ReadToEndAsync();
                 var stderrTask = process.StandardError.ReadToEndAsync();
+
+                if (startInfo.RedirectStandardInput)
+                {
+                    try
+                    {
+                        if (stdinText != null) process.StandardInput.Write(stdinText);
+                        process.StandardInput.Close();
+                    }
+                    catch (IOException) { /* 자식이 입력을 다 읽기 전에 종료 — 종료 코드로 판단 */ }
+                    catch (ObjectDisposedException) { }
+                }
 
                 if (!process.WaitForExit(timeoutMs))
                 {

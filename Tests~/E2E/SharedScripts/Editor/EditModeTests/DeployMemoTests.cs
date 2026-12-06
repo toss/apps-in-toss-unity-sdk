@@ -367,44 +367,6 @@ public class DeployMemoTests
     }
 
     // =====================================================
-    // IsDeploymentKeyCommandSafe: 배포 키를 명령 문자열에 그대로 삽입해도 안전한지 검사
-    // =====================================================
-
-    [Test]
-    public void IsDeploymentKeyCommandSafe_NormalToken_ReturnsTrue()
-    {
-        Assert.IsTrue(AITDeployManager.IsDeploymentKeyCommandSafe("ait_sk_1a2b3c4d5e6f"));
-    }
-
-    [Test]
-    public void IsDeploymentKeyCommandSafe_Null_ReturnsFalse()
-    {
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe(null));
-    }
-
-    [Test]
-    public void IsDeploymentKeyCommandSafe_Whitespace_ReturnsFalse()
-    {
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("   "));
-    }
-
-    [Test]
-    public void IsDeploymentKeyCommandSafe_ContainsDoubleQuote_ReturnsFalse()
-    {
-        // "는 PowerShell/bash 양쪽에서 --api-key "..." 의 문자열 경계를 깬다.
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("ab\"cd"));
-    }
-
-    [Test]
-    public void IsDeploymentKeyCommandSafe_ContainsControlCharacter_ReturnsFalse()
-    {
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("ab\ncd"));
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("ab\rcd"));
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("ab\tcd"));
-        Assert.IsFalse(AITDeployManager.IsDeploymentKeyCommandSafe("abcd\r"));
-    }
-
-    // =====================================================
     // GetBuildFlags: DeployKind별 (cleanBuild, fastBuild) 매트릭스
     // =====================================================
 

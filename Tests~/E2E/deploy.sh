@@ -36,7 +36,8 @@ deploy_project() {
     echo "🚀 [$version] 배포 시작..."
     cd "$project_dir/ait-build"
 
-    pnpm run deploy --api-key "$AIT_DEPLOY_KEY"
+    # 키는 인자가 아닌 환경변수로 넘긴다(ps 노출 방지, @apps-in-toss/cli 3.12.1+)
+    AIT_API_KEY="$AIT_DEPLOY_KEY" pnpm run deploy
 
     echo "✅ [$version] 배포 완료!"
     cd "$SCRIPT_DIR"

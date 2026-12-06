@@ -1,6 +1,7 @@
 using System;
 using UnityEditor;
 using UnityEngine;
+using AppsInToss.Editor.Menu;
 
 namespace AppsInToss.Editor
 {
@@ -403,39 +404,30 @@ namespace AppsInToss.Editor
             EditorGUILayout.LabelField("배포 설정", EditorStyles.boldLabel);
             EditorGUILayout.BeginVertical("box");
 
-            // AITCredentials에서 배포 키 로드
-            var credentials = AITCredentialsUtil.GetCredentials();
-            if (credentials != null)
-            {
-                EditorGUI.BeginChangeCheck();
-                credentials.deploymentKey = EditorGUILayout.PasswordField("배포 키 (API Key)", credentials.deploymentKey);
-                if (EditorGUI.EndChangeCheck())
-                {
-                    EditorUtility.SetDirty(credentials);
-                }
+            // 배포 키는 프로젝트 파일이 아니라 ait CLI 자격 증명 프로필(ait token add)에 저장된다.
+            string profile = AITDeployKeyStore.GetSelectedProfile();
+            bool profileReady = AITDeployKeyStore.HasProfile(profile);
+            EditorGUILayout.LabelField("배포 프로필", profile);
 
-                if (string.IsNullOrWhiteSpace(credentials.deploymentKey))
-                {
-                    EditorGUILayout.HelpBox(
-                        "배포 키를 입력해주세요. 배포 시 필수입니다.",
-                        MessageType.Warning
-                    );
-                }
-                else
-                {
-                    EditorGUILayout.HelpBox(
-                        "배포 키가 설정되었습니다.\n" +
-                        "※ 이 키는 AITCredentials.asset에 별도 저장되며, .gitignore로 보호됩니다.",
-                        MessageType.Info
-                    );
-                }
+            if (profileReady)
+            {
+                EditorGUILayout.HelpBox(
+                    "배포 키가 설정되었습니다.\n" +
+                    "※ 키는 ait CLI 자격 증명 프로필에 저장되며 프로젝트 파일에는 남지 않습니다.",
+                    MessageType.Info
+                );
             }
             else
             {
                 EditorGUILayout.HelpBox(
-                    "AITCredentials 파일을 로드할 수 없습니다.",
-                    MessageType.Error
+                    "배포 키가 없습니다. 아래 버튼으로 등록해주세요. 배포 시 필수입니다.",
+                    MessageType.Warning
                 );
+            }
+
+            if (GUILayout.Button("배포 키 설정 (ait token add)..."))
+            {
+                AITDeployKeyWindow.ShowWindow();
             }
 
             EditorGUILayout.EndVertical();
@@ -501,7 +493,7 @@ namespace AppsInToss.Editor
 
             // 설정 검증 상태 요약 (appName만 필수)
             bool readyForBuild = config.IsAppNameValid();
-            bool hasDeploymentKey = !string.IsNullOrWhiteSpace(AITCredentialsUtil.GetDeploymentKey());
+            bool hasDeploymentKey = AITDeployKeyStore.HasProfile(AITDeployKeyStore.GetSelectedProfile());
 
             if (readyForBuild)
             {
@@ -513,7 +505,7 @@ namespace AppsInToss.Editor
                 }
                 else
                 {
-                    EditorGUILayout.HelpBox("배포 키를 입력해주세요", MessageType.Warning);
+                    EditorGUILayout.HelpBox("배포 키를 등록해주세요 (AIT > Set Deploy Key)", MessageType.Warning);
                 }
             }
 

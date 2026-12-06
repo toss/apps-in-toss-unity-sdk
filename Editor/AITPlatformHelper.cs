@@ -323,7 +323,10 @@ namespace AppsInToss.Editor
             {
                 foreach (var kvp in additionalEnvVars)
                 {
-                    processInfo.EnvironmentVariables[kvp.Key] = kvp.Value;
+                    // 값이 null이면 부모 환경에서 상속된 변수를 자식에게서 제거한다
+                    // (예: token add가 AIT_API_KEY 환경변수를 stdin 입력보다 먼저 쓰는 것을 막는다).
+                    if (kvp.Value == null) processInfo.EnvironmentVariables.Remove(kvp.Key);
+                    else processInfo.EnvironmentVariables[kvp.Key] = kvp.Value;
                 }
             }
 
@@ -350,7 +353,8 @@ namespace AppsInToss.Editor
             int timeoutMs = 300000,
             bool verbose = true,
             Dictionary<string, string> additionalEnvVars = null,
-            IReadOnlyList<string> sensitiveValues = null)
+            IReadOnlyList<string> sensitiveValues = null,
+            string stdinInput = null)
         {
             var result = new CommandResult();
 
@@ -366,6 +370,7 @@ namespace AppsInToss.Editor
                 }
 
                 var processInfo = CreateProcessStartInfo(command, workingDirectory, additionalPaths, additionalEnvVars);
+                if (stdinInput != null) processInfo.RedirectStandardInput = true;
 
                 if (verbose)
                 {
@@ -373,7 +378,7 @@ namespace AppsInToss.Editor
                 }
 
                 // 프로세스 실행 + 타임아웃 + 출력 캡처의 공통 패턴은 AITProcessExecutor가 담당.
-                var run = AITProcessExecutor.Run(processInfo, timeoutMs);
+                var run = AITProcessExecutor.Run(processInfo, timeoutMs, stdinInput);
 
                 if (run.TimedOut)
                 {

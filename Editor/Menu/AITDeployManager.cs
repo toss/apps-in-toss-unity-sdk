@@ -77,20 +77,8 @@ namespace AppsInToss.Editor.Menu
                 // 리로드를 유발할 수 있는 컴파일/업데이트가 끝난 뒤 빌드 진입.
                 if (!await AITEditorIdleWaiter.WaitAsync()) return;
 
-                // 빌드 전 배포 키 사전 체크 (fail-fast)
-                string deploymentKey = AITCredentialsUtil.GetDeploymentKey();
-                if (string.IsNullOrWhiteSpace(deploymentKey))
-                {
-                    AITLog.Error("AIT: 배포 키가 설정되지 않았습니다.", sentryCapture: false);
-                    AITPlatformHelper.ShowInfoDialog("오류", "배포 키가 설정되지 않았습니다.\n\nApps in Toss > Configuration에서 배포 키를 입력해주세요.", "확인");
-                    return;
-                }
-                if (!IsDeploymentKeyCommandSafe(deploymentKey))
-                {
-                    AITLog.Error("AIT: 배포 키 형식이 올바르지 않습니다 (큰따옴표/제어 문자 포함).", sentryCapture: false);
-                    AITPlatformHelper.ShowInfoDialog("오류", "배포 키 형식이 올바르지 않습니다.\n\nApps in Toss 콘솔에서 배포 키를 다시 복사해 Configuration에 붙여넣어주세요.", "확인");
-                    return;
-                }
+                // 빌드 전 배포 키(프로필) 사전 체크 (fail-fast) — 수 분짜리 WebGL 빌드 뒤에야 키가 없다고 알리지 않는다.
+                if (!EnsureDeployProfile(out _)) return;
 
                 // Production은 현행 Publish와 동일하게 클린 빌드, Test는 반복 속도를 위해 증분 빌드 +
                 // 빠른 빌드(IL2CPP Debug + Code Generation OptimizeSize + 에셋 최적화 검사 스킵).
@@ -297,20 +285,8 @@ namespace AppsInToss.Editor.Menu
             var config = UnityUtil.GetEditorConf();
             if (!PathValidator.ValidateSettingsForPackage(config)) return;
 
-            // AITCredentials에서 배포 키 로드
-            string deploymentKey = AITCredentialsUtil.GetDeploymentKey();
-            if (string.IsNullOrWhiteSpace(deploymentKey))
-            {
-                AITLog.Error("AIT: 배포 키가 설정되지 않았습니다.", sentryCapture: false);
-                AITPlatformHelper.ShowInfoDialog("오류", "배포 키가 설정되지 않았습니다.\n\nApps in Toss > Configuration에서 배포 키를 입력해주세요.", "확인");
-                return;
-            }
-            if (!IsDeploymentKeyCommandSafe(deploymentKey))
-            {
-                AITLog.Error("AIT: 배포 키 형식이 올바르지 않습니다 (큰따옴표/제어 문자 포함).", sentryCapture: false);
-                AITPlatformHelper.ShowInfoDialog("오류", "배포 키 형식이 올바르지 않습니다.\n\nApps in Toss 콘솔에서 배포 키를 다시 복사해 Configuration에 붙여넣어주세요.", "확인");
-                return;
-            }
+            // 배포 키는 ait CLI 자격 증명 프로필(ait token add)에만 있다 — 프로필 존재를 확인한다.
+            if (!EnsureDeployProfile(out string deployProfileName)) return;
 
             string buildPath = PathValidator.GetBuildTemplatePath();
 
@@ -363,9 +339,9 @@ namespace AppsInToss.Editor.Menu
                 string pnpmName = AITPlatformHelper.IsWindows ? "pnpm.cmd" : "pnpm";
                 string pnpmPath = Path.Combine(npmDir, pnpmName);
 
-                // pnpm exec ait deploy -m "MEMO" 형태로 직접 실행한다. 배포 키는 명령행 인자가 아니라
-                // AIT_API_KEY 환경변수로 넘긴다(@apps-in-toss/cli 3.12.1+가 읽는다). 인자로 넘기면
-                // ps 등 프로세스 목록에 키가 그대로 보인다.
+                // pnpm exec ait deploy --profile <프로필> -m "MEMO" 형태로 직접 실행한다. 배포 키는 인자·환경변수가
+                // 아니라 ait token add로 저장된 프로필에서 CLI가 직접 읽는다(AIT > Set Deploy Key). 프로필 이름은
+                // AITDeployKeyStore.IsValidProfileName을 통과한 값이라 셸 인용 없이 넣어도 안전하다.
                 // additionalPaths는 BuildAdditionalPaths로 구성한다(npmDir 단독 전달 금지).
                 // node_modules/.bin이 PATH에서 빠지면 Windows에서 'ait' is not recognized로 배포가 실패한다
                 // (build 경로 RunNpmCommandWithCache와 동일한 PATH 구성). Sentry APPS-IN-TOSS-UNITY-SDK-12J.
@@ -379,17 +355,14 @@ namespace AppsInToss.Editor.Menu
                 // 내부 큰따옴표를 quote 토글로 소비하지 않으므로, -m "..."가
                 // pnpm.cmd를 거쳐 ait에 하나의 인자로 정확히 도달한다.
                 string escapedMemo = EscapeMemoForShell(memo);
-                string command = $"\"{pnpmPath}\" exec ait deploy -m \"{escapedMemo}\"";
-                var deployEnv = new Dictionary<string, string> { { "AIT_API_KEY", deploymentKey } };
+                string command = $"\"{pnpmPath}\" exec ait deploy --profile {deployProfileName} -m \"{escapedMemo}\"";
                 var additionalPaths = AITNpmRunner.BuildAdditionalPaths(npmPath, buildPath);
                 var result = AITPlatformHelper.ExecuteCommand(
                     command,
                     buildPath,
                     additionalPaths.ToArray(),
                     timeoutMs: 300000,
-                    verbose: true,
-                    additionalEnvVars: deployEnv,
-                    sensitiveValues: new[] { deploymentKey }
+                    verbose: true
                 );
 
                 if (!result.Success)
@@ -430,7 +403,7 @@ namespace AppsInToss.Editor.Menu
                         if (isAuthError)
                         {
                             dialogMessage += "\n\n다음 항목을 확인해주세요:";
-                            dialogMessage += "\n• 배포 키가 올바른지 확인 (Apps in Toss 콘솔 > 워크스페이스 > 키 관리)";
+                            dialogMessage += "\n• 배포 키가 올바른지 확인 (Apps in Toss 콘솔 > 워크스페이스 > 키 관리) 후 AIT > Set Deploy Key에서 다시 저장";
                             dialogMessage += "\n• 앱 이름(appName)이 콘솔에 등록된 이름과 일치하는지 확인";
                             dialogMessage += $"\n  현재 설정된 appName: {config.appName}";
                             dialogMessage += "\n• 배포 키가 해당 앱의 워크스페이스에서 발급되었는지 확인";
@@ -681,22 +654,30 @@ namespace AppsInToss.Editor.Menu
         }
 
         /// <summary>
-        /// 배포 키가 환경변수 값으로 그대로 전달해도 안전한 형태인지 검사한다.
+        /// 배포에 쓸 프로필(AIT > Set Deploy Key에서 고른 이름)에 저장된 키가 있는지 확인한다.
+        /// 이전 버전의 프로젝트 파일 키가 남아 있으면 먼저 프로필로 옮기도록 안내하고,
+        /// 키가 없으면 설정 창을 열 수 있게 한다.
         /// </summary>
-        /// <remarks>
-        /// 배포 키는 <c>AIT_API_KEY</c> 환경변수로 무해화 없이 그대로 전달된다(memo와 달리 키 값은
-        /// 원문 보존이 필요하다). 명령 문자열에는 들어가지 않지만, 큰따옴표·제어 문자(붙여넣기 시 섞인
-        /// 개행 등)가 든 값은 잘못 붙여넣은 키다. 제어 문자는 <see cref="AITPlatformHelper.RedactSecrets"/>의
-        /// 부분 문자열 매칭도 무력화하므로 계속 거부한다.
-        /// </remarks>
-        internal static bool IsDeploymentKeyCommandSafe(string key)
+        /// <returns>배포를 계속할 수 있으면 true</returns>
+        internal static bool EnsureDeployProfile(out string profile)
         {
-            if (string.IsNullOrWhiteSpace(key)) return false;
-            foreach (char c in key)
+            if (AITCredentialsUtil.HasLegacyKey())
             {
-                if (c == '"' || char.IsControl(c)) return false;
+                AITLegacyCredentialsMigration.Run(userInitiated: true);
             }
-            return true;
+
+            profile = AITDeployKeyStore.GetSelectedProfile();
+            if (AITDeployKeyStore.HasProfile(profile)) return true;
+
+            AITLog.Error($"AIT: 배포 키가 설정되지 않았습니다 (프로필 '{profile}').", sentryCapture: false);
+            bool open = AITPlatformHelper.ShowConfirmDialog(
+                "배포 키 필요",
+                $"프로필 '{profile}'에 저장된 배포 키가 없습니다.\n\nAIT > Set Deploy Key에서 배포 키를 등록해주세요. 키는 ait token add로 저장되고 프로젝트 파일에는 남지 않습니다.",
+                "배포 키 설정 열기",
+                "닫기",
+                autoApprove: false);
+            if (open) AITDeployKeyWindow.ShowWindow();
+            return false;
         }
 
         /// <summary>

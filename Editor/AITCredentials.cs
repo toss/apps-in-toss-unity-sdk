@@ -5,14 +5,16 @@ using System.IO;
 namespace AppsInToss
 {
     /// <summary>
-    /// Apps in Toss 민감한 인증 정보 저장 오브젝트
-    /// 이 파일은 .gitignore에 추가되어야 하며, Git에 커밋되면 안 됩니다.
+    /// [레거시] 이전 SDK 버전이 배포 키를 프로젝트 파일(Assets/AppsInToss/Editor/AITCredentials.asset)에
+    /// 저장하던 ScriptableObject. 지금은 배포 키를 ait CLI 자격 증명 프로필(ait token add)에만 저장한다.
+    /// 기존 에셋을 읽어 프로필로 옮기고 지울 수 있도록 클래스(스크립트 GUID)만 유지하며,
+    /// 새 에셋은 더 이상 만들지 않는다. 마이그레이션: Editor/Menu/AITLegacyCredentialsMigration.cs
     /// </summary>
     [System.Serializable]
     public class AITCredentials : ScriptableObject
     {
         [Header("배포 설정")]
-        [Tooltip("Apps in Toss 콘솔에서 발급받은 배포 키")]
+        [Tooltip("(레거시) 이전 버전에서 저장한 배포 키. 'ait token add'로 옮긴 뒤 삭제됩니다.")]
         public string deploymentKey = "";
 
         /// <summary>
@@ -25,64 +27,28 @@ namespace AppsInToss
     }
 
     /// <summary>
-    /// AITCredentials 유틸리티 클래스
+    /// 레거시 AITCredentials 에셋 조회 유틸리티 (읽기 전용, 생성하지 않음)
     /// </summary>
     public static class AITCredentialsUtil
     {
-        private const string CREDENTIALS_PATH = "Assets/AppsInToss/Editor/AITCredentials.asset";
+        internal const string CREDENTIALS_PATH = "Assets/AppsInToss/Editor/AITCredentials.asset";
 
         /// <summary>
-        /// AITCredentials 인스턴스를 가져옵니다. 없으면 생성합니다.
+        /// 레거시 에셋이 있으면 로드하고, 없으면 null을 반환한다. 에셋을 새로 만들지 않는다.
         /// </summary>
-        public static AITCredentials GetCredentials()
+        internal static AITCredentials LoadLegacyIfExists()
         {
-            var credentials = AssetDatabase.LoadAssetAtPath<AITCredentials>(CREDENTIALS_PATH);
-
-            if (credentials == null)
-            {
-                credentials = CreateCredentials();
-            }
-
-            return credentials;
+            if (!File.Exists(CREDENTIALS_PATH)) return null;
+            return AssetDatabase.LoadAssetAtPath<AITCredentials>(CREDENTIALS_PATH);
         }
 
         /// <summary>
-        /// AITCredentials 파일을 생성합니다.
+        /// 레거시 에셋에 아직 키가 남아 있는지 확인한다.
         /// </summary>
-        private static AITCredentials CreateCredentials()
+        internal static bool HasLegacyKey()
         {
-            // 디렉토리 확인 및 생성
-            string directory = Path.GetDirectoryName(CREDENTIALS_PATH);
-            if (!Directory.Exists(directory))
-            {
-                Directory.CreateDirectory(directory);
-            }
-
-            var credentials = ScriptableObject.CreateInstance<AITCredentials>();
-            AssetDatabase.CreateAsset(credentials, CREDENTIALS_PATH);
-            AssetDatabase.SaveAssets();
-
-            Debug.Log($"[AIT] AITCredentials.asset 파일이 생성되었습니다: {CREDENTIALS_PATH}");
-
-            return credentials;
-        }
-
-        /// <summary>
-        /// 배포 키를 가져옵니다.
-        /// </summary>
-        public static string GetDeploymentKey()
-        {
-            var credentials = GetCredentials();
-            return credentials?.deploymentKey ?? "";
-        }
-
-        /// <summary>
-        /// 배포 준비가 완료되었는지 확인합니다.
-        /// </summary>
-        public static bool IsReadyForDeploy()
-        {
-            var credentials = GetCredentials();
-            return credentials != null && credentials.IsDeploymentKeyValid();
+            var legacy = LoadLegacyIfExists();
+            return legacy != null && legacy.IsDeploymentKeyValid();
         }
     }
 }

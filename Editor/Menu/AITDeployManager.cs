@@ -363,7 +363,9 @@ namespace AppsInToss.Editor.Menu
                 string pnpmName = AITPlatformHelper.IsWindows ? "pnpm.cmd" : "pnpm";
                 string pnpmPath = Path.Combine(npmDir, pnpmName);
 
-                // pnpm exec ait deploy --api-key "KEY" -m "MEMO" 형태로 직접 실행
+                // pnpm exec ait deploy -m "MEMO" 형태로 직접 실행한다. 배포 키는 명령행 인자가 아니라
+                // AIT_API_KEY 환경변수로 넘긴다(@apps-in-toss/cli 3.12.1+가 읽는다). 인자로 넘기면
+                // ps 등 프로세스 목록에 키가 그대로 보인다.
                 // additionalPaths는 BuildAdditionalPaths로 구성한다(npmDir 단독 전달 금지).
                 // node_modules/.bin이 PATH에서 빠지면 Windows에서 'ait' is not recognized로 배포가 실패한다
                 // (build 경로 RunNpmCommandWithCache와 동일한 PATH 구성). Sentry APPS-IN-TOSS-UNITY-SDK-12J.
@@ -374,10 +376,11 @@ namespace AppsInToss.Editor.Menu
                 // Windows에서는 이 명령 문자열이 그대로 -Command 스크립트에 들어가고, 인용 경로로
                 // 시작하므로 앞에 호출 연산자 & 가 붙는다(BuildPowerShellScript). 스크립트 전체가
                 // QuoteWindowsCommandLineArgument로 argv 원소 하나로 인용되어 CommandLineToArgvW가
-                // 내부 큰따옴표를 quote 토글로 소비하지 않으므로, --api-key "..." 와 -m "..."가
-                // pnpm.cmd를 거쳐 ait에 각각 하나의 인자로 정확히 도달한다.
+                // 내부 큰따옴표를 quote 토글로 소비하지 않으므로, -m "..."가
+                // pnpm.cmd를 거쳐 ait에 하나의 인자로 정확히 도달한다.
                 string escapedMemo = EscapeMemoForShell(memo);
-                string command = $"\"{pnpmPath}\" exec ait deploy --api-key \"{deploymentKey}\" -m \"{escapedMemo}\"";
+                string command = $"\"{pnpmPath}\" exec ait deploy -m \"{escapedMemo}\"";
+                var deployEnv = new Dictionary<string, string> { { "AIT_API_KEY", deploymentKey } };
                 var additionalPaths = AITNpmRunner.BuildAdditionalPaths(npmPath, buildPath);
                 var result = AITPlatformHelper.ExecuteCommand(
                     command,
@@ -385,6 +388,7 @@ namespace AppsInToss.Editor.Menu
                     additionalPaths.ToArray(),
                     timeoutMs: 300000,
                     verbose: true,
+                    additionalEnvVars: deployEnv,
                     sensitiveValues: new[] { deploymentKey }
                 );
 
@@ -677,13 +681,13 @@ namespace AppsInToss.Editor.Menu
         }
 
         /// <summary>
-        /// 배포 키가 명령 문자열에 그대로 삽입해도 안전한 형태인지 검사한다.
+        /// 배포 키가 환경변수 값으로 그대로 전달해도 안전한 형태인지 검사한다.
         /// </summary>
         /// <remarks>
-        /// 배포 키는 <c>--api-key "..."</c> 안에 무해화 없이 그대로 들어간다(memo와 달리 키 값은
-        /// 원문 보존이 필요하다). 큰따옴표는 PowerShell/bash 양쪽에서 문자열 경계를 깨고, 제어 문자
-        /// (붙여넣기 시 섞인 개행 등)는 명령 자체를 깨뜨리는 동시에 <see cref="AITPlatformHelper.RedactSecrets"/>의
-        /// 부분 문자열 매칭도 무력화한다.
+        /// 배포 키는 <c>AIT_API_KEY</c> 환경변수로 무해화 없이 그대로 전달된다(memo와 달리 키 값은
+        /// 원문 보존이 필요하다). 명령 문자열에는 들어가지 않지만, 큰따옴표·제어 문자(붙여넣기 시 섞인
+        /// 개행 등)가 든 값은 잘못 붙여넣은 키다. 제어 문자는 <see cref="AITPlatformHelper.RedactSecrets"/>의
+        /// 부분 문자열 매칭도 무력화하므로 계속 거부한다.
         /// </remarks>
         internal static bool IsDeploymentKeyCommandSafe(string key)
         {

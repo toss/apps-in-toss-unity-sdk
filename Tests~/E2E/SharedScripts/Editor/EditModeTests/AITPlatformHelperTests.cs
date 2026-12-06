@@ -353,7 +353,7 @@ public class AITPlatformHelperTests
         // 포럼 제보 재현: 공백 포함 사용자 경로의 pnpm + 공백· · ·타임스탬프를 포함한 실제 형태 memo.
         string pnpmPath = @"C:\Users\A B\pnpm.cmd";
         string memo = "[Test] My-Game v1.0.0 · Unity SDK 3.2.0 · 2026-09-22 19:42 KST";
-        string command = $"\"{pnpmPath}\" exec ait deploy --api-key \"k\" -m \"{memo}\"";
+        string command = $"\"{pnpmPath}\" exec ait deploy -m \"{memo}\"";
         string pathEnv = @"C:\q r\;" + "\u2019dir";
 
         string shellArgs = AITPlatformHelper.BuildPowerShellArguments(command, pathEnv);
@@ -364,7 +364,7 @@ public class AITPlatformHelperTests
         string expectedScript = AITPlatformHelper.BuildPowerShellScript(command, pathEnv);
         Assert.AreEqual(expectedScript, parsed[parsed.Count - 1], "마지막 argv 원소는 BuildPowerShellScript 결과와 같아야 한다");
 
-        string expectedSuffix = $"& \"{pnpmPath}\" exec ait deploy --api-key \"k\" -m \"{memo}\"";
+        string expectedSuffix = $"& \"{pnpmPath}\" exec ait deploy -m \"{memo}\"";
         StringAssert.EndsWith(expectedSuffix, expectedScript);
     }
 

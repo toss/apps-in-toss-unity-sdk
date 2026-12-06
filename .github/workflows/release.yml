@@ -1092,6 +1092,7 @@ jobs:
         if: steps.check-packages.outputs.package_count > 0
         env:
           AIT_DEPLOY_KEY: ${{ secrets.AIT_DEPLOY_KEY }}
+          AIT_API_KEY: ${{ secrets.AIT_DEPLOY_KEY }}  # ait deploy가 환경변수로 읽는다(3.12.1+). 인자로 넘기면 ps에 노출
         run: |
           VERSION="${{ needs.publish-release.outputs.version }}"
 
@@ -1135,7 +1136,7 @@ jobs:
 
                 # ait deploy 실행 (작업 디렉토리를 build_dir로 변경)
                 # 5분(300초) 타임아웃 설정 - 배포 서버 응답 대기
-                DEPLOY_OUTPUT=$(cd "${build_dir}" && timeout 300 ait deploy --api-key "$AIT_DEPLOY_KEY" -m "[CI] Release v${VERSION} (${OS_DISPLAY} · Unity ${UNITY_VERSION})" 2>&1) && DEPLOY_STATUS=0 || DEPLOY_STATUS=$?
+                DEPLOY_OUTPUT=$(cd "${build_dir}" && timeout 300 ait deploy -m "[CI] Release v${VERSION} (${OS_DISPLAY} · Unity ${UNITY_VERSION})" 2>&1) && DEPLOY_STATUS=0 || DEPLOY_STATUS=$?
 
                 echo "$DEPLOY_OUTPUT"
 

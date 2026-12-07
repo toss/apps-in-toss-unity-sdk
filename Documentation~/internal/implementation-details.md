@@ -50,7 +50,7 @@ SDK의 `WebGLTemplates/AITTemplate/`이 원본이고, `Editor/AITTemplateManager
 
 설정은 `Assets/AppsInToss/Editor/AITConfig.asset`(ScriptableObject)에 저장됩니다. 필드 정의와 기본값은 `Editor/AITEditorScriptObject.cs`, 편집 UI는 `Editor/AITConfigurationWindow*.cs`에 있습니다.
 
-배포 자격증명은 별도 에셋(`Assets/AppsInToss/Editor/AITCredentials.asset`)에 분리되어 있고 `Editor/AITGitGuard.cs`가 커밋되지 않도록 감시합니다.
+배포 키는 프로젝트 파일에 저장하지 않습니다. `AIT > Set Deploy Key (배포 키 설정)`(`Editor/Menu/AITDeployKeyWindow.cs`)가 키를 표준 입력으로 `pnpm exec ait token add <프로필>`에 넘겨 ait CLI 자격 증명(홈 디렉터리)에 저장하고, 에디터는 프로필 이름만 EditorPrefs(`AppsInToss.DeployProfile`)에 둡니다. 로직은 `Editor/Menu/AITDeployKeyStore.cs`, 표준 입력 전달은 `AITPlatformHelper.ExecuteCommand`의 `stdinInput` 인자입니다. 과거 `Assets/AppsInToss/Editor/AITCredentials.asset`에 있던 키는 `Editor/Menu/AITLegacyCredentialsMigration.cs`가 프로필로 옮기고, `AITCredentials` 클래스는 이 마이그레이션용으로만 남아 있습니다. `Editor/AITGitGuard.cs`는 레거시 에셋이 커밋되지 않도록 계속 감시합니다.
 
 > **참고**: 필수 입력은 앱 ID 하나입니다. 검증 규칙은 `Editor/AITBuildValidator.cs`가 단일 출처이며, 사용자 관점 설명은 [FAQ](https://developers-apps-in-toss.toss.im/documentation/unity/first-steps/faq)에 있습니다.
 
@@ -58,11 +58,15 @@ devtools(`@apps-in-toss/devtools`) 설정은 빌드 프로필이 아니라 `AITC
 
 ## 배포
 
-`Editor/Menu/AITDeployManager.cs`가 `AIT/Deploy for Online Test` / `AIT/Deploy Release Candidate` 두 메뉴를 공통 메서드 `RunDeploy(DeployKind kind)`로 처리합니다. `DeployKind` enum(`Test`/`Production`)이 `cleanBuild` 여부와 `-m/--memo` 접두사(`[Test]`/`[Production]`)를 결정합니다 — 그 외 빌드 프로필(`productionProfile`)과 `ait deploy` 호출 자체는 두 종류가 동일합니다.
+`Editor/Menu/AITDeployManager.cs`가 `AIT/Deploy for Online Test` / `AIT/Deploy Release Candidate` 두 메뉴를 공통 메서드 `RunDeploy(DeployKind kind)`로 처리합니다. `DeployKind` enum(`Test`/`Production`)이 `cleanBuild` 여부와 `-m/--memo` 접두사(`[Test]`/`[Production]`)를 결정합니다 — 그 외 빌드 프로필(`productionProfile`)과 `ait deploy --profile <프로필>` 호출 자체는 두 종류가 동일합니다. 선택한 프로필에 저장된 키가 없으면 `EnsureDeployProfile`이 안내 다이얼로그로 키 설정 창을 열 수 있게 하고 배포를 중단합니다.
 
 `ait deploy`는 kind와 무관하게 항상 콘솔 QR 테스트 환경(`intoss-private://`)에 배포합니다. 실제 심사·출시는 이 CLI가 아니라 배포 완료 후 콘솔 UI에서 이뤄지는 별도 액션입니다.
 
 배포 성공 시 뜨는 `DeploySuccessWindow`는 두 kind 모두 QR + URL을 보여주고, `Production`일 때만 "콘솔 열기" 버튼(콘솔 베이스 URL로 이동 — deploymentId 딥링크는 콘솔 라우트 미확인 상태라 후속 과제)을 추가로 표시합니다.
+
+## Local Debug 라이브 리로드
+
+`AIT/Local Debug/Rebuild & Reload Browser`는 WebGL을 다시 빌드한 뒤 `Editor/Menu/AITDevReload.cs`가 `ait-build/.ait-reload` 신호 파일을 갱신합니다. `BuildConfig~/vite.config.ts`의 `aitRebuildReloadPlugin`이 이 파일을 감시해 연결된 브라우저 탭을 새로 고칩니다(파일 이름은 양쪽이 일치해야 합니다). `AIT/Local Debug/Auto Rebuild on Save`(기본 꺼짐, EditorPrefs `AppsInToss.AutoRebuildOnSave`)를 켜면 `Editor/Menu/AITAutoRebuild.cs`의 AssetPostprocessor가 에셋 저장을 감지해 3초 디바운스, 10초 쿨다운으로 같은 재빌드를 호출합니다. 메뉴 진입점은 `Editor/AppsInTossMenu.cs`와 `AppsInTossMenu.DevServer.cs`입니다.
 
 과거 있었던 `AIT/Production Server`(로컬 서버 + 샌드박스 앱 연동)는 3.0.0부터 샌드박스 앱 연동이 불가능해지면서 제거되었습니다. 로컬 서버는 이제 Local Debug(devtools mock, 내부적으로는 여전히 `ServerType.Dev` 단일 값) 하나뿐이며, `Editor/AITServerStateManager.cs`의 서버 상태 관리도 단일 서버 기준으로 단순화되어 있습니다.
 

@@ -72,7 +72,7 @@ Editor/
 ├── AppsInTossMenu.DevServer.cs   Local Debug 서버 기동·중지·상태·포트 관리 (partial)
 ├── ErrorTracker/               Sentry 기반 Editor 에러 추적
 ├── IssueReport/                이슈 리포트 창
-├── Menu/                       메뉴 액션 (Local Debug, 배포, 포트 해석)
+├── Menu/                       메뉴 액션 (Local Debug, 라이브 리로드, 배포, 배포 키, 포트 해석)
 ├── Package/                    vite·ait·pnpm 실행과 설정 병합
 │   ├── BuildConfigMerger.cs      플레이스홀더 치환과 사용자 파일 병합
 │   ├── GraniteBuildRunner.cs     vite build → ait build 실행

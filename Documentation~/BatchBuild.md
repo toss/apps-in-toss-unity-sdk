@@ -57,7 +57,7 @@ ait deploy [--profile <프로필>] [--location <.ait 경로>]
 
 - `ait deploy`는 Deploy Key를 이 순서로 찾습니다: 저장된 프로필 토큰, `--api-key`, `AIT_API_KEY` 환경변수(CLI 3.12.1 이상), 대화형 프롬프트. 프로필은 `--profile`이고 생략하면 `default`입니다.
 - `--location`을 생략하면 현재 디렉터리 기준 패키지 루트의 `.ait`를 씁니다. 에디터의 배포 메뉴는 `ait-build/`에서 `pnpm exec ait deploy`를 실행합니다.
-- `--api-key <키>`로 넘기면 키가 셸 기록과 프로세스 목록에 남습니다. 저장하지 않고 넘겨야 하면(CI 등) `AIT_API_KEY` 환경변수를 쓰세요. 에디터의 배포 메뉴도 이 방식으로 넘깁니다.
+- `--api-key <키>`로 넘기면 키가 셸 기록과 프로세스 목록에 남습니다. 저장하지 않고 넘겨야 하면(CI 등) `AIT_API_KEY` 환경변수를 쓰세요. 에디터는 `AIT > Set Deploy Key (배포 키 설정)`로 입력한 키를 `ait token add <프로필>`에 표준 입력으로 넘겨 저장하고, 배포 메뉴는 `ait deploy --profile <프로필>`로 그 토큰을 읽습니다.
 
 ## 범위 밖
 

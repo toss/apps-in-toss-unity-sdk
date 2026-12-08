@@ -1,3 +1,4 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -23,6 +24,22 @@ namespace AppsInToss.Editor.Menu
         private static double _dueAt;
         private static double _cooldownUntil;
         private static bool _scheduled;
+
+        /// <summary>디바운스·쿨다운 계산에 쓰는 시계. 테스트에서 교체한다.</summary>
+        internal static Func<double> Clock = () => EditorApplication.timeSinceStartup;
+
+        internal static double DueAt => _dueAt;
+        internal static double CooldownUntil => _cooldownUntil;
+        internal static bool IsPending => SessionState.GetBool(PendingKey, false);
+
+        /// <summary>테스트용: 디바운스·쿨다운 상태와 시계를 초기화한다.</summary>
+        internal static void ResetStateForTests()
+        {
+            _dueAt = 0;
+            _cooldownUntil = 0;
+            SessionState.SetBool(PendingKey, false);
+            Clock = () => EditorApplication.timeSinceStartup;
+        }
 
         static AITAutoRebuild()
         {
@@ -67,27 +84,38 @@ namespace AppsInToss.Editor.Menu
         /// <summary>임포트·삭제·이동 알림에서 호출. 조건이 맞으면 디바운스된 재빌드를 예약한다.</summary>
         internal static void OnAssetsChanged(string[] imported, string[] deleted, string[] moved)
         {
-            if (!Enabled) return;
-            if (EditorApplication.timeSinceStartup < _cooldownUntil) return;
-            if (AppsInTossMenu.IsDevServerBuildInProgress) return;
-            if (!AppsInTossMenu.IsDevServerRunning) return;
-            if (!AnyRelevant(imported) && !AnyRelevant(deleted) && !AnyRelevant(moved)) return;
+            if (TryArm(imported, deleted, moved, AppsInTossMenu.IsDevServerRunning, AppsInTossMenu.IsDevServerBuildInProgress))
+            {
+                Schedule();
+            }
+        }
+
+        /// <summary>
+        /// 재빌드 예약 조건을 판정하고, 맞으면 마감 시각(마지막 저장 + 디바운스)을 갱신한다 (테스트 대상).
+        /// </summary>
+        internal static bool TryArm(string[] imported, string[] deleted, string[] moved, bool serverRunning, bool buildInProgress)
+        {
+            if (!Enabled) return false;
+            if (Clock() < _cooldownUntil) return false;
+            if (buildInProgress) return false;
+            if (!serverRunning) return false;
+            if (!AnyRelevant(imported) && !AnyRelevant(deleted) && !AnyRelevant(moved)) return false;
 
             SessionState.SetBool(PendingKey, true);
-            _dueAt = EditorApplication.timeSinceStartup + DebounceSeconds; // 연속 저장은 마지막 저장 기준으로 다시 센다
-            Schedule();
+            _dueAt = Clock() + DebounceSeconds; // 연속 저장은 마지막 저장 기준으로 다시 센다
+            return true;
         }
 
         /// <summary>빌드가 끝나면(성공·실패·취소 모두) 빌드가 만든 에셋 변경을 무시하도록 쿨다운을 건다.</summary>
         internal static void NotifyBuildFinished()
         {
-            _cooldownUntil = EditorApplication.timeSinceStartup + CooldownSeconds;
+            _cooldownUntil = Clock() + CooldownSeconds;
             SessionState.SetBool(PendingKey, false);
         }
 
         private static void Schedule()
         {
-            if (_dueAt <= 0) _dueAt = EditorApplication.timeSinceStartup + DebounceSeconds;
+            if (_dueAt <= 0) _dueAt = Clock() + DebounceSeconds;
             if (_scheduled) return;
             _scheduled = true;
             EditorApplication.update += Tick;
@@ -95,13 +123,13 @@ namespace AppsInToss.Editor.Menu
 
         private static void Tick()
         {
-            if (EditorApplication.timeSinceStartup < _dueAt) return;
+            if (Clock() < _dueAt) return;
 
             // 컴파일·임포트·다른 빌드가 끝날 때까지 기다린다.
             if (EditorApplication.isCompiling || EditorApplication.isUpdating
                 || BuildPipeline.isBuildingPlayer || AppsInTossMenu.IsDevServerBuildInProgress)
             {
-                _dueAt = EditorApplication.timeSinceStartup + 1.0;
+                _dueAt = Clock() + 1.0;
                 return;
             }
 

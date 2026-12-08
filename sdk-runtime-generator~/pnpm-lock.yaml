@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@apps-in-toss/web-framework':
-        specifier: 3.12.1
-        version: 3.12.1(typanion@3.14.0)(typescript@7.0.2)
+        specifier: 3.12.2
+        version: 3.12.2(typanion@3.14.0)(typescript@7.0.2)
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -79,6 +79,9 @@ importers:
       web-framework-3.12.1:
         specifier: npm:@apps-in-toss/web-framework@3.12.1
         version: '@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2)'
+      web-framework-3.12.2:
+        specifier: npm:@apps-in-toss/web-framework@3.12.2
+        version: '@apps-in-toss/web-framework@3.12.2(typanion@3.14.0)(typescript@7.0.2)'
       web-framework-3.2.0:
         specifier: npm:@apps-in-toss/web-framework@3.2.0
         version: '@apps-in-toss/web-framework@3.2.0(typanion@3.14.0)(typescript@7.0.2)'
@@ -226,6 +229,10 @@ packages:
 
   '@apps-in-toss/web-framework@3.12.1':
     resolution: {integrity: sha512-ggrQg0AUvCajnw2qQ994xv4DMBQRjdqqF/pmKtfIduDbJ4OQtnHu4vP7x/k9UyZLqhjaxbb9QoIQNnUlZbHmHw==}
+    hasBin: true
+
+  '@apps-in-toss/web-framework@3.12.2':
+    resolution: {integrity: sha512-m9KV/AnB8X/AvCbQPB9h5rX0MZsGUpovGy08EUIxtnFSwtt5GrWfoVWF3N3H+c5Kjs1JfNbhNXnhRrRARndgNg==}
     hasBin: true
 
   '@apps-in-toss/web-framework@3.2.0':
@@ -2034,6 +2041,19 @@ snapshots:
   '@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2)':
     dependencies:
       '@apps-in-toss/cli': 3.12.1(typanion@3.14.0)
+      '@webview-bridge/web': 1.9.0
+      semver: 7.8.6
+      valibot: 1.5.0(typescript@7.0.2)
+    transitivePeerDependencies:
+      - '@babel/preset-env'
+      - magicast
+      - supports-color
+      - typanion
+      - typescript
+
+  '@apps-in-toss/web-framework@3.12.2(typanion@3.14.0)(typescript@7.0.2)':
+    dependencies:
+      '@apps-in-toss/cli': 3.12.2(typanion@3.14.0)
       '@webview-bridge/web': 1.9.0
       semver: 7.8.6
       valibot: 1.5.0(typescript@7.0.2)

@@ -241,17 +241,16 @@ public class AITDevLoopEditorFlowTests
     [Test]
     public void DeployKeyWindow_ShowAndClose_DoesNotThrow()
     {
+        // 그래픽 장치가 없는 배치 실행(-nographics)에서는 창을 띄우면 "No graphic device is available" 오류가 로그에 남는다.
+        if (Application.isBatchMode || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+        {
+            Assert.Ignore("그래픽 장치가 없는 배치 모드에서는 EditorWindow를 열 수 없어 건너뜁니다. (생성·필드 검증은 DeployKeyWindow_CreateAndDestroy_* 테스트가 담당)");
+        }
+
         AITDeployKeyWindow window = null;
         try
         {
-            try
-            {
-                AITDeployKeyWindow.ShowWindow();
-            }
-            catch (Exception e) when (Application.isBatchMode)
-            {
-                Assert.Ignore("배치 모드에서는 EditorWindow를 열 수 없습니다: " + e.GetType().Name);
-            }
+            AITDeployKeyWindow.ShowWindow();
             var open = Resources.FindObjectsOfTypeAll<AITDeployKeyWindow>();
             Assert.AreEqual(1, open.Length, "창이 하나 열려야 합니다.");
             window = open[0];

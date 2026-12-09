@@ -552,8 +552,8 @@ packages:
       magicast:
         optional: true
 
-  caniuse-lite@1.0.30001829:
-    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
+  caniuse-lite@1.0.30001830:
+    resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
 
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
@@ -603,8 +603,8 @@ packages:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
-  electron-to-chromium@1.5.499:
-    resolution: {integrity: sha512-KL/e9LV9Mob963lR3AGbdrOT5YhPpCLu/0cnZe0MQrFxo7mwOyLxNab48rqRNxSF9U4UAZnz/uzlhwP8dGGv7g==}
+  electron-to-chromium@1.5.501:
+    resolution: {integrity: sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==}
 
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
@@ -647,12 +647,12 @@ packages:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
 
-  flow-estree@0.343.0:
-    resolution: {integrity: sha512-WepPnlsqo4B0DhxH4sXehcAeEJWYb7fnX97sakTjD9L+OAEuuKiCRkYFsBsrW0CZoReZWNUlwpmqRppf5KMkfA==}
+  flow-estree@0.344.0:
+    resolution: {integrity: sha512-s2yJZDpY16fuiBK1hSeEYgEJyrJRqQ3TluDULrxV3GLCTVVeUbvlYUaDaiJee0oiyKfxGIbO5uYfe6cCsOifpw==}
     engines: {node: '>=18'}
 
-  flow-parser@0.343.0:
-    resolution: {integrity: sha512-/MpABZBIhuz6FgbyQ1egRTgPKunaqHj0BFat5g7EJKTfYNtUbhBGWKiyYqMvDsvoxHHkS/zgqpIqEg5C+nBUgQ==}
+  flow-parser@0.344.0:
+    resolution: {integrity: sha512-L8LLRXMWd2LtoYDh5755/Hpx7Ipg5PrTP7TQnfn4G8mEYjYeA409X3cdoTMy3reQ3fUeRrp8m8oe9hMKOSLKXQ==}
     engines: {node: '>=0.4.0'}
 
   fsevents@2.3.3:
@@ -1001,8 +1001,8 @@ packages:
     resolution: {integrity: sha512-4kPkK3/XTQW9Hbm4CaqfICn+kY9LJtDVEOfgsRRra/+n2Ofg4NqzRFceAkxvQ/Ud/6BpHOPzj8cirqM7TzTN5Q==}
     hasBin: true
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -1111,7 +1111,7 @@ snapshots:
       '@apps-in-toss/cli': 3.12.1(typanion@3.14.0)
       '@webview-bridge/web': 1.9.0
       semver: 7.8.6
-      valibot: 1.5.0(typescript@7.0.2)
+      valibot: 1.6.0(typescript@7.0.2)
     transitivePeerDependencies:
       - '@babel/preset-env'
       - magicast
@@ -1550,8 +1550,8 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.42
-      caniuse-lite: 1.0.30001829
-      electron-to-chromium: 1.5.499
+      caniuse-lite: 1.0.30001830
+      electron-to-chromium: 1.5.501
       node-releases: 2.0.67
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
@@ -1572,7 +1572,7 @@ snapshots:
       pkg-types: 2.4.0
       rc9: 3.1.0
 
-  caniuse-lite@1.0.30001829: {}
+  caniuse-lite@1.0.30001830: {}
 
   chokidar@5.0.0:
     dependencies:
@@ -1608,7 +1608,7 @@ snapshots:
 
   dotenv@17.4.2: {}
 
-  electron-to-chromium@1.5.499: {}
+  electron-to-chromium@1.5.501: {}
 
   escalade@3.2.0: {}
 
@@ -1642,11 +1642,11 @@ snapshots:
     dependencies:
       locate-path: 3.0.0
 
-  flow-estree@0.343.0: {}
+  flow-estree@0.344.0: {}
 
-  flow-parser@0.343.0:
+  flow-parser@0.344.0:
     dependencies:
-      flow-estree: 0.343.0
+      flow-estree: 0.344.0
 
   fsevents@2.3.3:
     optional: true
@@ -1681,7 +1681,7 @@ snapshots:
       '@babel/preset-flow': 7.29.17(@babel/core@7.29.17)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.17)
       '@babel/register': 7.29.17(@babel/core@7.29.17)
-      flow-parser: 0.343.0
+      flow-parser: 0.344.0
       graceful-fs: 4.2.12
       neo-async: 2.6.2
       picocolors: 1.1.1
@@ -1946,7 +1946,7 @@ snapshots:
 
   uuidv7@1.2.1: {}
 
-  valibot@1.5.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 

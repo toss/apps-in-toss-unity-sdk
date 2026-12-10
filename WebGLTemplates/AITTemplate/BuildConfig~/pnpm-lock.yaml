@@ -26,13 +26,13 @@ importers:
     devDependencies:
       '@apps-in-toss/devtools':
         specifier: 3.12.1
-        version: 3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+        version: 3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0))
       typescript:
         specifier: 7.0.2
         version: 7.0.2
       vite:
-        specifier: 8.4.0
-        version: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)
+        specifier: 8.4.1
+        version: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)
 
 packages:
 
@@ -1009,8 +1009,8 @@ packages:
       typescript:
         optional: true
 
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
+  vite@8.4.1:
+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1089,9 +1089,9 @@ snapshots:
       - supports-color
       - typanion
 
-  '@apps-in-toss/devtools@3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))':
+  '@apps-in-toss/devtools@3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0))':
     dependencies:
-      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0))
     optionalDependencies:
       '@apps-in-toss/web-framework': 3.12.1(typanion@3.14.0)(typescript@7.0.2)
     transitivePeerDependencies:
@@ -1928,7 +1928,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)):
+  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -1936,7 +1936,7 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.3.4
-      vite: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)
+      vite: 8.4.1(@types/node@26.6.11)(jiti@2.7.0)
 
   update-browserslist-db@1.4.0(browserslist@4.29.6):
     dependencies:
@@ -1950,7 +1950,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.0.2
 
-  vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0):
+  vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7

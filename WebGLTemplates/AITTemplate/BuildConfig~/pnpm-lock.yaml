@@ -624,8 +624,8 @@ packages:
   fast-string-width@3.0.2:
     resolution: {integrity: sha512-gX8LrtNEI5hq8DVUfRQMbr5lpaS4nMIWV+7XEbXk2b8kiQIizgnlr12B4dA3ZEx3308ze0O4Q1R+cHts8kyUJg==}
 
-  fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -647,12 +647,12 @@ packages:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
 
-  flow-estree@0.344.0:
-    resolution: {integrity: sha512-s2yJZDpY16fuiBK1hSeEYgEJyrJRqQ3TluDULrxV3GLCTVVeUbvlYUaDaiJee0oiyKfxGIbO5uYfe6cCsOifpw==}
+  flow-estree@0.346.0:
+    resolution: {integrity: sha512-N8JA91oKiEYz73t+kHtDHMYvHjHJXQDrl6PEItAmc1ejujzEGiWSV8KE4QDFt/HVp6aehCdngR7Ctmx5OhKp6g==}
     engines: {node: '>=18'}
 
-  flow-parser@0.344.0:
-    resolution: {integrity: sha512-L8LLRXMWd2LtoYDh5755/Hpx7Ipg5PrTP7TQnfn4G8mEYjYeA409X3cdoTMy3reQ3fUeRrp8m8oe9hMKOSLKXQ==}
+  flow-parser@0.346.0:
+    resolution: {integrity: sha512-rKC1hda4ovqMg0Fcw8eEd3W69eZVnZdOMeJooJekxgiC8Bf7S99nkESzaLXjLk8sjDnIRWTdVqZ0dGVnlC9+UA==}
     engines: {node: '>=0.4.0'}
 
   fsevents@2.3.3:
@@ -1365,14 +1365,14 @@ snapshots:
   '@clack/core@1.6.0':
     dependencies:
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -1622,7 +1622,7 @@ snapshots:
     dependencies:
       fast-string-truncated-width: 3.0.3
 
-  fast-wrap-ansi@0.2.2:
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
@@ -1642,11 +1642,11 @@ snapshots:
     dependencies:
       locate-path: 3.0.0
 
-  flow-estree@0.344.0: {}
+  flow-estree@0.346.0: {}
 
-  flow-parser@0.344.0:
+  flow-parser@0.346.0:
     dependencies:
-      flow-estree: 0.344.0
+      flow-estree: 0.346.0
 
   fsevents@2.3.3:
     optional: true
@@ -1681,7 +1681,7 @@ snapshots:
       '@babel/preset-flow': 7.29.17(@babel/core@7.29.17)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.17)
       '@babel/register': 7.29.17(@babel/core@7.29.17)
-      flow-parser: 0.344.0
+      flow-parser: 0.346.0
       graceful-fs: 4.2.12
       neo-async: 2.6.2
       picocolors: 1.1.1

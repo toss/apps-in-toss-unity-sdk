@@ -148,8 +148,8 @@ packages:
     resolution: {integrity: sha512-W7cjxiDfHr/iAucgwNySCneDNLk7ApgAsmE/hl/8lcf6nYvDTEnrWImScft/DHNNavoo3yJUoO4vMefqHNY6Gg==}
     hasBin: true
 
-  '@apps-in-toss/cli@3.12.2':
-    resolution: {integrity: sha512-yH4fz2w41bSDsc9FBL+vGZTnsKkVsdk0V/entTuDWQnHlVQXAQippcghgHePz22F4qGYcBW5q6oVm6ky5KZuMg==}
+  '@apps-in-toss/cli@3.13.0':
+    resolution: {integrity: sha512-6r934ZaZ0Q30gDuRpkdVyDeyViL9MiTop7C2v7OYwIN27S+nY5fq/ENAwIQF+lqba9z0YkWW8LUioKyyvhlZxQ==}
     hasBin: true
 
   '@apps-in-toss/cli@3.2.0':
@@ -1764,7 +1764,7 @@ snapshots:
       - supports-color
       - typanion
 
-  '@apps-in-toss/cli@3.12.2(typanion@3.14.0)':
+  '@apps-in-toss/cli@3.13.0(typanion@3.14.0)':
     dependencies:
       '@apps-in-toss/ait-format': 1.0.0
       '@clack/prompts': 1.9.0
@@ -1916,7 +1916,7 @@ snapshots:
 
   '@apps-in-toss/web-framework@3.0.1(typanion@3.14.0)(typescript@7.0.2)':
     dependencies:
-      '@apps-in-toss/cli': 3.12.2(typanion@3.14.0)
+      '@apps-in-toss/cli': 3.13.0(typanion@3.14.0)
       '@webview-bridge/web': 1.7.9
       semver: 7.8.6
       valibot: 1.6.0(typescript@7.0.2)
@@ -1929,7 +1929,7 @@ snapshots:
 
   '@apps-in-toss/web-framework@3.0.2(typanion@3.14.0)(typescript@7.0.2)':
     dependencies:
-      '@apps-in-toss/cli': 3.12.2(typanion@3.14.0)
+      '@apps-in-toss/cli': 3.13.0(typanion@3.14.0)
       '@webview-bridge/web': 1.7.9
       semver: 7.8.6
       valibot: 1.6.0(typescript@7.0.2)

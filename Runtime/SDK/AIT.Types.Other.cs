@@ -239,6 +239,36 @@ namespace AppsInToss
         VIDEO
     }
 
+    public enum ScanCodeType
+    {
+        [EnumMember(Value = "QR_CODE")]
+        QR_CODE,
+        [EnumMember(Value = "DATA_MATRIX")]
+        DATA_MATRIX,
+        [EnumMember(Value = "PDF_417")]
+        PDF_417,
+        [EnumMember(Value = "AZTEC")]
+        AZTEC,
+        [EnumMember(Value = "EAN_13")]
+        EAN_13,
+        [EnumMember(Value = "EAN_8")]
+        EAN_8,
+        [EnumMember(Value = "UPC_A")]
+        UPC_A,
+        [EnumMember(Value = "UPC_E")]
+        UPC_E,
+        [EnumMember(Value = "CODE_128")]
+        CODE_128,
+        [EnumMember(Value = "CODE_39")]
+        CODE_39,
+        [EnumMember(Value = "CODE_93")]
+        CODE_93,
+        [EnumMember(Value = "ITF")]
+        ITF,
+        [EnumMember(Value = "CODABAR")]
+        CODABAR
+    }
+
     public enum PermissionName
     {
         [EnumMember(Value = "clipboard")]
@@ -438,6 +468,82 @@ namespace AppsInToss
 
     [Serializable]
     [Preserve]
+    public partial class AttachBannerResult
+    {
+        public System.Action Destroy;
+        /// <summary>에러 발생 시 에러 메시지 (플랫폼 미지원 등)</summary>
+        [Obsolete("오류는 AITException으로 전달돼요. 이 필드는 더 이상 채워지지 않아요.")]
+        public string error;
+
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class BannerSlotErrorPayload
+    {
+        [Preserve]
+        public string SlotId;
+        [Preserve]
+        public string AdGroupId;
+        [Preserve]
+        public Dictionary<string, object> AdMetadata;
+        [Preserve]
+        public BannerSlotErrorPayloadError Error;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class BannerSlotErrorPayloadError
+    {
+        [Preserve]
+        public double Code;
+        [Preserve]
+        public string Message;
+        [Preserve]
+        public string Domain; // optional
+        [Preserve]
+        public string MediationId; // optional
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class BannerSlotEventPayload
+    {
+        [Preserve]
+        public string SlotId;
+        [Preserve]
+        public string AdGroupId;
+        [Preserve]
+        public BannerSlotEventPayloadAdMetadata AdMetadata;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class BannerSlotEventPayloadAdMetadata
+    {
+        [Preserve]
+        public string CreativeId;
+        [Preserve]
+        public string RequestId;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
     public partial class CompletedOrRefundedOrdersResultOrder
     {
         [Preserve]
@@ -564,6 +670,17 @@ namespace AppsInToss
 
     [Serializable]
     [Preserve]
+    public partial class GetScreenBrightnessResponse
+    {
+        [Preserve]
+        public double Brightness;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
     public partial class GrantRewardParams
     {
         [Preserve]
@@ -658,6 +775,28 @@ namespace AppsInToss
         /// <summary>사진의 데이터 URI예요. base64 옵션이 true인 경우 Base64 문자열로 반환돼요.</summary>
         [Preserve]
         public string DataUri;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class InitializeBannerOptions
+    {
+        [Preserve]
+        public InitializeBannerOptionsCallbacks Callbacks; // optional
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class InitializeBannerOptionsCallbacks
+    {
+        public System.Action OnInitialized; // optional
+        public System.Action<Error> OnInitializationFailed; // optional
 
         [Preserve]
         public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
@@ -858,6 +997,21 @@ namespace AppsInToss
         public string Storage;
         [Preserve]
         public string Message;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class ScanCodeResult
+    {
+        /// <summary>인식한 코드 내용이에요.</summary>
+        [Preserve]
+        public string Value;
+        /// <summary>인식한 코드 종류예요.</summary>
+        [Preserve]
+        public ScanCodeType Type;
 
         [Preserve]
         public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;

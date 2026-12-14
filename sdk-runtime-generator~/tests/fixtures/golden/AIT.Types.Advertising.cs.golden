@@ -13,32 +13,6 @@ using UnityEngine.Scripting;
 
 namespace AppsInToss
 {
-    public enum TossAdsAttachBannerOptionsTheme
-    {
-        [EnumMember(Value = "light")]
-        Light,
-        [EnumMember(Value = "dark")]
-        Dark,
-        [EnumMember(Value = "auto")]
-        Auto
-    }
-
-    public enum TossAdsAttachBannerOptionsTone
-    {
-        [EnumMember(Value = "blackAndWhite")]
-        BlackAndWhite,
-        [EnumMember(Value = "grey")]
-        Grey
-    }
-
-    public enum TossAdsAttachBannerOptionsVariant
-    {
-        [EnumMember(Value = "card")]
-        Card,
-        [EnumMember(Value = "expanded")]
-        Expanded
-    }
-
     [Serializable]
     [Preserve]
     public partial class GoogleAdMobLoadAppsInTossAdMobArgs
@@ -60,23 +34,6 @@ namespace AppsInToss
         public string AdGroupId;
         [Preserve]
         public string Referrer; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class Error
-    {
-        [Preserve]
-        public string Name;
-        [Preserve]
-        public string Message;
-        [Preserve]
-        public string Stack; // optional
-        [Preserve]
-        public object Cause; // optional
 
         [Preserve]
         public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
@@ -119,28 +76,6 @@ namespace AppsInToss
 
     [Serializable]
     [Preserve]
-    public partial class InitializeOptions
-    {
-        [Preserve]
-        public InitializeOptionsCallbacks Callbacks; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class InitializeOptionsCallbacks
-    {
-        public System.Action OnInitialized; // optional
-        public System.Action<Error> OnInitializationFailed; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
     public partial class TossAdsAttachOptions
     {
         [Preserve]
@@ -167,98 +102,6 @@ namespace AppsInToss
 
     [Serializable]
     [Preserve]
-    public partial class BannerSlotCallbacks
-    {
-        public System.Action<BannerSlotEventPayload> OnAdRendered; // optional
-        public System.Action<BannerSlotEventPayload> OnAdViewable; // optional
-        public System.Action<BannerSlotEventPayload> OnAdClicked; // optional
-        public System.Action<BannerSlotEventPayload> OnAdImpression; // optional
-        public System.Action<BannerSlotErrorPayload> OnAdFailedToRender; // optional
-        public System.Action<BannerSlotCallbacksOnNoFillParam> OnNoFill; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class BannerSlotEventPayload
-    {
-        [Preserve]
-        public string SlotId;
-        [Preserve]
-        public string AdGroupId;
-        [Preserve]
-        public BannerSlotEventPayloadAdMetadata AdMetadata;
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class BannerSlotEventPayloadAdMetadata
-    {
-        [Preserve]
-        public string CreativeId;
-        [Preserve]
-        public string RequestId;
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class BannerSlotErrorPayload
-    {
-        [Preserve]
-        public string SlotId;
-        [Preserve]
-        public string AdGroupId;
-        [Preserve]
-        public Dictionary<string, object> AdMetadata;
-        [Preserve]
-        public BannerSlotErrorPayloadError Error;
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class BannerSlotErrorPayloadError
-    {
-        [Preserve]
-        public double Code;
-        [Preserve]
-        public string Message;
-        [Preserve]
-        public string Domain; // optional
-        [Preserve]
-        public string MediationId; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class BannerSlotCallbacksOnNoFillParam
-    {
-        [Preserve]
-        public string SlotId;
-        [Preserve]
-        public string AdGroupId;
-        [Preserve]
-        public Dictionary<string, object> AdMetadata;
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
     public partial class TossAdsAttachBannerOptions
     {
         [Preserve]
@@ -266,12 +109,12 @@ namespace AppsInToss
         public string Theme; // optional
 
         /// <summary>
-        /// <see cref="Theme"/>를 <see cref="TossAdsAttachBannerOptionsTheme"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
+        /// <see cref="Theme"/>를 <see cref="AdsAttachBannerOptionsTheme"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
         /// 그 문자열은 <see cref="Theme"/>에 그대로 남는다. 값을 쓰면 <see cref="Theme"/>도 함께 바뀐다.
         /// </summary>
-        public TossAdsAttachBannerOptionsTheme? ThemeTyped
+        public AdsAttachBannerOptionsTheme? ThemeTyped
         {
-            get => AITCompat.ParseEnum<TossAdsAttachBannerOptionsTheme>(Theme);
+            get => AITCompat.ParseEnum<AdsAttachBannerOptionsTheme>(Theme);
             set => Theme = AITCompat.ToWire(value);
         }
         [Preserve]
@@ -279,12 +122,12 @@ namespace AppsInToss
         public string Tone; // optional
 
         /// <summary>
-        /// <see cref="Tone"/>를 <see cref="TossAdsAttachBannerOptionsTone"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
+        /// <see cref="Tone"/>를 <see cref="AdsAttachBannerOptionsTone"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
         /// 그 문자열은 <see cref="Tone"/>에 그대로 남는다. 값을 쓰면 <see cref="Tone"/>도 함께 바뀐다.
         /// </summary>
-        public TossAdsAttachBannerOptionsTone? ToneTyped
+        public AdsAttachBannerOptionsTone? ToneTyped
         {
-            get => AITCompat.ParseEnum<TossAdsAttachBannerOptionsTone>(Tone);
+            get => AITCompat.ParseEnum<AdsAttachBannerOptionsTone>(Tone);
             set => Tone = AITCompat.ToWire(value);
         }
         [Preserve]
@@ -292,30 +135,16 @@ namespace AppsInToss
         public string Variant; // optional
 
         /// <summary>
-        /// <see cref="Variant"/>를 <see cref="TossAdsAttachBannerOptionsVariant"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
+        /// <see cref="Variant"/>를 <see cref="AdsAttachBannerOptionsVariant"/>로 읽고 쓴다. 정의에 없는 문자열이면 읽을 때 null이고,
         /// 그 문자열은 <see cref="Variant"/>에 그대로 남는다. 값을 쓰면 <see cref="Variant"/>도 함께 바뀐다.
         /// </summary>
-        public TossAdsAttachBannerOptionsVariant? VariantTyped
+        public AdsAttachBannerOptionsVariant? VariantTyped
         {
-            get => AITCompat.ParseEnum<TossAdsAttachBannerOptionsVariant>(Variant);
+            get => AITCompat.ParseEnum<AdsAttachBannerOptionsVariant>(Variant);
             set => Variant = AITCompat.ToWire(value);
         }
         [Preserve]
         public BannerSlotCallbacks Callbacks; // optional
-
-        [Preserve]
-        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
-    }
-
-    [Serializable]
-    [Preserve]
-    public partial class AttachBannerResult
-    {
-        public System.Action Destroy;
-        /// <summary>에러 발생 시 에러 메시지 (플랫폼 미지원 등)</summary>
-        [Obsolete("오류는 AITException으로 전달돼요. 이 필드는 더 이상 채워지지 않아요.")]
-        public string error;
-
 
         [Preserve]
         public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;

@@ -845,6 +845,83 @@ mergeInto(LibraryManager.library, {
         }
     },
 
+    __DeviceOpenScanner_Internal: function(options, callbackId, typeName) {
+        // 비동기 함수 (Promise 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceOpenScanner called, callbackId:', callback);
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceOpenScanner raw param options:', UTF8ToString(options));
+
+        try {
+            var promiseResult = window.AppsInToss.Device.openScanner((function(p) { if (!p) return undefined; var v = JSON.parse(UTF8ToString(p)); return v === null ? undefined : v; })(options));
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] openScanner returned:', promiseResult, 'isPromise:', promiseResult && typeof promiseResult.then === 'function');
+
+            if (!promiseResult || typeof promiseResult.then !== 'function') {
+                // Promise가 아닌 경우 (undefined, null 등) - 즉시 응답
+                if (window.__AIT_VERBOSE) console.log('[AIT jslib] openScanner did not return a Promise, sending immediate response');
+                var payload = JSON.stringify({
+                    CallbackId: callback,
+                    TypeName: typeNameStr,
+                    Result: JSON.stringify({ success: true, data: JSON.stringify(promiseResult), error: '' })
+                });
+                SendMessage('AITCore', 'OnAITCallback', payload);
+                return;
+            }
+
+            promiseResult
+                .then(function(result) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] openScanner resolved:', result);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+                    });
+                    SendMessage('AITCore', 'OnAITCallback', payload);
+                })
+                .catch(function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] openScanner rejected:', error);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+                });
+        } catch (error) {
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] openScanner sync error:', error);
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __DeviceOpenScannerIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Device.openScanner.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
     __DeviceTriggerHaptic_Internal: function(options, callbackId, typeName) {
         // 비동기 함수 (Promise 반환)
         var callback = UTF8ToString(callbackId);
@@ -1134,6 +1211,178 @@ mergeInto(LibraryManager.library, {
 
         try {
             var result = window.AppsInToss.Device.subscribeHingeState.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __DeviceSubscribeGyroscope_Internal: function(options, subscriptionId, typeName) {
+        var subId = UTF8ToString(subscriptionId);
+        var typeNameStr = UTF8ToString(typeName);
+        var optionsObj = options ? JSON.parse(UTF8ToString(options)) : undefined;
+        if (optionsObj === null) optionsObj = undefined;
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGyroscope called, id:', subId, 'options:', optionsObj);
+
+        try {
+            var unsubscribe = window.AppsInToss.Device.subscribeGyroscope({
+                options: optionsObj,
+                onEvent: function(data) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGyroscope event:', data);
+                    var payload = JSON.stringify({
+                        CallbackId: subId,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({
+                            success: true,
+                            data: JSON.stringify(data || {}),
+                            error: ''
+                        })
+                    });
+                    SendMessage('AITCore', 'OnAITEventCallback', payload);
+                },
+                onError: function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGyroscope error:', error);
+                    var errorMessage = error instanceof Error ? error.message : String(error);
+                    var payload = JSON.stringify({
+                        CallbackId: subId,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({
+                            success: false,
+                            data: '',
+                            error: errorMessage,
+                            errorName: (error && error.name && error.name !== 'Error') ? error.name : ''
+                        })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITEventCallback', payload); }, 0);
+                }
+            });
+
+            if (!window.__AIT_SUBSCRIPTIONS) {
+                window.__AIT_SUBSCRIPTIONS = {};
+            }
+            window.__AIT_SUBSCRIPTIONS[subId] = unsubscribe;
+
+        } catch (error) {
+            console.error('[AIT jslib] DeviceSubscribeGyroscope error:', error);
+            var errorMessage = error instanceof Error ? error.message : String(error);
+            var payload = JSON.stringify({
+                CallbackId: subId,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({
+                    success: false,
+                    data: '',
+                    error: errorMessage,
+                    errorName: (error && error.name && error.name !== 'Error') ? error.name : ''
+                })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITEventCallback', payload); }, 0);
+        }
+    },
+
+    __DeviceSubscribeGyroscopeIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Device.subscribeGyroscope.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __DeviceSubscribeGravity_Internal: function(options, subscriptionId, typeName) {
+        var subId = UTF8ToString(subscriptionId);
+        var typeNameStr = UTF8ToString(typeName);
+        var optionsObj = options ? JSON.parse(UTF8ToString(options)) : undefined;
+        if (optionsObj === null) optionsObj = undefined;
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGravity called, id:', subId, 'options:', optionsObj);
+
+        try {
+            var unsubscribe = window.AppsInToss.Device.subscribeGravity({
+                options: optionsObj,
+                onEvent: function(data) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGravity event:', data);
+                    var payload = JSON.stringify({
+                        CallbackId: subId,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({
+                            success: true,
+                            data: JSON.stringify(data || {}),
+                            error: ''
+                        })
+                    });
+                    SendMessage('AITCore', 'OnAITEventCallback', payload);
+                },
+                onError: function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] DeviceSubscribeGravity error:', error);
+                    var errorMessage = error instanceof Error ? error.message : String(error);
+                    var payload = JSON.stringify({
+                        CallbackId: subId,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({
+                            success: false,
+                            data: '',
+                            error: errorMessage,
+                            errorName: (error && error.name && error.name !== 'Error') ? error.name : ''
+                        })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITEventCallback', payload); }, 0);
+                }
+            });
+
+            if (!window.__AIT_SUBSCRIPTIONS) {
+                window.__AIT_SUBSCRIPTIONS = {};
+            }
+            window.__AIT_SUBSCRIPTIONS[subId] = unsubscribe;
+
+        } catch (error) {
+            console.error('[AIT jslib] DeviceSubscribeGravity error:', error);
+            var errorMessage = error instanceof Error ? error.message : String(error);
+            var payload = JSON.stringify({
+                CallbackId: subId,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({
+                    success: false,
+                    data: '',
+                    error: errorMessage,
+                    errorName: (error && error.name && error.name !== 'Error') ? error.name : ''
+                })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITEventCallback', payload); }, 0);
+        }
+    },
+
+    __DeviceSubscribeGravityIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Device.subscribeGravity.isSupported();
             var payload = JSON.stringify({
                 CallbackId: callback,
                 TypeName: typeNameStr,
@@ -1480,6 +1729,159 @@ mergeInto(LibraryManager.library, {
 
         try {
             var result = window.AppsInToss.Screen.setOrientation.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __ScreenSetBrightness_Internal: function(options, callbackId, typeName) {
+        // 비동기 함수 (Promise 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] ScreenSetBrightness called, callbackId:', callback);
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] ScreenSetBrightness raw param options:', UTF8ToString(options));
+
+        try {
+            var promiseResult = window.AppsInToss.Screen.setBrightness(JSON.parse(UTF8ToString(options)));
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] setBrightness returned:', promiseResult, 'isPromise:', promiseResult && typeof promiseResult.then === 'function');
+
+            if (!promiseResult || typeof promiseResult.then !== 'function') {
+                // Promise가 아닌 경우 (undefined, null 등) - 즉시 응답
+                if (window.__AIT_VERBOSE) console.log('[AIT jslib] setBrightness did not return a Promise, sending immediate response');
+                var payload = JSON.stringify({
+                    CallbackId: callback,
+                    TypeName: typeNameStr,
+                    Result: JSON.stringify({ success: true, data: JSON.stringify(promiseResult), error: '' })
+                });
+                SendMessage('AITCore', 'OnAITCallback', payload);
+                return;
+            }
+
+            promiseResult
+                .then(function(result) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] setBrightness resolved:', result);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+                    });
+                    SendMessage('AITCore', 'OnAITCallback', payload);
+                })
+                .catch(function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] setBrightness rejected:', error);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+                });
+        } catch (error) {
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] setBrightness sync error:', error);
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __ScreenSetBrightnessIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Screen.setBrightness.isSupported();
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+            });
+            SendMessage('AITCore', 'OnAITCallback', payload);
+        } catch (error) {
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __ScreenGetBrightness_Internal: function(callbackId, typeName) {
+        // 비동기 함수 (Promise 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        if (window.__AIT_VERBOSE) console.log('[AIT jslib] ScreenGetBrightness called, callbackId:', callback);
+
+        try {
+            var promiseResult = window.AppsInToss.Screen.getBrightness();
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] getBrightness returned:', promiseResult, 'isPromise:', promiseResult && typeof promiseResult.then === 'function');
+
+            if (!promiseResult || typeof promiseResult.then !== 'function') {
+                // Promise가 아닌 경우 (undefined, null 등) - 즉시 응답
+                if (window.__AIT_VERBOSE) console.log('[AIT jslib] getBrightness did not return a Promise, sending immediate response');
+                var payload = JSON.stringify({
+                    CallbackId: callback,
+                    TypeName: typeNameStr,
+                    Result: JSON.stringify({ success: true, data: JSON.stringify(promiseResult), error: '' })
+                });
+                SendMessage('AITCore', 'OnAITCallback', payload);
+                return;
+            }
+
+            promiseResult
+                .then(function(result) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] getBrightness resolved:', result);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: true, data: JSON.stringify(result), error: '' })
+                    });
+                    SendMessage('AITCore', 'OnAITCallback', payload);
+                })
+                .catch(function(error) {
+                    if (window.__AIT_VERBOSE) console.log('[AIT jslib] getBrightness rejected:', error);
+                    var payload = JSON.stringify({
+                        CallbackId: callback,
+                        TypeName: typeNameStr,
+                        Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+                    });
+                    setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+                });
+        } catch (error) {
+            if (window.__AIT_VERBOSE) console.log('[AIT jslib] getBrightness sync error:', error);
+            var payload = JSON.stringify({
+                CallbackId: callback,
+                TypeName: typeNameStr,
+                Result: JSON.stringify({ success: false, data: '', error: error.message || String(error), errorName: (error && error.name && error.name !== 'Error') ? error.name : '' })
+            });
+            setTimeout(function() { SendMessage('AITCore', 'OnAITCallback', payload); }, 0);
+        }
+    },
+
+    __ScreenGetBrightnessIsSupported_Internal: function(callbackId, typeName) {
+        // 동기 함수 (즉시 값 반환)
+        var callback = UTF8ToString(callbackId);
+        var typeNameStr = UTF8ToString(typeName);
+
+        try {
+            var result = window.AppsInToss.Screen.getBrightness.isSupported();
             var payload = JSON.stringify({
                 CallbackId: callback,
                 TypeName: typeNameStr,

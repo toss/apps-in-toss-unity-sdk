@@ -108,8 +108,12 @@ namespace AppsInToss
             if (t == typeof(ContactResult)) return R_ContactResult(j);
             if (t == typeof(DeviceOpenCameraOptions)) return R_DeviceOpenCameraOptions(j);
             if (t == typeof(DeviceGetAlbumItemsOptions)) return R_DeviceGetAlbumItemsOptions(j);
+            if (t == typeof(DeviceOpenScannerOptions)) return R_DeviceOpenScannerOptions(j);
+            if (t == typeof(MotionSensorReading)) return R_MotionSensorReading(j);
+            if (t == typeof(MotionSensorOptions)) return R_MotionSensorOptions(j);
             if (t == typeof(ScreenSetAwakeModeResult)) return R_ScreenSetAwakeModeResult(j);
             if (t == typeof(ScreenSetSecureResult)) return R_ScreenSetSecureResult(j);
+            if (t == typeof(SetScreenBrightnessParams)) return R_SetScreenBrightnessParams(j);
             if (t == typeof(SetScreenAwakeModeResult)) return R_SetScreenAwakeModeResult(j);
             if (t == typeof(SetSecureScreenResult)) return R_SetSecureScreenResult(j);
             if (t == typeof(SetDeviceOrientationOptions)) return R_SetDeviceOrientationOptions(j);
@@ -124,21 +128,11 @@ namespace AppsInToss
             if (t == typeof(OnVisibilityChangedByTransparentServiceWebEventParamsOptions)) return R_OnVisibilityChangedByTransparentServiceWebEventParamsOptions(j);
             if (t == typeof(GoogleAdMobLoadAppsInTossAdMobArgs)) return R_GoogleAdMobLoadAppsInTossAdMobArgs(j);
             if (t == typeof(LoadAdMobOptions)) return R_LoadAdMobOptions(j);
-            if (t == typeof(Error)) return R_Error(j);
             if (t == typeof(GoogleAdMobShowAppsInTossAdMobArgs)) return R_GoogleAdMobShowAppsInTossAdMobArgs(j);
             if (t == typeof(ShowAdMobOptions)) return R_ShowAdMobOptions(j);
             if (t == typeof(IsAdMobLoadedOptions)) return R_IsAdMobLoadedOptions(j);
-            if (t == typeof(InitializeOptions)) return R_InitializeOptions(j);
-            if (t == typeof(InitializeOptionsCallbacks)) return R_InitializeOptionsCallbacks(j);
             if (t == typeof(TossAdsAttachOptions)) return R_TossAdsAttachOptions(j);
-            if (t == typeof(BannerSlotCallbacks)) return R_BannerSlotCallbacks(j);
-            if (t == typeof(BannerSlotEventPayload)) return R_BannerSlotEventPayload(j);
-            if (t == typeof(BannerSlotEventPayloadAdMetadata)) return R_BannerSlotEventPayloadAdMetadata(j);
-            if (t == typeof(BannerSlotErrorPayload)) return R_BannerSlotErrorPayload(j);
-            if (t == typeof(BannerSlotErrorPayloadError)) return R_BannerSlotErrorPayloadError(j);
-            if (t == typeof(BannerSlotCallbacksOnNoFillParam)) return R_BannerSlotCallbacksOnNoFillParam(j);
             if (t == typeof(TossAdsAttachBannerOptions)) return R_TossAdsAttachBannerOptions(j);
-            if (t == typeof(AttachBannerResult)) return R_AttachBannerResult(j);
             if (t == typeof(ShowFullScreenAdEvent)) return R_ShowFullScreenAdEvent(j);
             if (t == typeof(ShowFullScreenAdEventData)) return R_ShowFullScreenAdEventData(j);
             if (t == typeof(LoadFullScreenAdEvent)) return R_LoadFullScreenAdEvent(j);
@@ -147,6 +141,7 @@ namespace AppsInToss
             if (t == typeof(SafeAreaInsets)) return R_SafeAreaInsets(j);
             if (t == typeof(AddAccessoryButtonOptions)) return R_AddAccessoryButtonOptions(j);
             if (t == typeof(AddAccessoryButtonOptionsIcon)) return R_AddAccessoryButtonOptionsIcon(j);
+            if (t == typeof(EnvironmentIsMinVersionSupportedMinVersions)) return R_EnvironmentIsMinVersionSupportedMinVersions(j);
             if (t == typeof(EnvironmentOpenAppUpdateDialogOptions)) return R_EnvironmentOpenAppUpdateDialogOptions(j);
             if (t == typeof(IsMinVersionSupportedMinVersions)) return R_IsMinVersionSupportedMinVersions(j);
             if (t == typeof(RewardFromContactsViralEvent)) return R_RewardFromContactsViralEvent(j);
@@ -173,6 +168,11 @@ namespace AppsInToss
             if (t == typeof(AdUserEarnedRewardData)) return R_AdUserEarnedRewardData(j);
             if (t == typeof(AlbumItemResponse)) return R_AlbumItemResponse(j);
             if (t == typeof(AppsInTossGlobals)) return R_AppsInTossGlobals(j);
+            if (t == typeof(AttachBannerResult)) return R_AttachBannerResult(j);
+            if (t == typeof(BannerSlotErrorPayload)) return R_BannerSlotErrorPayload(j);
+            if (t == typeof(BannerSlotErrorPayloadError)) return R_BannerSlotErrorPayloadError(j);
+            if (t == typeof(BannerSlotEventPayload)) return R_BannerSlotEventPayload(j);
+            if (t == typeof(BannerSlotEventPayloadAdMetadata)) return R_BannerSlotEventPayloadAdMetadata(j);
             if (t == typeof(CompletedOrRefundedOrdersResultOrder)) return R_CompletedOrRefundedOrdersResultOrder(j);
             if (t == typeof(CompletedOrRefundedOrdersResult)) return R_CompletedOrRefundedOrdersResult(j);
             if (t == typeof(ContactEntity)) return R_ContactEntity(j);
@@ -180,12 +180,15 @@ namespace AppsInToss
             if (t == typeof(CreateLinkParams)) return R_CreateLinkParams(j);
             if (t == typeof(DeclaredAgeRange)) return R_DeclaredAgeRange(j);
             if (t == typeof(GetFoldableDisplayInfoResponse)) return R_GetFoldableDisplayInfoResponse(j);
+            if (t == typeof(GetScreenBrightnessResponse)) return R_GetScreenBrightnessResponse(j);
             if (t == typeof(GrantRewardParams)) return R_GrantRewardParams(j);
             if (t == typeof(HapticFeedbackOptions)) return R_HapticFeedbackOptions(j);
             if (t == typeof(IapCreateOneTimePurchaseOrderResult)) return R_IapCreateOneTimePurchaseOrderResult(j);
             if (t == typeof(IapSubscriptionInfoResponse)) return R_IapSubscriptionInfoResponse(j);
             if (t == typeof(IapSubscriptionInfoResult)) return R_IapSubscriptionInfoResult(j);
             if (t == typeof(ImageResponse)) return R_ImageResponse(j);
+            if (t == typeof(InitializeBannerOptions)) return R_InitializeBannerOptions(j);
+            if (t == typeof(InitializeBannerOptionsCallbacks)) return R_InitializeBannerOptionsCallbacks(j);
             if (t == typeof(LoadAdMobEvent)) return R_LoadAdMobEvent(j);
             if (t == typeof(Location)) return R_Location(j);
             if (t == typeof(LocationCoords)) return R_LocationCoords(j);
@@ -197,9 +200,14 @@ namespace AppsInToss
             if (t == typeof(OriginStorageDumpOpfsFile)) return R_OriginStorageDumpOpfsFile(j);
             if (t == typeof(OriginStorageDumpOpfs)) return R_OriginStorageDumpOpfs(j);
             if (t == typeof(OriginStorageDumpError)) return R_OriginStorageDumpError(j);
+            if (t == typeof(ScanCodeResult)) return R_ScanCodeResult(j);
             if (t == typeof(SetNavigationBarOptions)) return R_SetNavigationBarOptions(j);
             if (t == typeof(SafeAreaInsetsSubscribe__0)) return R_SafeAreaInsetsSubscribe__0(j);
             if (t == typeof(number)) return R_number(j);
+            if (t == typeof(Error)) return R_Error(j);
+            if (t == typeof(AdsAttachBannerOptions)) return R_AdsAttachBannerOptions(j);
+            if (t == typeof(BannerSlotCallbacks)) return R_BannerSlotCallbacks(j);
+            if (t == typeof(BannerSlotCallbacksOnNoFillParam)) return R_BannerSlotCallbacksOnNoFillParam(j);
             if (t == typeof(TransferRequestOptions)) return R_TransferRequestOptions(j);
             if (t == typeof(StartAppsInTossTransferResponse)) return R_StartAppsInTossTransferResponse(j);
             if (t == typeof(GetAppsInTossTransferResultParams)) return R_GetAppsInTossTransferResultParams(j);
@@ -215,9 +223,6 @@ namespace AppsInToss
             if (t == typeof(ViralGetCampaignResultRuleStatus) || t == typeof(ViralGetCampaignResultRuleStatus?)) return RE_ViralGetCampaignResultRuleStatus(j);
             if (t == typeof(SetDeviceOrientationOptionsType) || t == typeof(SetDeviceOrientationOptionsType?)) return RE_SetDeviceOrientationOptionsType(j);
             if (t == typeof(EventLogParamsLog_type) || t == typeof(EventLogParamsLog_type?)) return RE_EventLogParamsLog_type(j);
-            if (t == typeof(TossAdsAttachBannerOptionsTheme) || t == typeof(TossAdsAttachBannerOptionsTheme?)) return RE_TossAdsAttachBannerOptionsTheme(j);
-            if (t == typeof(TossAdsAttachBannerOptionsTone) || t == typeof(TossAdsAttachBannerOptionsTone?)) return RE_TossAdsAttachBannerOptionsTone(j);
-            if (t == typeof(TossAdsAttachBannerOptionsVariant) || t == typeof(TossAdsAttachBannerOptionsVariant?)) return RE_TossAdsAttachBannerOptionsVariant(j);
             if (t == typeof(RequestNotificationAgreementOptionsOnEventParamType) || t == typeof(RequestNotificationAgreementOptionsOnEventParamType?)) return RE_RequestNotificationAgreementOptionsOnEventParamType(j);
             if (t == typeof(IapProductListItemRenewalCycle) || t == typeof(IapProductListItemRenewalCycle?)) return RE_IapProductListItemRenewalCycle(j);
             if (t == typeof(CompletedOrRefundedOrdersResultOrderStatus) || t == typeof(CompletedOrRefundedOrdersResultOrderStatus?)) return RE_CompletedOrRefundedOrdersResultOrderStatus(j);
@@ -226,6 +231,7 @@ namespace AppsInToss
             if (t == typeof(Accuracy) || t == typeof(Accuracy?)) return RE_Accuracy(j);
             if (t == typeof(HingeStatus) || t == typeof(HingeStatus?)) return RE_HingeStatus(j);
             if (t == typeof(AlbumItemType) || t == typeof(AlbumItemType?)) return RE_AlbumItemType(j);
+            if (t == typeof(ScanCodeType) || t == typeof(ScanCodeType?)) return RE_ScanCodeType(j);
             if (t == typeof(PermissionName) || t == typeof(PermissionName?)) return RE_PermissionName(j);
             if (t == typeof(PermissionAccess) || t == typeof(PermissionAccess?)) return RE_PermissionAccess(j);
             if (t == typeof(PermissionStatus) || t == typeof(PermissionStatus?)) return RE_PermissionStatus(j);
@@ -235,6 +241,9 @@ namespace AppsInToss
             if (t == typeof(NetworkStatus) || t == typeof(NetworkStatus?)) return RE_NetworkStatus(j);
             if (t == typeof(NavigationBarTheme) || t == typeof(NavigationBarTheme?)) return RE_NavigationBarTheme(j);
             if (t == typeof(ConsentedUserDataKey) || t == typeof(ConsentedUserDataKey?)) return RE_ConsentedUserDataKey(j);
+            if (t == typeof(AdsAttachBannerOptionsTheme) || t == typeof(AdsAttachBannerOptionsTheme?)) return RE_AdsAttachBannerOptionsTheme(j);
+            if (t == typeof(AdsAttachBannerOptionsTone) || t == typeof(AdsAttachBannerOptionsTone?)) return RE_AdsAttachBannerOptionsTone(j);
+            if (t == typeof(AdsAttachBannerOptionsVariant) || t == typeof(AdsAttachBannerOptionsVariant?)) return RE_AdsAttachBannerOptionsVariant(j);
             if (t == typeof(GetAppsInTossTransferResultResponseStatus) || t == typeof(GetAppsInTossTransferResultResponseStatus?)) return RE_GetAppsInTossTransferResultResponseStatus(j);
             if (t.IsArray && t.GetArrayRank() == 1)
             {
@@ -265,15 +274,15 @@ namespace AppsInToss
             if (t == typeof(CreateSubscriptionPurchaseOrderOptionsOptionsProcessProductGrantParam)) return R_CreateSubscriptionPurchaseOrderOptionsOptionsProcessProductGrantParam(j);
             if (t == typeof(SubscriptionSuccessEvent)) return R_SubscriptionSuccessEvent(j);
             if (t == typeof(ContactsViralEvent)) return R_ContactsViralEvent(j);
-            if (t == typeof(Error)) return R_Error(j);
-            if (t == typeof(BannerSlotEventPayload)) return R_BannerSlotEventPayload(j);
-            if (t == typeof(BannerSlotErrorPayload)) return R_BannerSlotErrorPayload(j);
-            if (t == typeof(BannerSlotCallbacksOnNoFillParam)) return R_BannerSlotCallbacksOnNoFillParam(j);
             if (t == typeof(SafeAreaInsets)) return R_SafeAreaInsets(j);
             if (t == typeof(RequestNotificationAgreementOptionsOnEventParam)) return R_RequestNotificationAgreementOptionsOnEventParam(j);
             if (t == typeof(ShowAdMobEvent)) return R_ShowAdMobEvent(j);
+            if (t == typeof(BannerSlotErrorPayload)) return R_BannerSlotErrorPayload(j);
+            if (t == typeof(BannerSlotEventPayload)) return R_BannerSlotEventPayload(j);
             if (t == typeof(LoadAdMobEvent)) return R_LoadAdMobEvent(j);
             if (t == typeof(Location)) return R_Location(j);
+            if (t == typeof(Error)) return R_Error(j);
+            if (t == typeof(BannerSlotCallbacksOnNoFillParam)) return R_BannerSlotCallbacksOnNoFillParam(j);
             throw new NotSupportedException("JSON: " + t.FullName + " is not an Apps in Toss SDK type");
         }
 
@@ -341,27 +350,6 @@ namespace AppsInToss
         internal static bool TE_EventLogParamsLog_type(JsonValue j, out EventLogParamsLog_type v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_EventLogParamsLog_type, EN_EventLogParamsLog_type, null, out var n)) { v = (EventLogParamsLog_type)n; return true; } v = default(EventLogParamsLog_type); return false; }
         internal static bool TEN_EventLogParamsLog_type(JsonValue j, out EventLogParamsLog_type? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_EventLogParamsLog_type(j, out var e)) { v = e; return true; } v = null; return false; }
 
-        private static readonly string[] EN_TossAdsAttachBannerOptionsTheme = { "Light", "Dark", "Auto" };
-        private static readonly string[] EW_TossAdsAttachBannerOptionsTheme = { "light", "dark", "auto" };
-        internal static TossAdsAttachBannerOptionsTheme? RE_TossAdsAttachBannerOptionsTheme(JsonValue j) => AITJson.Enum(j, EW_TossAdsAttachBannerOptionsTheme, EN_TossAdsAttachBannerOptionsTheme, null, out var v) ? (TossAdsAttachBannerOptionsTheme)v : (TossAdsAttachBannerOptionsTheme?)null;
-        internal static void WE_TossAdsAttachBannerOptionsTheme(AITJsonWriter w, TossAdsAttachBannerOptionsTheme? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_TossAdsAttachBannerOptionsTheme, null); else w.Null(); }
-        internal static bool TE_TossAdsAttachBannerOptionsTheme(JsonValue j, out TossAdsAttachBannerOptionsTheme v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_TossAdsAttachBannerOptionsTheme, EN_TossAdsAttachBannerOptionsTheme, null, out var n)) { v = (TossAdsAttachBannerOptionsTheme)n; return true; } v = default(TossAdsAttachBannerOptionsTheme); return false; }
-        internal static bool TEN_TossAdsAttachBannerOptionsTheme(JsonValue j, out TossAdsAttachBannerOptionsTheme? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_TossAdsAttachBannerOptionsTheme(j, out var e)) { v = e; return true; } v = null; return false; }
-
-        private static readonly string[] EN_TossAdsAttachBannerOptionsTone = { "BlackAndWhite", "Grey" };
-        private static readonly string[] EW_TossAdsAttachBannerOptionsTone = { "blackAndWhite", "grey" };
-        internal static TossAdsAttachBannerOptionsTone? RE_TossAdsAttachBannerOptionsTone(JsonValue j) => AITJson.Enum(j, EW_TossAdsAttachBannerOptionsTone, EN_TossAdsAttachBannerOptionsTone, null, out var v) ? (TossAdsAttachBannerOptionsTone)v : (TossAdsAttachBannerOptionsTone?)null;
-        internal static void WE_TossAdsAttachBannerOptionsTone(AITJsonWriter w, TossAdsAttachBannerOptionsTone? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_TossAdsAttachBannerOptionsTone, null); else w.Null(); }
-        internal static bool TE_TossAdsAttachBannerOptionsTone(JsonValue j, out TossAdsAttachBannerOptionsTone v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_TossAdsAttachBannerOptionsTone, EN_TossAdsAttachBannerOptionsTone, null, out var n)) { v = (TossAdsAttachBannerOptionsTone)n; return true; } v = default(TossAdsAttachBannerOptionsTone); return false; }
-        internal static bool TEN_TossAdsAttachBannerOptionsTone(JsonValue j, out TossAdsAttachBannerOptionsTone? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_TossAdsAttachBannerOptionsTone(j, out var e)) { v = e; return true; } v = null; return false; }
-
-        private static readonly string[] EN_TossAdsAttachBannerOptionsVariant = { "Card", "Expanded" };
-        private static readonly string[] EW_TossAdsAttachBannerOptionsVariant = { "card", "expanded" };
-        internal static TossAdsAttachBannerOptionsVariant? RE_TossAdsAttachBannerOptionsVariant(JsonValue j) => AITJson.Enum(j, EW_TossAdsAttachBannerOptionsVariant, EN_TossAdsAttachBannerOptionsVariant, null, out var v) ? (TossAdsAttachBannerOptionsVariant)v : (TossAdsAttachBannerOptionsVariant?)null;
-        internal static void WE_TossAdsAttachBannerOptionsVariant(AITJsonWriter w, TossAdsAttachBannerOptionsVariant? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_TossAdsAttachBannerOptionsVariant, null); else w.Null(); }
-        internal static bool TE_TossAdsAttachBannerOptionsVariant(JsonValue j, out TossAdsAttachBannerOptionsVariant v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_TossAdsAttachBannerOptionsVariant, EN_TossAdsAttachBannerOptionsVariant, null, out var n)) { v = (TossAdsAttachBannerOptionsVariant)n; return true; } v = default(TossAdsAttachBannerOptionsVariant); return false; }
-        internal static bool TEN_TossAdsAttachBannerOptionsVariant(JsonValue j, out TossAdsAttachBannerOptionsVariant? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_TossAdsAttachBannerOptionsVariant(j, out var e)) { v = e; return true; } v = null; return false; }
-
         private static readonly string[] EN_RequestNotificationAgreementOptionsOnEventParamType = { "NewAgreement", "AlreadyAgreed", "AgreementRejected" };
         private static readonly string[] EW_RequestNotificationAgreementOptionsOnEventParamType = { "newAgreement", "alreadyAgreed", "agreementRejected" };
         internal static RequestNotificationAgreementOptionsOnEventParamType? RE_RequestNotificationAgreementOptionsOnEventParamType(JsonValue j) => AITJson.Enum(j, EW_RequestNotificationAgreementOptionsOnEventParamType, EN_RequestNotificationAgreementOptionsOnEventParamType, null, out var v) ? (RequestNotificationAgreementOptionsOnEventParamType)v : (RequestNotificationAgreementOptionsOnEventParamType?)null;
@@ -412,6 +400,12 @@ namespace AppsInToss
         internal static void WE_AlbumItemType(AITJsonWriter w, AlbumItemType? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EN_AlbumItemType, null); else w.Null(); }
         internal static bool TE_AlbumItemType(JsonValue j, out AlbumItemType v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_AlbumItemType, EN_AlbumItemType, null, out var n)) { v = (AlbumItemType)n; return true; } v = default(AlbumItemType); return false; }
         internal static bool TEN_AlbumItemType(JsonValue j, out AlbumItemType? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_AlbumItemType(j, out var e)) { v = e; return true; } v = null; return false; }
+
+        private static readonly string[] EN_ScanCodeType = { "QR_CODE", "DATA_MATRIX", "PDF_417", "AZTEC", "EAN_13", "EAN_8", "UPC_A", "UPC_E", "CODE_128", "CODE_39", "CODE_93", "ITF", "CODABAR" };
+        internal static ScanCodeType? RE_ScanCodeType(JsonValue j) => AITJson.Enum(j, EN_ScanCodeType, EN_ScanCodeType, null, out var v) ? (ScanCodeType)v : (ScanCodeType?)null;
+        internal static void WE_ScanCodeType(AITJsonWriter w, ScanCodeType? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EN_ScanCodeType, null); else w.Null(); }
+        internal static bool TE_ScanCodeType(JsonValue j, out ScanCodeType v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EN_ScanCodeType, EN_ScanCodeType, null, out var n)) { v = (ScanCodeType)n; return true; } v = default(ScanCodeType); return false; }
+        internal static bool TEN_ScanCodeType(JsonValue j, out ScanCodeType? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_ScanCodeType(j, out var e)) { v = e; return true; } v = null; return false; }
 
         private static readonly string[] EN_PermissionName = { "Clipboard", "Contacts", "Photos", "Geolocation", "Camera", "Microphone" };
         private static readonly string[] EW_PermissionName = { "clipboard", "contacts", "photos", "geolocation", "camera", "microphone" };
@@ -476,6 +470,27 @@ namespace AppsInToss
         internal static bool TEN_ConsentedUserDataKey(JsonValue j, out ConsentedUserDataKey? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_ConsentedUserDataKey(j, out var e)) { v = e; return true; } v = null; return false; }
         internal static bool KE_ConsentedUserDataKey(string s, out ConsentedUserDataKey k) { bool ok = AITJson.EnumText(s, EN_ConsentedUserDataKey, EN_ConsentedUserDataKey, null, out var v); k = (ConsentedUserDataKey)v; return ok; }
         internal static string SE_ConsentedUserDataKey(ConsentedUserDataKey k) => AITJson.EnumWire((int)k, EN_ConsentedUserDataKey, null) ?? ((int)k).ToString(CultureInfo.InvariantCulture);
+
+        private static readonly string[] EN_AdsAttachBannerOptionsTheme = { "Light", "Dark", "Auto" };
+        private static readonly string[] EW_AdsAttachBannerOptionsTheme = { "light", "dark", "auto" };
+        internal static AdsAttachBannerOptionsTheme? RE_AdsAttachBannerOptionsTheme(JsonValue j) => AITJson.Enum(j, EW_AdsAttachBannerOptionsTheme, EN_AdsAttachBannerOptionsTheme, null, out var v) ? (AdsAttachBannerOptionsTheme)v : (AdsAttachBannerOptionsTheme?)null;
+        internal static void WE_AdsAttachBannerOptionsTheme(AITJsonWriter w, AdsAttachBannerOptionsTheme? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_AdsAttachBannerOptionsTheme, null); else w.Null(); }
+        internal static bool TE_AdsAttachBannerOptionsTheme(JsonValue j, out AdsAttachBannerOptionsTheme v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_AdsAttachBannerOptionsTheme, EN_AdsAttachBannerOptionsTheme, null, out var n)) { v = (AdsAttachBannerOptionsTheme)n; return true; } v = default(AdsAttachBannerOptionsTheme); return false; }
+        internal static bool TEN_AdsAttachBannerOptionsTheme(JsonValue j, out AdsAttachBannerOptionsTheme? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_AdsAttachBannerOptionsTheme(j, out var e)) { v = e; return true; } v = null; return false; }
+
+        private static readonly string[] EN_AdsAttachBannerOptionsTone = { "BlackAndWhite", "Grey" };
+        private static readonly string[] EW_AdsAttachBannerOptionsTone = { "blackAndWhite", "grey" };
+        internal static AdsAttachBannerOptionsTone? RE_AdsAttachBannerOptionsTone(JsonValue j) => AITJson.Enum(j, EW_AdsAttachBannerOptionsTone, EN_AdsAttachBannerOptionsTone, null, out var v) ? (AdsAttachBannerOptionsTone)v : (AdsAttachBannerOptionsTone?)null;
+        internal static void WE_AdsAttachBannerOptionsTone(AITJsonWriter w, AdsAttachBannerOptionsTone? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_AdsAttachBannerOptionsTone, null); else w.Null(); }
+        internal static bool TE_AdsAttachBannerOptionsTone(JsonValue j, out AdsAttachBannerOptionsTone v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_AdsAttachBannerOptionsTone, EN_AdsAttachBannerOptionsTone, null, out var n)) { v = (AdsAttachBannerOptionsTone)n; return true; } v = default(AdsAttachBannerOptionsTone); return false; }
+        internal static bool TEN_AdsAttachBannerOptionsTone(JsonValue j, out AdsAttachBannerOptionsTone? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_AdsAttachBannerOptionsTone(j, out var e)) { v = e; return true; } v = null; return false; }
+
+        private static readonly string[] EN_AdsAttachBannerOptionsVariant = { "Card", "Expanded" };
+        private static readonly string[] EW_AdsAttachBannerOptionsVariant = { "card", "expanded" };
+        internal static AdsAttachBannerOptionsVariant? RE_AdsAttachBannerOptionsVariant(JsonValue j) => AITJson.Enum(j, EW_AdsAttachBannerOptionsVariant, EN_AdsAttachBannerOptionsVariant, null, out var v) ? (AdsAttachBannerOptionsVariant)v : (AdsAttachBannerOptionsVariant?)null;
+        internal static void WE_AdsAttachBannerOptionsVariant(AITJsonWriter w, AdsAttachBannerOptionsVariant? v) { if (v.HasValue) AITJson.Enum(w, (int)v.Value, EW_AdsAttachBannerOptionsVariant, null); else w.Null(); }
+        internal static bool TE_AdsAttachBannerOptionsVariant(JsonValue j, out AdsAttachBannerOptionsVariant v) { if (!AITJson.IsNullOrEmpty(j) && AITJson.Enum(j, EW_AdsAttachBannerOptionsVariant, EN_AdsAttachBannerOptionsVariant, null, out var n)) { v = (AdsAttachBannerOptionsVariant)n; return true; } v = default(AdsAttachBannerOptionsVariant); return false; }
+        internal static bool TEN_AdsAttachBannerOptionsVariant(JsonValue j, out AdsAttachBannerOptionsVariant? v) { if (AITJson.IsNullOrEmpty(j)) { v = null; return true; } if (TE_AdsAttachBannerOptionsVariant(j, out var e)) { v = e; return true; } v = null; return false; }
 
         private static readonly string[] EN_GetAppsInTossTransferResultResponseStatus = { "SUCCESS", "EXPIRED", "RESERVED", "PENDING", "FAILED" };
         internal static GetAppsInTossTransferResultResponseStatus? RE_GetAppsInTossTransferResultResponseStatus(JsonValue j) => AITJson.Enum(j, EN_GetAppsInTossTransferResultResponseStatus, EN_GetAppsInTossTransferResultResponseStatus, null, out var v) ? (GetAppsInTossTransferResultResponseStatus)v : (GetAppsInTossTransferResultResponseStatus?)null;
@@ -1902,6 +1917,60 @@ namespace AppsInToss
             return o;
         }
 
+        private static readonly string[] N_DeviceOpenScannerOptions = { "source" };
+        internal static DeviceOpenScannerOptions R_DeviceOpenScannerOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new DeviceOpenScannerOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_DeviceOpenScannerOptions))
+                {
+                    case 0: if (AITJson.TryAny(v, out object x0)) { o.Source = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_MotionSensorReading = { "x", "y", "z", "timestamp" };
+        internal static MotionSensorReading R_MotionSensorReading(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new MotionSensorReading();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_MotionSensorReading))
+                {
+                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.X = x0; } break;
+                    case 1: if (AITJson.TryDbl(v, out double x1)) { o.Y = x1; } break;
+                    case 2: if (AITJson.TryDbl(v, out double x2)) { o.Z = x2; } break;
+                    case 3: if (AITJson.TryDbl(v, out double x3)) { o.Timestamp = x3; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_MotionSensorOptions = { "frequency" };
+        internal static MotionSensorOptions R_MotionSensorOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new MotionSensorOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_MotionSensorOptions))
+                {
+                    case 0: if (AITJson.TryDblN(v, out double? x0)) { o.Frequency = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
         private static readonly string[] N_ScreenSetAwakeModeResult = { "enabled" };
         internal static ScreenSetAwakeModeResult R_ScreenSetAwakeModeResult(JsonValue j)
         {
@@ -1930,6 +1999,23 @@ namespace AppsInToss
                 switch (AITJson.Match(p.Key, N_ScreenSetSecureResult))
                 {
                     case 0: if (AITJson.TryBool(v, out bool x0)) { o.Enabled = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_SetScreenBrightnessParams = { "brightness" };
+        internal static SetScreenBrightnessParams R_SetScreenBrightnessParams(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new SetScreenBrightnessParams();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_SetScreenBrightnessParams))
+                {
+                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.Brightness = x0; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -2180,26 +2266,6 @@ namespace AppsInToss
             return o;
         }
 
-        private static readonly string[] N_Error = { "name", "message", "stack", "cause" };
-        internal static Error R_Error(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new Error();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_Error))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.Name = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Message = x1; } break;
-                    case 2: if (AITJson.TryStr(v, out string x2)) { o.Stack = x2; } break;
-                    case 3: if (AITJson.TryAny(v, out object x3)) { o.Cause = x3; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
         private static readonly string[] N_GoogleAdMobShowAppsInTossAdMobArgs = { "options" };
         internal static GoogleAdMobShowAppsInTossAdMobArgs R_GoogleAdMobShowAppsInTossAdMobArgs(JsonValue j)
         {
@@ -2251,39 +2317,6 @@ namespace AppsInToss
             return o;
         }
 
-        private static readonly string[] N_InitializeOptions = { "callbacks" };
-        internal static InitializeOptions R_InitializeOptions(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new InitializeOptions();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_InitializeOptions))
-                {
-                    case 0: if (AITJson.TryObj<InitializeOptionsCallbacks>(v, AITJsonCodec.R_InitializeOptionsCallbacks, out InitializeOptionsCallbacks x0)) { o.Callbacks = x0; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_InitializeOptionsCallbacks = {  };
-        internal static InitializeOptionsCallbacks R_InitializeOptionsCallbacks(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new InitializeOptionsCallbacks();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_InitializeOptionsCallbacks))
-                {
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
         private static readonly string[] N_TossAdsAttachOptions = { "theme", "padding", "callbacks" };
         internal static TossAdsAttachOptions R_TossAdsAttachOptions(JsonValue j)
         {
@@ -2297,118 +2330,6 @@ namespace AppsInToss
                     case 0: if (AITJson.TryStr(v, out string x0)) { o.Theme = x0; } break;
                     case 1: if (AITJson.TryStr(v, out string x1)) { o.Padding = x1; } break;
                     case 2: if (AITJson.TryObj<BannerSlotCallbacks>(v, AITJsonCodec.R_BannerSlotCallbacks, out BannerSlotCallbacks x2)) { o.Callbacks = x2; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotCallbacks = {  };
-        internal static BannerSlotCallbacks R_BannerSlotCallbacks(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotCallbacks();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotCallbacks))
-                {
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotEventPayload = { "slotId", "adGroupId", "adMetadata" };
-        internal static BannerSlotEventPayload R_BannerSlotEventPayload(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotEventPayload();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotEventPayload))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
-                    case 2: if (AITJson.TryObj<BannerSlotEventPayloadAdMetadata>(v, AITJsonCodec.R_BannerSlotEventPayloadAdMetadata, out BannerSlotEventPayloadAdMetadata x2)) { o.AdMetadata = x2; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotEventPayloadAdMetadata = { "creativeId", "requestId" };
-        internal static BannerSlotEventPayloadAdMetadata R_BannerSlotEventPayloadAdMetadata(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotEventPayloadAdMetadata();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotEventPayloadAdMetadata))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.CreativeId = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.RequestId = x1; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotErrorPayload = { "slotId", "adGroupId", "adMetadata", "error" };
-        internal static BannerSlotErrorPayload R_BannerSlotErrorPayload(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotErrorPayload();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotErrorPayload))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
-                    case 2: if (AITJson.TryDict<string, object>(v, null, AITJson.TryAny, out Dictionary<string, object> x2)) { o.AdMetadata = x2; } break;
-                    case 3: if (AITJson.TryObj<BannerSlotErrorPayloadError>(v, AITJsonCodec.R_BannerSlotErrorPayloadError, out BannerSlotErrorPayloadError x3)) { o.Error = x3; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotErrorPayloadError = { "code", "message", "domain", "mediationId" };
-        internal static BannerSlotErrorPayloadError R_BannerSlotErrorPayloadError(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotErrorPayloadError();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotErrorPayloadError))
-                {
-                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.Code = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Message = x1; } break;
-                    case 2: if (AITJson.TryStr(v, out string x2)) { o.Domain = x2; } break;
-                    case 3: if (AITJson.TryStr(v, out string x3)) { o.MediationId = x3; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_BannerSlotCallbacksOnNoFillParam = { "slotId", "adGroupId", "adMetadata" };
-        internal static BannerSlotCallbacksOnNoFillParam R_BannerSlotCallbacksOnNoFillParam(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new BannerSlotCallbacksOnNoFillParam();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_BannerSlotCallbacksOnNoFillParam))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
-                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
-                    case 2: if (AITJson.TryDict<string, object>(v, null, AITJson.TryAny, out Dictionary<string, object> x2)) { o.AdMetadata = x2; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -2429,23 +2350,6 @@ namespace AppsInToss
                     case 1: if (AITJson.TryStr(v, out string x1)) { o.Tone = x1; } break;
                     case 2: if (AITJson.TryStr(v, out string x2)) { o.Variant = x2; } break;
                     case 3: if (AITJson.TryObj<BannerSlotCallbacks>(v, AITJsonCodec.R_BannerSlotCallbacks, out BannerSlotCallbacks x3)) { o.Callbacks = x3; } break;
-                    default: AITJson.Ext(ref o._extensionData, p); break;
-                }
-            }
-            return o;
-        }
-
-        private static readonly string[] N_AttachBannerResult = { "error" };
-        internal static AttachBannerResult R_AttachBannerResult(JsonValue j)
-        {
-            if (j == null || j.Kind != JsonValueKind.Object) return null;
-            var o = new AttachBannerResult();
-            foreach (var p in j._members)
-            {
-                var v = p.Value;
-                switch (AITJson.Match(p.Key, N_AttachBannerResult))
-                {
-                    case 0: if (AITJson.TryStr(v, out string x0)) { o.error = x0; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -2590,6 +2494,24 @@ namespace AppsInToss
                 switch (AITJson.Match(p.Key, N_AddAccessoryButtonOptionsIcon))
                 {
                     case 0: if (AITJson.TryStr(v, out string x0)) { o.Name = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_EnvironmentIsMinVersionSupportedMinVersions = { "android", "ios" };
+        internal static EnvironmentIsMinVersionSupportedMinVersions R_EnvironmentIsMinVersionSupportedMinVersions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new EnvironmentIsMinVersionSupportedMinVersions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_EnvironmentIsMinVersionSupportedMinVersions))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.Android = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Ios = x1; } break;
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -3078,6 +3000,100 @@ namespace AppsInToss
             return o;
         }
 
+        private static readonly string[] N_AttachBannerResult = { "error" };
+        internal static AttachBannerResult R_AttachBannerResult(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new AttachBannerResult();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_AttachBannerResult))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.error = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotErrorPayload = { "slotId", "adGroupId", "adMetadata", "error" };
+        internal static BannerSlotErrorPayload R_BannerSlotErrorPayload(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotErrorPayload();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotErrorPayload))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
+                    case 2: if (AITJson.TryDict<string, object>(v, null, AITJson.TryAny, out Dictionary<string, object> x2)) { o.AdMetadata = x2; } break;
+                    case 3: if (AITJson.TryObj<BannerSlotErrorPayloadError>(v, AITJsonCodec.R_BannerSlotErrorPayloadError, out BannerSlotErrorPayloadError x3)) { o.Error = x3; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotErrorPayloadError = { "code", "message", "domain", "mediationId" };
+        internal static BannerSlotErrorPayloadError R_BannerSlotErrorPayloadError(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotErrorPayloadError();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotErrorPayloadError))
+                {
+                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.Code = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Message = x1; } break;
+                    case 2: if (AITJson.TryStr(v, out string x2)) { o.Domain = x2; } break;
+                    case 3: if (AITJson.TryStr(v, out string x3)) { o.MediationId = x3; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotEventPayload = { "slotId", "adGroupId", "adMetadata" };
+        internal static BannerSlotEventPayload R_BannerSlotEventPayload(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotEventPayload();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotEventPayload))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
+                    case 2: if (AITJson.TryObj<BannerSlotEventPayloadAdMetadata>(v, AITJsonCodec.R_BannerSlotEventPayloadAdMetadata, out BannerSlotEventPayloadAdMetadata x2)) { o.AdMetadata = x2; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotEventPayloadAdMetadata = { "creativeId", "requestId" };
+        internal static BannerSlotEventPayloadAdMetadata R_BannerSlotEventPayloadAdMetadata(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotEventPayloadAdMetadata();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotEventPayloadAdMetadata))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.CreativeId = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.RequestId = x1; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
         private static readonly string[] N_CompletedOrRefundedOrdersResultOrder = { "orderId", "sku", "status", "date" };
         internal static CompletedOrRefundedOrdersResultOrder R_CompletedOrRefundedOrdersResultOrder(JsonValue j)
         {
@@ -3213,6 +3229,23 @@ namespace AppsInToss
             return o;
         }
 
+        private static readonly string[] N_GetScreenBrightnessResponse = { "brightness" };
+        internal static GetScreenBrightnessResponse R_GetScreenBrightnessResponse(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new GetScreenBrightnessResponse();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_GetScreenBrightnessResponse))
+                {
+                    case 0: if (AITJson.TryDbl(v, out double x0)) { o.Brightness = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
         private static readonly string[] N_GrantRewardParams = { "promotionCode", "amount" };
         internal static GrantRewardParams R_GrantRewardParams(JsonValue j)
         {
@@ -3323,6 +3356,39 @@ namespace AppsInToss
                 {
                     case 0: if (AITJson.TryStr(v, out string x0)) { o.Id = x0; } break;
                     case 1: if (AITJson.TryStr(v, out string x1)) { o.DataUri = x1; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_InitializeBannerOptions = { "callbacks" };
+        internal static InitializeBannerOptions R_InitializeBannerOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new InitializeBannerOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_InitializeBannerOptions))
+                {
+                    case 0: if (AITJson.TryObj<InitializeBannerOptionsCallbacks>(v, AITJsonCodec.R_InitializeBannerOptionsCallbacks, out InitializeBannerOptionsCallbacks x0)) { o.Callbacks = x0; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_InitializeBannerOptionsCallbacks = {  };
+        internal static InitializeBannerOptionsCallbacks R_InitializeBannerOptionsCallbacks(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new InitializeBannerOptionsCallbacks();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_InitializeBannerOptionsCallbacks))
+                {
                     default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
@@ -3545,6 +3611,24 @@ namespace AppsInToss
             return o;
         }
 
+        private static readonly string[] N_ScanCodeResult = { "value", "type" };
+        internal static ScanCodeResult R_ScanCodeResult(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new ScanCodeResult();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_ScanCodeResult))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.Value = x0; } break;
+                    case 1: if (AITJsonCodec.TE_ScanCodeType(v, out ScanCodeType x1)) { o.Type = x1; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
         private static readonly string[] N_SetNavigationBarOptions = { "withBackButton", "withHomeButton", "withTitle", "transparentBackground", "backgroundColor", "theme" };
         internal static SetNavigationBarOptions R_SetNavigationBarOptions(JsonValue j)
         {
@@ -3594,6 +3678,81 @@ namespace AppsInToss
                 switch (AITJson.Match(p.Key, N_number))
                 {
                     default: break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_Error = { "name", "message", "stack", "cause" };
+        internal static Error R_Error(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new Error();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_Error))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.Name = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.Message = x1; } break;
+                    case 2: if (AITJson.TryStr(v, out string x2)) { o.Stack = x2; } break;
+                    case 3: if (AITJson.TryAny(v, out object x3)) { o.Cause = x3; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_AdsAttachBannerOptions = { "theme", "tone", "variant", "callbacks" };
+        internal static AdsAttachBannerOptions R_AdsAttachBannerOptions(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new AdsAttachBannerOptions();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_AdsAttachBannerOptions))
+                {
+                    case 0: if (AITJsonCodec.TEN_AdsAttachBannerOptionsTheme(v, out AdsAttachBannerOptionsTheme? x0)) { o.Theme = x0; } break;
+                    case 1: if (AITJsonCodec.TEN_AdsAttachBannerOptionsTone(v, out AdsAttachBannerOptionsTone? x1)) { o.Tone = x1; } break;
+                    case 2: if (AITJsonCodec.TEN_AdsAttachBannerOptionsVariant(v, out AdsAttachBannerOptionsVariant? x2)) { o.Variant = x2; } break;
+                    case 3: if (AITJson.TryObj<BannerSlotCallbacks>(v, AITJsonCodec.R_BannerSlotCallbacks, out BannerSlotCallbacks x3)) { o.Callbacks = x3; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotCallbacks = {  };
+        internal static BannerSlotCallbacks R_BannerSlotCallbacks(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotCallbacks();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotCallbacks))
+                {
+                    default: AITJson.Ext(ref o._extensionData, p); break;
+                }
+            }
+            return o;
+        }
+
+        private static readonly string[] N_BannerSlotCallbacksOnNoFillParam = { "slotId", "adGroupId", "adMetadata" };
+        internal static BannerSlotCallbacksOnNoFillParam R_BannerSlotCallbacksOnNoFillParam(JsonValue j)
+        {
+            if (j == null || j.Kind != JsonValueKind.Object) return null;
+            var o = new BannerSlotCallbacksOnNoFillParam();
+            foreach (var p in j._members)
+            {
+                var v = p.Value;
+                switch (AITJson.Match(p.Key, N_BannerSlotCallbacksOnNoFillParam))
+                {
+                    case 0: if (AITJson.TryStr(v, out string x0)) { o.SlotId = x0; } break;
+                    case 1: if (AITJson.TryStr(v, out string x1)) { o.AdGroupId = x1; } break;
+                    case 2: if (AITJson.TryDict<string, object>(v, null, AITJson.TryAny, out Dictionary<string, object> x2)) { o.AdMetadata = x2; } break;
+                    default: AITJson.Ext(ref o._extensionData, p); break;
                 }
             }
             return o;
@@ -4689,6 +4848,42 @@ namespace AppsInToss
         }
     }
 
+    partial class DeviceOpenScannerOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("source"); AITJson.Any(w, this.Source);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class MotionSensorReading : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("x"); w.Value(this.X);
+            w.Name("y"); w.Value(this.Y);
+            w.Name("z"); w.Value(this.Z);
+            w.Name("timestamp"); w.Value(this.Timestamp);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class MotionSensorOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("frequency"); w.Value(this.Frequency);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
     partial class ScreenSetAwakeModeResult : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -4706,6 +4901,17 @@ namespace AppsInToss
         {
             w.BeginObject();
             w.Name("enabled"); w.Value(this.Enabled);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class SetScreenBrightnessParams : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("brightness"); w.Value(this.Brightness);
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -4871,20 +5077,6 @@ namespace AppsInToss
         }
     }
 
-    partial class Error : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("name"); w.Value(this.Name);
-            w.Name("message"); w.Value(this.Message);
-            w.Name("stack"); w.Value(this.Stack);
-            w.Name("cause"); AITJson.Any(w, this.Cause);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
     partial class GoogleAdMobShowAppsInTossAdMobArgs : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -4918,27 +5110,6 @@ namespace AppsInToss
         }
     }
 
-    partial class InitializeOptions : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("callbacks"); AITJson.Obj(w, this.Callbacks);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class InitializeOptionsCallbacks : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
     partial class TossAdsAttachOptions : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -4947,82 +5118,6 @@ namespace AppsInToss
             w.Name("theme"); w.Value(this.Theme);
             w.Name("padding"); w.Value(this.Padding);
             w.Name("callbacks"); AITJson.Obj(w, this.Callbacks);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotCallbacks : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotEventPayload : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("slotId"); w.Value(this.SlotId);
-            w.Name("adGroupId"); w.Value(this.AdGroupId);
-            w.Name("adMetadata"); AITJson.Obj(w, this.AdMetadata);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotEventPayloadAdMetadata : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("creativeId"); w.Value(this.CreativeId);
-            w.Name("requestId"); w.Value(this.RequestId);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotErrorPayload : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("slotId"); w.Value(this.SlotId);
-            w.Name("adGroupId"); w.Value(this.AdGroupId);
-            w.Name("adMetadata"); AITJson.Dict<string, object>(w, this.AdMetadata, null, (w1, x1) => AITJson.Any(w1, x1));
-            w.Name("error"); AITJson.Obj(w, this.Error);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotErrorPayloadError : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("code"); w.Value(this.Code);
-            w.Name("message"); w.Value(this.Message);
-            w.Name("domain"); w.Value(this.Domain);
-            w.Name("mediationId"); w.Value(this.MediationId);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class BannerSlotCallbacksOnNoFillParam : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("slotId"); w.Value(this.SlotId);
-            w.Name("adGroupId"); w.Value(this.AdGroupId);
-            w.Name("adMetadata"); AITJson.Dict<string, object>(w, this.AdMetadata, null, (w1, x1) => AITJson.Any(w1, x1));
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5037,17 +5132,6 @@ namespace AppsInToss
             w.Name("tone"); w.Value(this.Tone);
             w.Name("variant"); w.Value(this.Variant);
             w.Name("callbacks"); AITJson.Obj(w, this.Callbacks);
-            AITJson.Ext(w, this._extensionData);
-            w.EndObject();
-        }
-    }
-
-    partial class AttachBannerResult : IAITJsonWritable
-    {
-        void IAITJsonWritable.WriteJson(AITJsonWriter w)
-        {
-            w.BeginObject();
-            w.Name("error"); w.Value(this.error);
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5144,6 +5228,18 @@ namespace AppsInToss
         {
             w.BeginObject();
             w.Name("name"); w.Value(this.Name);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class EnvironmentIsMinVersionSupportedMinVersions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("android"); w.Value(this.Android);
+            w.Name("ios"); w.Value(this.Ios);
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5475,6 +5571,70 @@ namespace AppsInToss
         }
     }
 
+    partial class AttachBannerResult : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("error"); w.Value(this.error);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotErrorPayload : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("slotId"); w.Value(this.SlotId);
+            w.Name("adGroupId"); w.Value(this.AdGroupId);
+            w.Name("adMetadata"); AITJson.Dict<string, object>(w, this.AdMetadata, null, (w1, x1) => AITJson.Any(w1, x1));
+            w.Name("error"); AITJson.Obj(w, this.Error);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotErrorPayloadError : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("code"); w.Value(this.Code);
+            w.Name("message"); w.Value(this.Message);
+            w.Name("domain"); w.Value(this.Domain);
+            w.Name("mediationId"); w.Value(this.MediationId);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotEventPayload : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("slotId"); w.Value(this.SlotId);
+            w.Name("adGroupId"); w.Value(this.AdGroupId);
+            w.Name("adMetadata"); AITJson.Obj(w, this.AdMetadata);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotEventPayloadAdMetadata : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("creativeId"); w.Value(this.CreativeId);
+            w.Name("requestId"); w.Value(this.RequestId);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
     partial class CompletedOrRefundedOrdersResultOrder : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -5568,6 +5728,17 @@ namespace AppsInToss
         }
     }
 
+    partial class GetScreenBrightnessResponse : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("brightness"); w.Value(this.Brightness);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
     partial class GrantRewardParams : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -5643,6 +5814,27 @@ namespace AppsInToss
             w.BeginObject();
             w.Name("id"); w.Value(this.Id);
             w.Name("dataUri"); w.Value(this.DataUri);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class InitializeBannerOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("callbacks"); AITJson.Obj(w, this.Callbacks);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class InitializeBannerOptionsCallbacks : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
             AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
@@ -5798,6 +5990,18 @@ namespace AppsInToss
         }
     }
 
+    partial class ScanCodeResult : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("value"); w.Value(this.Value);
+            w.Name("type"); AITJsonCodec.WE_ScanCodeType(w, this.Type);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
     partial class SetNavigationBarOptions : IAITJsonWritable
     {
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
@@ -5829,6 +6033,57 @@ namespace AppsInToss
         void IAITJsonWritable.WriteJson(AITJsonWriter w)
         {
             w.BeginObject();
+            w.EndObject();
+        }
+    }
+
+    partial class Error : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("name"); w.Value(this.Name);
+            w.Name("message"); w.Value(this.Message);
+            w.Name("stack"); w.Value(this.Stack);
+            w.Name("cause"); AITJson.Any(w, this.Cause);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class AdsAttachBannerOptions : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("theme"); AITJsonCodec.WE_AdsAttachBannerOptionsTheme(w, this.Theme);
+            w.Name("tone"); AITJsonCodec.WE_AdsAttachBannerOptionsTone(w, this.Tone);
+            w.Name("variant"); AITJsonCodec.WE_AdsAttachBannerOptionsVariant(w, this.Variant);
+            w.Name("callbacks"); AITJson.Obj(w, this.Callbacks);
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotCallbacks : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            AITJson.Ext(w, this._extensionData);
+            w.EndObject();
+        }
+    }
+
+    partial class BannerSlotCallbacksOnNoFillParam : IAITJsonWritable
+    {
+        void IAITJsonWritable.WriteJson(AITJsonWriter w)
+        {
+            w.BeginObject();
+            w.Name("slotId"); w.Value(this.SlotId);
+            w.Name("adGroupId"); w.Value(this.AdGroupId);
+            w.Name("adMetadata"); AITJson.Dict<string, object>(w, this.AdMetadata, null, (w1, x1) => AITJson.Any(w1, x1));
+            AITJson.Ext(w, this._extensionData);
             w.EndObject();
         }
     }

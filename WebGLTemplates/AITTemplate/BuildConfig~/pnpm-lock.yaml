@@ -21,12 +21,12 @@ importers:
   .:
     dependencies:
       '@apps-in-toss/web-framework':
-        specifier: 3.12.1
-        version: 3.12.1(typanion@3.14.0)(typescript@7.0.2)
+        specifier: 3.13.0
+        version: 3.13.0(typanion@3.14.0)(typescript@7.0.2)
     devDependencies:
       '@apps-in-toss/devtools':
-        specifier: 3.12.1
-        version: 3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
+        specifier: 3.13.0
+        version: 3.13.0(@apps-in-toss/web-framework@3.13.0(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -43,12 +43,12 @@ packages:
     resolution: {integrity: sha512-1no0CXOhPEeSCrGduT37KMmCqA6irhowXa0S7AaPHb4RQSHGioR3wvvD7HHBCaUriMYs0EvtqRJfOgYd0ycKlQ==}
     engines: {node: '>=24'}
 
-  '@apps-in-toss/cli@3.12.1':
-    resolution: {integrity: sha512-W7cjxiDfHr/iAucgwNySCneDNLk7ApgAsmE/hl/8lcf6nYvDTEnrWImScft/DHNNavoo3yJUoO4vMefqHNY6Gg==}
+  '@apps-in-toss/cli@3.13.0':
+    resolution: {integrity: sha512-6r934ZaZ0Q30gDuRpkdVyDeyViL9MiTop7C2v7OYwIN27S+nY5fq/ENAwIQF+lqba9z0YkWW8LUioKyyvhlZxQ==}
     hasBin: true
 
-  '@apps-in-toss/devtools@3.12.1':
-    resolution: {integrity: sha512-isf1qGMvYFcvoQlFEIdUnW0nuXXCwfTmaw+wdvH0pa9lD80YZ55NKBi3BgsC07nm3f08t7nGw2tXL8j+aN5qLw==}
+  '@apps-in-toss/devtools@3.13.0':
+    resolution: {integrity: sha512-/l3NtwhCIGhcW9nLl8GQZuDhnBbfyXgbG8RxbdWmNgIZBGvOOtQo47WevB71m+ky1a2w4vGV4xQAb0NvF5DRAw==}
     engines: {node: '>=24'}
     peerDependencies:
       '@apps-in-toss/web-framework': '>=2.6.0 <3.0.0 || >=3.0.1 <4.0.0'
@@ -56,8 +56,8 @@ packages:
       '@apps-in-toss/web-framework':
         optional: true
 
-  '@apps-in-toss/web-framework@3.12.1':
-    resolution: {integrity: sha512-ggrQg0AUvCajnw2qQ994xv4DMBQRjdqqF/pmKtfIduDbJ4OQtnHu4vP7x/k9UyZLqhjaxbb9QoIQNnUlZbHmHw==}
+  '@apps-in-toss/web-framework@3.13.0':
+    resolution: {integrity: sha512-uTSySQGMJ7jSpX3vN9IYIWEVI2nzBOUTL7uyxxHZhRCqAnjuUr22IroxJCmOxbW2DDhGg9IGvEigmEasp3IgQA==}
     hasBin: true
 
   '@babel/code-frame@7.29.17':
@@ -1074,7 +1074,7 @@ snapshots:
       '@apps-in-toss/ait-format-proto': 1.0.0
       fflate: 0.8.4
 
-  '@apps-in-toss/cli@3.12.1(typanion@3.14.0)':
+  '@apps-in-toss/cli@3.13.0(typanion@3.14.0)':
     dependencies:
       '@apps-in-toss/ait-format': 1.0.0
       '@clack/prompts': 1.9.0
@@ -1089,11 +1089,11 @@ snapshots:
       - supports-color
       - typanion
 
-  '@apps-in-toss/devtools@3.12.1(@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))':
+  '@apps-in-toss/devtools@3.13.0(@apps-in-toss/web-framework@3.13.0(typanion@3.14.0)(typescript@7.0.2))(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))':
     dependencies:
       unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0))
     optionalDependencies:
-      '@apps-in-toss/web-framework': 3.12.1(typanion@3.14.0)(typescript@7.0.2)
+      '@apps-in-toss/web-framework': 3.13.0(typanion@3.14.0)(typescript@7.0.2)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -1106,9 +1106,9 @@ snapshots:
       - vite
       - webpack
 
-  '@apps-in-toss/web-framework@3.12.1(typanion@3.14.0)(typescript@7.0.2)':
+  '@apps-in-toss/web-framework@3.13.0(typanion@3.14.0)(typescript@7.0.2)':
     dependencies:
-      '@apps-in-toss/cli': 3.12.1(typanion@3.14.0)
+      '@apps-in-toss/cli': 3.13.0(typanion@3.14.0)
       '@webview-bridge/web': 1.9.0
       semver: 7.8.6
       valibot: 1.6.0(typescript@7.0.2)

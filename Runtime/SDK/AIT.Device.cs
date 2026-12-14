@@ -999,6 +999,116 @@ namespace AppsInToss
         private static extern void __DeviceGetFoldableDisplayInfoIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
+        /// 카메라 스캔 화면이나 사진 선택기를 띄우고, 인식한 QR 코드·바코드의 내용과 종류를 `{ value, type }`으로 반환해요.
+        /// 한 번 부르면 코드 하나를 돌려주고 화면이 닫혀요.
+        /// 토스앱이 Android 5.287.0, iOS 5.287.0보다 낮으면 `UNSUPPORTED_APP_VERSION` 에러를 던져요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<ScanCodeResult> DeviceOpenScanner(DeviceOpenScannerOptions options = null, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<ScanCodeResult>();
+            string callbackId = AITCore.Instance.RegisterCallback<ScanCodeResult>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "DeviceOpenScanner"
+            );
+            __DeviceOpenScanner_Internal(AITJsonSettings.Serialize(options), callbackId, "ScanCodeResult");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceOpenScanner called");
+            await Awaitable.NextFrameAsync();
+            return default(ScanCodeResult);
+#endif
+        }
+#else
+        public static async Task<ScanCodeResult> DeviceOpenScanner(DeviceOpenScannerOptions options = null, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<ScanCodeResult>();
+            string callbackId = AITCore.Instance.RegisterCallback<ScanCodeResult>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "DeviceOpenScanner"
+            );
+            __DeviceOpenScanner_Internal(AITJsonSettings.Serialize(options), callbackId, "ScanCodeResult");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceOpenScanner called");
+            await Task.CompletedTask;
+            return default(ScanCodeResult);
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceOpenScanner_Internal(string options, string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Device.openScanner`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> DeviceOpenScannerIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "DeviceOpenScannerIsSupported"
+            );
+            __DeviceOpenScannerIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceOpenScannerIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> DeviceOpenScannerIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "DeviceOpenScannerIsSupported"
+            );
+            __DeviceOpenScannerIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceOpenScannerIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceOpenScannerIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
         /// 디바이스에 햅틱 진동을 일으켜요. `type`이 필수예요.
         /// </summary>
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
@@ -1280,6 +1390,180 @@ namespace AppsInToss
 #if UNITY_WEBGL && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")]
         private static extern void __DeviceSubscribeHingeStateIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 기기의 회전 속도(rad/s)를 계속 받아요. 기기를 돌리거나 흔드는 동작을 감지할 수 있어요.
+        /// 화면을 벗어날 때 반환된 함수를 호출해 구독을 해제하세요.
+        /// 토스앱이 Android 5.287.0, iOS 5.287.0보다 낮으면 호출 즉시 `UNSUPPORTED_APP_VERSION` 에러를 던져요.
+        /// </summary>
+        /// <param name="onEvent">이벤트 콜백</param>
+        /// <param name="onError">에러 콜백</param>
+        /// <returns>구독 취소를 위한 Action</returns>
+        [Preserve]
+        [APICategory("Device")]
+        public static Action DeviceSubscribeGyroscope(
+            Action<MotionSensorReading> onEvent,
+            MotionSensorOptions options = null,
+            Action<AITException> onError = null)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            string subscriptionId = AITCore.Instance.RegisterSubscriptionCallback<MotionSensorReading>(
+                onEvent,
+                onError
+            );
+            __DeviceSubscribeGyroscope_Internal(AITJsonSettings.Serialize(options), subscriptionId, "MotionSensorReading");
+            return () => AITCore.Instance.Unsubscribe(subscriptionId);
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGyroscope called");
+            return () => UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGyroscope cancelled");
+#endif
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceSubscribeGyroscope_Internal(string options, string subscriptionId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Device.subscribeGyroscope`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> DeviceSubscribeGyroscopeIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "DeviceSubscribeGyroscopeIsSupported"
+            );
+            __DeviceSubscribeGyroscopeIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGyroscopeIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> DeviceSubscribeGyroscopeIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "DeviceSubscribeGyroscopeIsSupported"
+            );
+            __DeviceSubscribeGyroscopeIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGyroscopeIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceSubscribeGyroscopeIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 기기에 걸리는 중력(m/s²)을 계속 받아요. 기기가 어느 방향으로 얼마나 기울었는지 알 수 있어요.
+        /// 화면을 벗어날 때 반환된 함수를 호출해 구독을 해제하세요.
+        /// 토스앱이 Android 5.287.0, iOS 5.287.0보다 낮으면 호출 즉시 `UNSUPPORTED_APP_VERSION` 에러를 던져요.
+        /// </summary>
+        /// <param name="onEvent">이벤트 콜백</param>
+        /// <param name="onError">에러 콜백</param>
+        /// <returns>구독 취소를 위한 Action</returns>
+        [Preserve]
+        [APICategory("Device")]
+        public static Action DeviceSubscribeGravity(
+            Action<MotionSensorReading> onEvent,
+            MotionSensorOptions options = null,
+            Action<AITException> onError = null)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            string subscriptionId = AITCore.Instance.RegisterSubscriptionCallback<MotionSensorReading>(
+                onEvent,
+                onError
+            );
+            __DeviceSubscribeGravity_Internal(AITJsonSettings.Serialize(options), subscriptionId, "MotionSensorReading");
+            return () => AITCore.Instance.Unsubscribe(subscriptionId);
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGravity called");
+            return () => UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGravity cancelled");
+#endif
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceSubscribeGravity_Internal(string options, string subscriptionId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Device.subscribeGravity`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> DeviceSubscribeGravityIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "DeviceSubscribeGravityIsSupported"
+            );
+            __DeviceSubscribeGravityIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGravityIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> DeviceSubscribeGravityIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "DeviceSubscribeGravityIsSupported"
+            );
+            __DeviceSubscribeGravityIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] DeviceSubscribeGravityIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __DeviceSubscribeGravityIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
         /// 지정한 URL을 기기의 기본 브라우저나 관련 앱에서 열어요.
@@ -1659,6 +1943,224 @@ namespace AppsInToss
 #if UNITY_WEBGL && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")]
         private static extern void __ScreenSetOrientationIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 화면 밝기를 0(가장 어둡게)부터 1(가장 밝게)까지의 값으로 바꿔요.
+        /// Android는 토스앱 5.287.0 이상, iOS는 5.287.0 이상에서 쓸 수 있어요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable ScreenSetBrightness(SetScreenBrightnessParams options, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource();
+            string callbackId = AITCore.Instance.RegisterCallback<object>(
+                result => acs.SetResult(),
+                error => acs.SetException(error),
+                timeoutMs,
+                "ScreenSetBrightness"
+            );
+            __ScreenSetBrightness_Internal(AITJsonSettings.Serialize(options), callbackId, "void");
+            await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenSetBrightness called");
+            await Awaitable.NextFrameAsync();
+            // void return - nothing to return
+#endif
+        }
+#else
+        public static async Task ScreenSetBrightness(SetScreenBrightnessParams options, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<object>();
+            string callbackId = AITCore.Instance.RegisterCallback<object>(
+                result => tcs.TrySetResult(null),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "ScreenSetBrightness"
+            );
+            __ScreenSetBrightness_Internal(AITJsonSettings.Serialize(options), callbackId, "void");
+            await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenSetBrightness called");
+            await Task.CompletedTask;
+            // void return - nothing to return
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __ScreenSetBrightness_Internal(string options, string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Screen.setBrightness`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> ScreenSetBrightnessIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "ScreenSetBrightnessIsSupported"
+            );
+            __ScreenSetBrightnessIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenSetBrightnessIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> ScreenSetBrightnessIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "ScreenSetBrightnessIsSupported"
+            );
+            __ScreenSetBrightnessIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenSetBrightnessIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __ScreenSetBrightnessIsSupported_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 지금 화면 밝기를 0부터 1까지의 값으로 읽어요.
+        /// Android는 토스앱 5.287.0 이상, iOS는 5.287.0 이상에서 쓸 수 있어요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<GetScreenBrightnessResponse> ScreenGetBrightness(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<GetScreenBrightnessResponse>();
+            string callbackId = AITCore.Instance.RegisterCallback<GetScreenBrightnessResponse>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "ScreenGetBrightness"
+            );
+            __ScreenGetBrightness_Internal(callbackId, "GetScreenBrightnessResponse");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenGetBrightness called");
+            await Awaitable.NextFrameAsync();
+            return default(GetScreenBrightnessResponse);
+#endif
+        }
+#else
+        public static async Task<GetScreenBrightnessResponse> ScreenGetBrightness(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<GetScreenBrightnessResponse>();
+            string callbackId = AITCore.Instance.RegisterCallback<GetScreenBrightnessResponse>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "ScreenGetBrightness"
+            );
+            __ScreenGetBrightness_Internal(callbackId, "GetScreenBrightnessResponse");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenGetBrightness called");
+            await Task.CompletedTask;
+            return default(GetScreenBrightnessResponse);
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __ScreenGetBrightness_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 앱 버전과 환경에서 `Screen.getBrightness`를 사용할 수 있는지 확인해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Device")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> ScreenGetBrightnessIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "ScreenGetBrightnessIsSupported"
+            );
+            __ScreenGetBrightnessIsSupported_Internal(callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenGetBrightnessIsSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> ScreenGetBrightnessIsSupported(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "ScreenGetBrightnessIsSupported"
+            );
+            __ScreenGetBrightnessIsSupported_Internal(callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] ScreenGetBrightnessIsSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __ScreenGetBrightnessIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
         /// 디바이스에 햅틱 진동을 일으켜요. `type`이 필수예요.

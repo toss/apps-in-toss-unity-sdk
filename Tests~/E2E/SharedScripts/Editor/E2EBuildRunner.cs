@@ -77,8 +77,12 @@ public class E2EBuildRunner
         }
 
         // 텍스처 포맷 가드 회귀 검증용 프로브: Automatic 포맷 텍스처 + 서브타깃 Generic(버그 조건).
-        CreateTextureProbe();
-        EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.Generic;
+        // 프로브는 벤치 씬(SetupBenchmarkScene)에만 붙는 픽스처라 minimal 빌드에서는 만들지도 검증하지도 않는다.
+        if (!minimal)
+        {
+            CreateTextureProbe();
+            EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.Generic;
+        }
 
         // 1. 씬 생성 및 설정
         Debug.Log("[1/5] Creating and setting up benchmark scene...");
@@ -226,7 +230,7 @@ public class E2EBuildRunner
             profileName: "E2E Build"
         );
 
-        string textureProbeError = result == AITConvertCore.AITExportError.SUCCEED ? VerifyTextureProbe() : null;
+        string textureProbeError = !minimal && result == AITConvertCore.AITExportError.SUCCEED ? VerifyTextureProbe() : null;
 
         // 빌드 산출물은 이미 디스크에 기록됐으므로, 여기서 PlayerSettings를 원본으로 되돌려도
         // 결과에 영향이 없다. EditorApplication.Exit 이후에는 finally가 보장되지 않으므로

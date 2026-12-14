@@ -101,6 +101,45 @@ namespace AppsInToss
 
     [Serializable]
     [Preserve]
+    public partial class DeviceOpenScannerOptions
+    {
+        [Preserve]
+        public object Source; // optional
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class MotionSensorReading
+    {
+        [Preserve]
+        public double X;
+        [Preserve]
+        public double Y;
+        [Preserve]
+        public double Z;
+        [Preserve]
+        public double Timestamp;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class MotionSensorOptions
+    {
+        [Preserve]
+        public double? Frequency; // optional
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
     public partial class ScreenSetAwakeModeResult
     {
         [Preserve]
@@ -116,6 +155,17 @@ namespace AppsInToss
     {
         [Preserve]
         public bool Enabled;
+
+        [Preserve]
+        public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;
+    }
+
+    [Serializable]
+    [Preserve]
+    public partial class SetScreenBrightnessParams
+    {
+        [Preserve]
+        public double Brightness;
 
         [Preserve]
         public System.Collections.Generic.IDictionary<string, JsonValue> _extensionData;

@@ -9,6 +9,7 @@
  */
 
 import * as WebFramework from '@apps-in-toss/web-framework';
+import { Ads } from '@apps-in-toss/web-framework';
 import { Analytics } from '@apps-in-toss/web-framework';
 import { Clipboard } from '@apps-in-toss/web-framework';
 import { Device } from '@apps-in-toss/web-framework';
@@ -42,6 +43,7 @@ import { tdsEvent } from '@apps-in-toss/web-framework';
 declare global {
   interface Window {
     AppsInToss: typeof WebFramework & {
+      Ads: typeof Ads;
       Analytics: typeof Analytics;
       Clipboard: typeof Clipboard;
       Device: typeof Device;
@@ -76,6 +78,7 @@ declare global {
 
 // 모듈 전체를 window.AppsInToss에 노출
 window.AppsInToss = WebFramework as typeof WebFramework & {
+  Ads: typeof Ads;
   Analytics: typeof Analytics;
   Clipboard: typeof Clipboard;
   Device: typeof Device;
@@ -107,7 +110,7 @@ window.AppsInToss = WebFramework as typeof WebFramework & {
 };
 
 // 네임스페이스 API 안전한 노출 (Unity 6000.3+ Module 읽기 전용 속성 호환)
-const _aitNamespaces = { Analytics, Clipboard, Device, Environment, File, Game, GoogleAdMob, IAP, Migration, NavigationBar, Notification, Promotion, Review, SafeArea, SafeAreaInsets, Screen, Share, Storage, TossAds, TossAuth, TossPay, Transfer, User, Viral, env, graniteEvent, partner, tdsEvent };
+const _aitNamespaces = { Ads, Analytics, Clipboard, Device, Environment, File, Game, GoogleAdMob, IAP, Migration, NavigationBar, Notification, Promotion, Review, SafeArea, SafeAreaInsets, Screen, Share, Storage, TossAds, TossAuth, TossPay, Transfer, User, Viral, env, graniteEvent, partner, tdsEvent };
 for (const [_name, _value] of Object.entries(_aitNamespaces)) {
   try {
     // 이미 존재하고 값이 같으면 건너뛰기
@@ -128,6 +131,6 @@ for (const [_name, _value] of Object.entries(_aitNamespaces)) {
 
 console.log('[Unity Bridge] AppsInToss bridge initialized with', Object.keys(WebFramework).length, 'exports');
 console.log('[Unity Bridge] Available:', Object.keys(WebFramework).join(', '));
-console.log('[Unity Bridge] Namespaces: Analytics, Clipboard, Device, Environment, File, Game, GoogleAdMob, IAP, Migration, NavigationBar, Notification, Promotion, Review, SafeArea, SafeAreaInsets, Screen, Share, Storage, TossAds, TossAuth, TossPay, Transfer, User, Viral, env, graniteEvent, partner, tdsEvent');
+console.log('[Unity Bridge] Namespaces: Ads, Analytics, Clipboard, Device, Environment, File, Game, GoogleAdMob, IAP, Migration, NavigationBar, Notification, Promotion, Review, SafeArea, SafeAreaInsets, Screen, Share, Storage, TossAds, TossAuth, TossPay, Transfer, User, Viral, env, graniteEvent, partner, tdsEvent');
 
 export default WebFramework;

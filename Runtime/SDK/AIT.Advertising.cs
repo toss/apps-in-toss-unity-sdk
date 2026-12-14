@@ -21,11 +21,12 @@ namespace AppsInToss
     public static partial class AIT
     {
         /// <summary>
-        /// 광고를 미리 불러와서, 광고가 필요한 시점에 바로 보여줄 수 있도록 준비하는 함수예요.
+        /// Google AdMob 광고를 미리 불러와요.
         /// </summary>
         /// <param name="onEvent">이벤트 콜백</param>
         /// <param name="onError">에러 콜백</param>
         /// <returns>구독 취소를 위한 Action</returns>
+        [Obsolete("Use AdsLoadFullScreenAd")]
         [Preserve]
         [APICategory("Advertising")]
         public static Action GoogleAdMobLoadAppsInTossAdMob(
@@ -57,6 +58,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsLoadFullScreenAdIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -106,11 +108,12 @@ namespace AppsInToss
         private static extern void __GoogleAdMobLoadAppsInTossAdMobIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
-        /// 광고를 사용자에게 노출해요. 이 함수는 `loadAppsInTossAdMob` 로 미리 불러온 광고를 실제로 사용자에게 노출해요.
+        /// 미리 불러온 Google AdMob 광고를 표시해요.
         /// </summary>
         /// <param name="onEvent">이벤트 콜백</param>
         /// <param name="onError">에러 콜백</param>
         /// <returns>구독 취소를 위한 Action</returns>
+        [Obsolete("Use AdsShowFullScreenAd")]
         [Preserve]
         [APICategory("Advertising")]
         public static Action GoogleAdMobShowAppsInTossAdMob(
@@ -142,6 +145,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsShowFullScreenAdIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -191,11 +195,12 @@ namespace AppsInToss
         private static extern void __GoogleAdMobShowAppsInTossAdMobIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
-        /// 이 함수는 `loadAppsInTossAdMob` 로 광고가 잘 불러와졌는지 확인해요.
+        /// Google AdMob 광고를 불러왔는지 확인해요.
         /// </summary>
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsLoadFullScreenAd")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -250,6 +255,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsLoadFullScreenAdIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -304,10 +310,11 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsInitializeBanner")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
-        public static async Awaitable TossAdsInitialize(InitializeOptions options, int timeoutMs = 0)
+        public static async Awaitable TossAdsInitialize(InitializeBannerOptions options, int timeoutMs = 0)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             string subscriptionId = __TossAdsInitialize_Subscribe(options);
@@ -332,7 +339,7 @@ namespace AppsInToss
 #endif
         }
 #else
-        public static async Task TossAdsInitialize(InitializeOptions options, int timeoutMs = 0)
+        public static async Task TossAdsInitialize(InitializeBannerOptions options, int timeoutMs = 0)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             string subscriptionId = __TossAdsInitialize_Subscribe(options);
@@ -360,7 +367,7 @@ namespace AppsInToss
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         /// <summary>options.Callbacks의 콜백을 JS 이벤트(AITCallbackBagEvent)에 연결하고 구독 ID를 돌려준다.</summary>
-        private static string __TossAdsInitialize_Subscribe(InitializeOptions options)
+        private static string __TossAdsInitialize_Subscribe(InitializeBannerOptions options)
         {
             var bagCallbacks = options?.Callbacks;
             return AITCore.Instance.RegisterSubscriptionCallback<AITCallbackBagEvent>(
@@ -390,6 +397,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsInitializeBannerIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -543,7 +551,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
-        [Obsolete("Use TossAdsAttachBannerIsSupported")]
+        [Obsolete("Use AdsAttachBannerIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -708,6 +716,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsAttachBannerIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -762,6 +771,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsDestroyBanner")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -816,6 +826,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsDestroyBannerIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -870,6 +881,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsDestroyAllBanners")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -924,6 +936,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsDestroyAllBannersIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -973,7 +986,7 @@ namespace AppsInToss
         private static extern void __TossAdsDestroyAllIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
-        /// 전면 광고를 미리 불러와서, 보여줄 시점에 바로 노출할 수 있도록 준비해요.
+        /// 전체 화면 광고(전면 광고·리워드 광고)를 미리 불러와서, 보여줄 시점에 바로 노출할 수 있도록 준비해요.
         /// `isSupported()`로 지원 여부를 확인할 수 있어요.
         /// </summary>
         /// <param name="onEvent">이벤트 콜백</param>
@@ -1010,6 +1023,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsLoadFullScreenAdIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER
@@ -1059,7 +1073,7 @@ namespace AppsInToss
         private static extern void __loadFullScreenAdIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
-        /// 미리 불러온 전면 광고를 사용자에게 노출해요.
+        /// 미리 불러온 전체 화면 광고(전면 광고·리워드 광고)를 사용자에게 노출해요.
         /// `isSupported()`로 지원 여부를 확인할 수 있어요.
         /// </summary>
         /// <param name="onEvent">이벤트 콜백</param>
@@ -1096,6 +1110,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use AdsShowFullScreenAdIsSupported")]
         [Preserve]
         [APICategory("Advertising")]
 #if UNITY_6000_0_OR_NEWER

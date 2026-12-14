@@ -509,6 +509,115 @@ namespace AppsInToss
         private static extern void __EnvironmentGetServerTimeIsSupported_Internal(string callbackId, string typeName);
 #endif
         /// <summary>
+        /// 앱인토스 전역 값을 가져와요. 배포 ID와 브랜드 정보를 담고 있어요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Environment")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<AppsInTossGlobals> EnvironmentGetAppsInTossGlobals(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<AppsInTossGlobals>();
+            string callbackId = AITCore.Instance.RegisterCallback<AppsInTossGlobals>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "EnvironmentGetAppsInTossGlobals"
+            );
+            __EnvironmentGetAppsInTossGlobals_Internal(callbackId, "AppsInTossGlobals");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentGetAppsInTossGlobals called");
+            await Awaitable.NextFrameAsync();
+            return default(AppsInTossGlobals);
+#endif
+        }
+#else
+        public static async Task<AppsInTossGlobals> EnvironmentGetAppsInTossGlobals(int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<AppsInTossGlobals>();
+            string callbackId = AITCore.Instance.RegisterCallback<AppsInTossGlobals>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "EnvironmentGetAppsInTossGlobals"
+            );
+            __EnvironmentGetAppsInTossGlobals_Internal(callbackId, "AppsInTossGlobals");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentGetAppsInTossGlobals called");
+            await Task.CompletedTask;
+            return default(AppsInTossGlobals);
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __EnvironmentGetAppsInTossGlobals_Internal(string callbackId, string typeName);
+#endif
+        /// <summary>
+        /// 현재 토스 앱 버전이 플랫폼별 최소 지원 버전 이상인지 확인해요.
+        /// 샌드박스 환경에서는 버전과 무관하게 항상 `true`를 반환해요.
+        /// </summary>
+        /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
+        /// <exception cref="AITException">Thrown when the API call fails</exception>
+        /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Preserve]
+        [APICategory("Environment")]
+#if UNITY_6000_0_OR_NEWER
+        public static async Awaitable<bool> EnvironmentIsMinVersionSupported(EnvironmentIsMinVersionSupportedMinVersions minVersions, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var acs = new AwaitableCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => acs.SetResult(result),
+                error => acs.SetException(error),
+                timeoutMs,
+                "EnvironmentIsMinVersionSupported"
+            );
+            __EnvironmentIsMinVersionSupported_Internal(AITJsonSettings.Serialize(minVersions), callbackId, "bool");
+            return await acs.Awaitable;
+#else
+            // Unity Editor mock implementation (Unity 6+)
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentIsMinVersionSupported called");
+            await Awaitable.NextFrameAsync();
+            return false;
+#endif
+        }
+#else
+        public static async Task<bool> EnvironmentIsMinVersionSupported(EnvironmentIsMinVersionSupportedMinVersions minVersions, int timeoutMs = 0)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var tcs = new TaskCompletionSource<bool>();
+            string callbackId = AITCore.Instance.RegisterCallback<bool>(
+                result => tcs.TrySetResult(result),
+                error => tcs.TrySetException(error),
+                timeoutMs,
+                "EnvironmentIsMinVersionSupported"
+            );
+            __EnvironmentIsMinVersionSupported_Internal(AITJsonSettings.Serialize(minVersions), callbackId, "bool");
+            return await tcs.Task;
+#else
+            // Unity Editor mock implementation
+            UnityEngine.Debug.Log($"[AIT Mock] EnvironmentIsMinVersionSupported called");
+            await Task.CompletedTask;
+            return false;
+#endif
+        }
+#endif
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void __EnvironmentIsMinVersionSupported_Internal(string minVersions, string callbackId, string typeName);
+#endif
+        /// <summary>
         /// 토스 앱 업데이트를 안내하는 다이얼로그를 띄워요.
         /// 사용자가 업데이트를 누르면 스토어의 토스 앱 화면으로 이동하고 `"update"`를, 닫으면 `"close"`를 반환해요.
         /// </summary>
@@ -678,6 +787,7 @@ namespace AppsInToss
         /// <param name="timeoutMs">Optional client-side timeout in milliseconds. 0 (the default) waits indefinitely; a positive value throws <see cref="AITClientTimeoutException"/> if no response arrives before the deadline. The underlying platform work is not cancelled.</param>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use EnvironmentGetAppsInTossGlobals")]
         [Preserve]
         [APICategory("Environment")]
 #if UNITY_6000_0_OR_NEWER
@@ -738,6 +848,7 @@ namespace AppsInToss
         /// <returns>현재 앱 버전이 최소 버전 이상이면 true, 그렇지 않으면 false를 반환해요.</returns>
         /// <exception cref="AITException">Thrown when the API call fails</exception>
         /// <exception cref="AITClientTimeoutException">Thrown when the timeoutMs deadline elapses before a response arrives</exception>
+        [Obsolete("Use EnvironmentIsMinVersionSupported")]
         [Preserve]
         [APICategory("Environment")]
 #if UNITY_6000_0_OR_NEWER

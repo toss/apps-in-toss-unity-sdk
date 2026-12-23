@@ -605,8 +605,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.4':
-    resolution: {integrity: sha512-uzApiJumFUl2ealpVFR+2rT69BuL0SXGLJk6IXVuLhMeBJL6ueUD21fMFnXnU5BqUlkWy4zVfQsxlIzTidyNEg==}
+  '@isaacs/nonrecursive-glob-match@1.1.9':
+    resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -976,8 +976,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  baseline-browser-mapping@2.11.44:
-    resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
+  baseline-browser-mapping@2.11.45:
+    resolution: {integrity: sha512-jGxu1T0sEMbUclTZUWjvzFS07g157xXDJsNtift5Tj/j1anqGYRDV9YriaNBWImKyzOMvKS4VLP7azfl4D4gWQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -1063,8 +1063,8 @@ packages:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
-  electron-to-chromium@1.5.511:
-    resolution: {integrity: sha512-QNtMvwPwR+V6o22/rK59BeKI7BQSElZysdRb1jZUEYBMZ1B+5dGm2fVU2u0t0tyteFsu9oVTI41/M37GQpAWcA==}
+  electron-to-chromium@1.5.513:
+    resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -1125,12 +1125,12 @@ packages:
   flatted@3.6.1:
     resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
-  flow-estree@0.347.0:
-    resolution: {integrity: sha512-SmFkUDQlu6hCpmlsbPMOGQbHjMIuomHA76sAGR4kuLUemmfwRyNX5G3z4TBnFPbUMETuA9lykXzCSYxh5K9kvw==}
+  flow-estree@0.348.0:
+    resolution: {integrity: sha512-LKUP6beqGQheiSjnpbEwjr/OygqeXq050y1uNRFjhNrts0dR/t3LfBRBjkRm7RanDUwJemZkWCphaW+7t0c2EA==}
     engines: {node: '>=18'}
 
-  flow-parser@0.347.0:
-    resolution: {integrity: sha512-ZXWyrUH+6ystlfk8W3huFc7rpkQnXBPAdq2naODqjZ1N3JhS7oPdtG0382QysxI+/++7iRfFGJi0IhZgVLUbGg==}
+  flow-parser@0.348.0:
+    resolution: {integrity: sha512-vJzytWSq6fszUHa5Jsj5c8lgvYFiep5z27jq84WxA9kMyaVYtesivci3IrYV/HAKHgcpp1a3tow0wLNMtHfxQw==}
     engines: {node: '>=0.4.0'}
 
   fsevents@2.3.3:
@@ -1282,8 +1282,8 @@ packages:
   long@5.3.2:
     resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
 
-  lru-cache@11.6.0:
-    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
+  lru-cache@11.6.1:
+    resolution: {integrity: sha512-Y8aY6rCY5PVtk+OPDvsxeyA4nqVFMi/QvTGcjZZFRolbLa0KO4VpSnSF/Ioi3Ew4JjLUXhCYNiStIZYgyOmFSQ==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -1296,8 +1296,8 @@ packages:
     resolution: {integrity: sha512-LS9X+dc8KLxXCb8dni79fLIIUA5VyZoyjSMCwTluaXA0o27cCK0bhXkpgw+sTXVpPy/lSO57ilRixqk0vDmtRA==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.15:
-    resolution: {integrity: sha512-L/XAHCdt0oIB4bHqDAg6NpWGNYJ31chVkNcTWl22hmYikJGieeRpGIYQzQ4a59mI+T7++Zyb325wA3dhB4mhAQ==}
+  minimatch@11.0.18:
+    resolution: {integrity: sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -1328,8 +1328,8 @@ packages:
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
-  node-releases@2.0.69:
-    resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
+  node-releases@2.0.70:
+    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
   obug@2.2.1:
@@ -2495,7 +2495,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.4': {}
+  '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -2596,7 +2596,7 @@ snapshots:
 
   '@ts-morph/common@0.29.1':
     dependencies:
-      minimatch: 11.0.15
+      minimatch: 11.0.18
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
@@ -2764,7 +2764,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  baseline-browser-mapping@2.11.44: {}
+  baseline-browser-mapping@2.11.45: {}
 
   brace-expansion@5.1.6:
     dependencies:
@@ -2772,10 +2772,10 @@ snapshots:
 
   browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.44
+      baseline-browser-mapping: 2.11.45
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.511
-      node-releases: 2.0.69
+      electron-to-chromium: 1.5.513
+      node-releases: 2.0.70
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
   buffer-from@1.1.2: {}
@@ -2837,7 +2837,7 @@ snapshots:
 
   dotenv@17.4.2: {}
 
-  electron-to-chromium@1.5.511: {}
+  electron-to-chromium@1.5.513: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -2910,11 +2910,11 @@ snapshots:
 
   flatted@3.6.1: {}
 
-  flow-estree@0.347.0: {}
+  flow-estree@0.348.0: {}
 
-  flow-parser@0.347.0:
+  flow-parser@0.348.0:
     dependencies:
-      flow-estree: 0.347.0
+      flow-estree: 0.348.0
 
   fsevents@2.3.3:
     optional: true
@@ -2925,7 +2925,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.15
+      minimatch: 11.0.18
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -2964,7 +2964,7 @@ snapshots:
       '@babel/preset-flow': 7.29.17(@babel/core@7.29.20)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.20)
       '@babel/register': 7.29.17(@babel/core@7.29.20)
-      flow-parser: 0.347.0
+      flow-parser: 0.348.0
       graceful-fs: 4.2.12
       neo-async: 2.6.2
       picocolors: 1.1.1
@@ -3037,7 +3037,7 @@ snapshots:
 
   long@5.3.2: {}
 
-  lru-cache@11.6.0: {}
+  lru-cache@11.6.1: {}
 
   lru-cache@5.1.1:
     dependencies:
@@ -3052,9 +3052,9 @@ snapshots:
       pify: 4.0.1
       semver: 5.7.3
 
-  minimatch@11.0.15:
+  minimatch@11.0.18:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.4
+      '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
@@ -3072,7 +3072,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  node-releases@2.0.69: {}
+  node-releases@2.0.70: {}
 
   obug@2.2.1: {}
 
@@ -3094,7 +3094,7 @@ snapshots:
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.6.0
+      lru-cache: 11.6.1
       minipass: 7.1.3
 
   pathe@2.0.3: {}

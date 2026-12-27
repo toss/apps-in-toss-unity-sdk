@@ -603,8 +603,8 @@ packages:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
-  electron-to-chromium@1.5.513:
-    resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
+  electron-to-chromium@1.5.514:
+    resolution: {integrity: sha512-RXFaN3odEsS5dAlmZ2k3HJ506RnVpTNBDobgViNgEQ5oz2OFAgOvB1DNgbdz/uff65MD5ngGKF8s3m3anj9uSw==}
 
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
@@ -647,12 +647,12 @@ packages:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
 
-  flow-estree@0.349.0:
-    resolution: {integrity: sha512-vfJL+M0g6rgP79BsiLjpD1mvfnwqP9xg4Xotch+BtRAcwvNHnTgcLoWVuE719LMBWvEmwPv5RbA1gW1ceVLkdA==}
+  flow-estree@0.351.0:
+    resolution: {integrity: sha512-I/X86sDxiCycu2HRszRv+Oiod2X6mC3jDC3MG2AURaosChnKBqB1JhtK+64BNoDxqBk0K3noxEiuAR+odYP0pA==}
     engines: {node: '>=18'}
 
-  flow-parser@0.349.0:
-    resolution: {integrity: sha512-jl93iqC0m/gUJJVZGYG4/M7F5v/weyOHOKUi2WdaSlcGFGwvv/O4IoBMTpjPe6GtdYHW3UzQL0xEappSrRnIag==}
+  flow-parser@0.351.0:
+    resolution: {integrity: sha512-ekEMLPBgt/gPpM6tGXZEVa4AqJRsAEW3EJBEL/vrDH9et+DuHvAWNJbiBheg7+sOpOHORDPEhOF+IZYUFiGBTQ==}
     engines: {node: '>=0.4.0'}
 
   fsevents@2.3.3:
@@ -1551,7 +1551,7 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.513
+      electron-to-chromium: 1.5.514
       node-releases: 2.0.70
       update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
@@ -1608,7 +1608,7 @@ snapshots:
 
   dotenv@17.4.2: {}
 
-  electron-to-chromium@1.5.513: {}
+  electron-to-chromium@1.5.514: {}
 
   escalade@3.2.0: {}
 
@@ -1642,11 +1642,11 @@ snapshots:
     dependencies:
       locate-path: 3.0.0
 
-  flow-estree@0.349.0: {}
+  flow-estree@0.351.0: {}
 
-  flow-parser@0.349.0:
+  flow-parser@0.351.0:
     dependencies:
-      flow-estree: 0.349.0
+      flow-estree: 0.351.0
 
   fsevents@2.3.3:
     optional: true
@@ -1681,7 +1681,7 @@ snapshots:
       '@babel/preset-flow': 7.29.17(@babel/core@7.29.21)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.21)
       '@babel/register': 7.29.17(@babel/core@7.29.21)
-      flow-parser: 0.349.0
+      flow-parser: 0.351.0
       graceful-fs: 4.2.12
       neo-async: 2.6.2
       picocolors: 1.1.1

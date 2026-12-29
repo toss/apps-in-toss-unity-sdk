@@ -647,12 +647,12 @@ packages:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
 
-  flow-estree@0.351.0:
-    resolution: {integrity: sha512-I/X86sDxiCycu2HRszRv+Oiod2X6mC3jDC3MG2AURaosChnKBqB1JhtK+64BNoDxqBk0K3noxEiuAR+odYP0pA==}
+  flow-estree@0.353.0:
+    resolution: {integrity: sha512-d16WS4Xn9H7PYKdFaz5Fl6MAxcWCUHkz3brZ3UWz+jUJ3xgW1A3cD61u1Z2HYzlNcE7FKE1POkudTbKZiXyX7w==}
     engines: {node: '>=18'}
 
-  flow-parser@0.351.0:
-    resolution: {integrity: sha512-ekEMLPBgt/gPpM6tGXZEVa4AqJRsAEW3EJBEL/vrDH9et+DuHvAWNJbiBheg7+sOpOHORDPEhOF+IZYUFiGBTQ==}
+  flow-parser@0.353.0:
+    resolution: {integrity: sha512-ZfX9py/f4gXaD46uZ5eorxdnaI0raS1SrFfH+1aY4g4SpjitycsNR/82qUtz9X+NAu4YHeDmLi6ZNifhY4HYxA==}
     engines: {node: '>=0.4.0'}
 
   fsevents@2.3.3:
@@ -819,8 +819,8 @@ packages:
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
-  node-releases@2.0.70:
-    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
+  node-releases@2.0.71:
+    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
     engines: {node: '>=18'}
 
   ohash@2.0.12:
@@ -991,8 +991,8 @@ packages:
       webpack:
         optional: true
 
-  update-browserslist-db@1.4.0:
-    resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
+  update-browserslist-db@1.4.1:
+    resolution: {integrity: sha512-6wmRjs6dnDMdO/Lez70VsBVHFnnKnhH2klppmVds65i3Pf4U93jaxLp789FgG0lJcAdED7bvxPSK5HFDvbMlzQ==}
     hasBin: true
     peerDependencies:
       browserslist: '>= 4.21.0'
@@ -1552,8 +1552,8 @@ snapshots:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.514
-      node-releases: 2.0.70
-      update-browserslist-db: 1.4.0(browserslist@4.30.0)
+      node-releases: 2.0.71
+      update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   buffer-from@1.1.2: {}
 
@@ -1642,11 +1642,11 @@ snapshots:
     dependencies:
       locate-path: 3.0.0
 
-  flow-estree@0.351.0: {}
+  flow-estree@0.353.0: {}
 
-  flow-parser@0.351.0:
+  flow-parser@0.353.0:
     dependencies:
-      flow-estree: 0.351.0
+      flow-estree: 0.353.0
 
   fsevents@2.3.3:
     optional: true
@@ -1681,7 +1681,7 @@ snapshots:
       '@babel/preset-flow': 7.29.17(@babel/core@7.29.21)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.21)
       '@babel/register': 7.29.17(@babel/core@7.29.21)
-      flow-parser: 0.351.0
+      flow-parser: 0.353.0
       graceful-fs: 4.2.12
       neo-async: 2.6.2
       picocolors: 1.1.1
@@ -1772,7 +1772,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  node-releases@2.0.70: {}
+  node-releases@2.0.71: {}
 
   ohash@2.0.12: {}
 
@@ -1938,7 +1938,7 @@ snapshots:
       rolldown: 1.3.4
       vite: 8.4.0(@types/node@26.6.12)(jiti@2.7.0)
 
-  update-browserslist-db@1.4.0(browserslist@4.30.0):
+  update-browserslist-db@1.4.1(browserslist@4.30.0):
     dependencies:
       browserslist: 4.30.0
       escalade: 3.2.0
